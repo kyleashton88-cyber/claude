@@ -1156,12 +1156,9 @@ def chart_card(base: Image.Image, shot: dict, local: float, dur: float, box=None
     if chapter == "The levels" and shot.get("lesson_id") == "bp-01-introduction":
         words = shot.get("word_times") or []
         heard = sum(1 for _text, start, _end in words if float(start) <= local)
-        gaps_shown = min(6, max(0, int(heard / max(1, len(words)) * 8)))
         formula_at = _phrase_at(shot, "900")
+        gaps_shown = min(6, heard // 8)
         show_formula = formula_at is not None and local >= formula_at and gaps_shown >= 6
-        if gaps_shown < 6 and formula_at is not None and local >= formula_at:
-            gaps_shown = 6
-            show_formula = True
         # Number the gaps that are already on the ladder, one at a time.
         gx = box[0] + 28
         for index in range(gaps_shown):
@@ -2001,8 +1998,10 @@ def paint_idea(base: Image.Image, shot: dict, local: float) -> None:
         draw.rounded_rectangle([left, 406, mid - 12, 480], 8, fill=(0, 48, 64), outline=CYAN, width=3)
         draw.text((left + 16, 428), "Buys below", font=font(32), fill=CYAN)
     if show_cash:
-        draw.rounded_rectangle([left, 564, right, 640], 8, fill=(0, 40, 56), outline=CYAN, width=3)
+        draw.rounded_rectangle([left, 564, right, 640], 8, outline=CYAN, width=3)
         draw.text((left + 16, 584), "Part cash and part coin", font=font(32), fill=CYAN)
+    if due(_word_at(shot, "advice")):
+        draw.text((left, 660), "A description, not advice.", font=font(32), fill=WHITE)
 
 
 def _v2_index(shot: dict, local: float) -> int:
@@ -2723,24 +2722,32 @@ def _paint_bp01_picture(base: Image.Image, shot: dict, local: float) -> bool:
             kind = "fees"
         if kind == "secrets":
             frame("No secrets")
-            page = (box[0] + 48, 250, box[0] + 520, 620)
+            page = (box[0] + 48, 220, box[2] - 80, 720)
             draw.rounded_rectangle(page, 12, outline=WHITE, width=3)
             lines = [
                 ("notebook", "Bring a notebook"),
                 ("seed", "Seed phrase stays off the page"),
                 ("private", "Private key stays off the page"),
                 ("secret", "API secret can move money out"),
+                ("master password", "The master password to a wallet"),
+                ("move money", "It can move money out"),
+                ("never share", "Never share a seed phrase or a key"),
+                ("nobody from", "Nobody from this course will ask"),
             ]
-            y = 280
-            written = 0
+            y = 248
+            shown_lines = []
             for phrase, label in lines:
                 if not _spoken(shot, local, phrase) and not (phrase == "notebook" and local >= 0.4):
                     continue
-                ink = CYAN if phrase == "secret" and _spoken(shot, local, "secret") else WHITE
-                draw.text((page[0] + 24, y), label, font=font(28), fill=ink)
-                draw.line([(page[0] + 24, y + 36), (page[2] - 24, y + 36)], fill=CYAN, width=3)
-                y += 72
-                written += 1
+                shown_lines.append((phrase, label))
+            for index, (phrase, label) in enumerate(shown_lines):
+                if y > 680:
+                    break
+                latest = index == len(shown_lines) - 1
+                ink = CYAN if latest else WHITE
+                draw.text((page[0] + 24, y), label, font=font(32), fill=ink)
+                draw.line([(page[0] + 24, y + 40), (page[2] - 24, y + 40)], fill=CYAN, width=3)
+                y += 52
             return True
         if kind == "pair":
             frame("The pair")
@@ -3081,7 +3088,7 @@ def _retouch_analogy(draw: ImageDraw.ImageDraw, kind: str, origin: tuple[int, in
         # and stop before the binder rings (x ~400).
         edge = (104, 248, 400, 700)
         _cover_label(draw, (196, 360, 392, 404), ["Pair: what you trade"], edge)
-        _cover_label(draw, (196, 428, 392, 488), ["Range: the band"], edge)
+        _cover_label(draw, (196, 428, 392, 488), ["Range"], edge)
         _cover_label(draw, (196, 508, 380, 556), ["Gaps: step size"], edge)
         _cover_label(draw, (196, 572, 392, 620), ["Stop: when you quit"], edge)
 
@@ -3133,13 +3140,6 @@ def paint_analogy(base: Image.Image, shot: dict, local: float, dur: float) -> No
             }
             shot["rail_marks"]["x"] = origin[0] + pw - 28
         _retouch_analogy(draw, kind, origin)
-        if kind == "ladder":
-            note = "Not to scale: the real path is beside it"
-            face = font(40)
-            tw = int(face.getlength(note)) + 36
-            nx, ny = origin[0], origin[1] + ph + 8
-            draw.rounded_rectangle([nx, ny, nx + tw, ny + 56], 12, fill=TAG, outline=CYAN, width=3)
-            draw.text((nx + 18, ny + 8), note, font=face, fill=WHITE)
     draw.rounded_rectangle([origin[0], origin[1], origin[0] + pw, origin[1] + ph], 18, outline=LINE, width=2)
     chart_card(base, shot, local, dur, chart_box)
 
@@ -3250,7 +3250,7 @@ def paint_outro(base: Image.Image, shot: dict, local: float) -> None:
     place_mascot(base, shot, (96, 500, 300, 740))
     if shot.get("lesson_id") == "bp-01-introduction":
         # Under the checklist, above the burned caption, and inside the card.
-        card = (MX, 520, 1100, 790)
+        card = (MX, 430, 1100, 730)
         draw.rounded_rectangle(card, 16, fill=GLASS, outline=CYAN, width=2)
         y = card[1] + 12
         end_lines = list(DISCLAIMER_LINES)
@@ -3261,6 +3261,15 @@ def paint_outro(base: Image.Image, shot: dict, local: float) -> None:
                     break
                 draw.text((card[0] + 18, y), wrapped, font=font(28, "reg"), fill=WHITE)
                 y += 32
+        spoken_rows = []
+        if _spoken(shot, local, "bring your notes") or _spoken(shot, local, "your notes"):
+            spoken_rows.append("Bring your notes")
+        if _spoken(shot, local, "example"):
+            spoken_rows.append("Keep the word Example")
+        if _spoken(shot, local, "write the page"):
+            spoken_rows.append("Write the page")
+        if spoken_rows:
+            draw.text((card[0] + 18, card[3] - 44), spoken_rows[-1], font=font(32), fill=CYAN)
     foot = font(36, "reg")
     fw = foot.getlength(FOOT)
     draw.text(((W - fw) / 2, 980), FOOT, font=foot, fill=MUTED)
@@ -3509,6 +3518,14 @@ def paint_lesson_still(base: Image.Image, shot: dict, local: float, dur: float) 
     x = box[0] + (pw - view_w) // 2
     y = box[1] + (ph - view_h) // 2
     base.paste(crop, (x, y))
+    if "learner" in (shot.get("vo") or "").lower():
+        d = ImageDraw.Draw(base)
+        _example(d, RIGHT - 280, 168)
+        yy = 220
+        for rung in ("1  Pretend money", "2  No live order", "3  Practise first"):
+            d.rounded_rectangle([1360, yy, 1860, yy + 52], 12, outline=CYAN, width=3)
+            d.text((1380, yy + 10), rung, font=font(28), fill=WHITE)
+            yy += 64
     still = str(shot.get("lesson_still") or "").replace("\\", "/")
     if still.endswith("bp-01-introduction/001.png"):
         # The still says GOES. The voice says moves. Cover only that word.
@@ -3521,7 +3538,7 @@ def paint_lesson_still(base: Image.Image, shot: dict, local: float, dur: float) 
         # Beside the diagram. A new line as the voice moves through the hook.
         lessons = [
             "What a grid bot does",
-            "When price stays in a band",
+            "When price stays in a range",
             "Where it loses",
             "Plan, test, and check",
             "Sideways, top and bottom",
@@ -4166,8 +4183,6 @@ def _paint_frame(shot: dict, local: float, progress: float) -> np.ndarray:
             chart_card(img, shot, local, dur)
         lower_third(ImageDraw.Draw(img), shot)
         draw_footer(ImageDraw.Draw(img))
-    if shot.get("lesson_id") in {"bp-01-introduction", "bp-02-what-you-need"} and kind not in {"brand"}:
-        _open_build(img, shot, local)
     return np.asarray(img, dtype=np.uint8)
 
 
@@ -4897,18 +4912,25 @@ def render(
     total = sum(counts)
     drawn = 0
     lesson_t = 0.0
+    previous = None
+    previous_chapter = ""
     for shot, frames in zip(shots, counts):
         shot["frames"] = frames
         for n in range(frames):
             local = n / FPS
-            # A hard cut. Blending the previous frame left its words on top of the new card.
             frame = paint(shot, local, lesson_t / clock)
             frame = _burn_caption(frame, shot, local)
+            # A short blend only when the map gives way to the checklist.
+            if previous is not None and previous_chapter == "The map" and (shot.get("chapter") or "") != "The map" and n < 12:
+                mix = n / 12.0
+                frame = (previous.astype(np.float32) * (1.0 - mix) + frame.astype(np.float32) * mix).astype(np.uint8)
             proc.stdin.write(frame.tobytes())
+            previous = frame
             lesson_t += 1 / FPS
             drawn += 1
             if drawn % (FPS * 20) == 0:
                 print(f"  frames {drawn}/{total}", flush=True)
+        previous_chapter = shot.get("chapter") or ""
     proc.stdin.close()
     if proc.wait() != 0:
         raise SystemExit("picture encode failed")
@@ -4959,9 +4981,13 @@ def render(
     srt_path = sidecar / f"{sid}.srt"
     caption_dir = ROOT / "course/blueprint-rebuild/captions"
     if reuse_audio is not None:
-        # The pack SRT stays byte-identical. The burn uses those cue breaks.
-        srt_path.write_bytes((caption_dir / f"{sid}.srt").read_bytes())
-        vtt_path.write_bytes((caption_dir / f"{sid}.vtt").read_bytes())
+        # Keep the shipped cue file. Do not rebuild captions from a new voice.
+        source_srt = pack_srt or (caption_dir / f"{sid}.srt")
+        srt_path.write_bytes(Path(source_srt).read_bytes())
+        if pack_srt is None:
+            vtt_path.write_bytes((caption_dir / f"{sid}.vtt").read_bytes())
+        else:
+            vtt_path.write_text("", encoding="utf-8")
     else:
         _write_lesson_captions(vtt_path, srt_path, timed, tidy=True)
         _cap_caption_speed(vtt_path)

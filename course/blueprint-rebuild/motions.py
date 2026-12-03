@@ -453,8 +453,19 @@ def _paint_stop_card(draw, shot: dict, local: float, ui) -> None:
     draw.polygon(points, fill=ui.CYAN)
     draw.line(points + [points[0]], fill=ui.CYAN, width=4)
     draw.text((cx - 36, cy - 16), "STOP", font=ui.font(28), fill=ui.NAVY)
-    draw.text((box[0] + 28, box[1] + 268), "Two closing prices outside.", font=ui.font(28), fill=ui.WHITE)
-    draw.text((box[0] + 28, box[1] + 308), "Then the stop acts.", font=ui.font(28), fill=ui.CYAN)
+    rules = []
+    if ui._spoken(shot, local, "outside"):
+        rules.append("Outside the range")
+    if ui._spoken(shot, local, "still outside"):
+        rules.append("Next close still outside")
+    if ui._spoken(shot, local, "stop the bot"):
+        rules.append("Stop the bot")
+    if ui._spoken(shot, local, "swap"):
+        rules.append("Keep the coin or swap")
+    ry = box[1] + 120
+    for index, rule in enumerate(rules[-4:]):
+        draw.text((box[0] + 340, ry), rule, font=ui.font(28), fill=ui.WHITE if index == len(rules[-4:]) - 1 else ui.CYAN)
+        ry += 36
     steps = (
         "Write the stop",
         "Before you start",
@@ -524,14 +535,12 @@ def _paint_stop_card(draw, shot: dict, local: float, ui) -> None:
         draw.rounded_rectangle([px, py, px + pill_w, py + 36], 8, fill=ui.CYAN)
         draw.text((px + 12, py + 6), label, font=face, fill=ui.NAVY)
         if show_out and len(pts) >= 2:
-            # Labels sit on the left of the plot, under the date pill, so the
-            # leader stops before the words and does not cross 30,331.
+            # Words sit to the right of the plot. No leader through the type.
             for index, (x, y) in enumerate(pts[-2:]):
                 label = "Day 1 outside" if index == 0 else "Day 2 still outside"
-                label_x = plot[0] + 16
-                label_y = plot[1] + 120 + index * 44
-                draw.line([(x, y), (label_x + 150, label_y + 14)], fill=ui.CYAN, width=3)
-                draw.text((label_x, label_y), label, font=ui.font(28), fill=ui.WHITE)
+                label_x = min(plot[2] - 280, max(x + 18, plot[0] + 200))
+                label_y = plot[1] + 56 + index * 48
+                draw.text((label_x, label_y), label, font=ui.font(32), fill=ui.WHITE)
 
 
 def paint_visual(base, shot: dict, local: float, ui) -> None:
@@ -683,6 +692,19 @@ def paint_visual(base, shot: dict, local: float, ui) -> None:
             if pts:
                 px, py = pts[-1]
                 draw.ellipse([px - 8, py - 8, px + 8, py + 8], fill=ui.CYAN)
+            notes = []
+            if ui._spoken(shot, local, "keep growing"):
+                notes.append("The loss can keep growing")
+            if ui._spoken(shot, local, "stop acts"):
+                notes.append("Until the stop acts")
+            if ui._spoken(shot, local, "written rule"):
+                notes.append("Follow the written rule")
+            if ui._spoken(shot, local, "made up"):
+                notes.append("Example, made up")
+            ny = 300
+            for index, note in enumerate(notes):
+                draw.text((left, ny), note, font=ui.font(32), fill=ui.WHITE if index == len(notes) - 1 else ui.CYAN)
+                ny += 48
             return
         y = 240
         latest = None
@@ -749,20 +771,19 @@ def paint_visual(base, shot: dict, local: float, ui) -> None:
         if y > 700:
             break
     if chapter == "How a grid can capture bounces" and any("26,730" in text for text in rows[:shown]):
-        draw.text((ui.MX + 28, 620), "26,730 = 24,930 + 900 + 900", font=ui.font(40), fill=ui.CYAN)
-        draw.text((ui.MX + 28, 668), "Not to scale. One worked bounce.", font=ui.font(28), fill=ui.WHITE)
+        draw.text((ui.MX + 28, 600), "26,730 = 24,930 + 900 + 900", font=ui.font(40), fill=ui.CYAN)
     if one_pair:
         # At most four lines, counting the formula and the fee basis.
         if formula_on:
             draw.rounded_rectangle([ui.MX, 188, ui.RIGHT, 236], 10, fill=ui.GLASS, outline=ui.CYAN, width=2)
             draw.text((ui.MX + 24, 198), "gap × coin size = gross:  $900 × 0.01 = $9.00", font=ui.font(32), fill=ui.WHITE)
         if fee_line_on:
-            draw.text((ui.MX + 24, 520), "EXAMPLE  0.2673 + 0.2763 = 0.5436", font=ui.font(36), fill=ui.CYAN)
-            draw.text(
-                (ui.MX + 24, 560),
-                "About 27 cents and about 28 cents. About US$0.54.",
-                font=ui.font(28),
-                fill=ui.WHITE,
-            )
-            draw.text((ui.MX + 24, 600), "Net 8.4564", font=ui.font(40), fill=ui.CYAN)
+            if ui._spoken(shot, local, "0.1 percent"):
+                draw.text((ui.MX + 24, 500), "EXAMPLE  0.2673 + 0.2763 = 0.5436", font=ui.font(40), fill=ui.CYAN)
+            if ui._spoken(shot, local, "cents"):
+                draw.text((ui.MX + 24, 552), "About 27 cents and about 28 cents.", font=ui.font(32), fill=ui.WHITE)
+            if ui._spoken(shot, local, "54"):
+                draw.text((ui.MX + 24, 592), "About US$0.54.", font=ui.font(32), fill=ui.WHITE)
+            if ui._spoken(shot, local, "8 dollars"):
+                draw.text((ui.MX + 24, 632), "Net 8.4564", font=ui.font(44), fill=ui.CYAN)
         return
