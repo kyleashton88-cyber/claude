@@ -4,13 +4,13 @@ Access date for all web evidence: 2026-12-03 (search snippets only; no page fetc
 ## Bitcoin SHA-256
 | Model | Operator-supplied prelim | Web evidence | Class / status |
 |---|---|---|---|
-| Hammer Pocket | 1.2 TH/s | none found | UNVERIFIED |
+| Hammer Pocket | 1.2 TH/s | searched twice; nothing found. Possibly same class as Bitaxe Gamma 601 - do not assume | UNVERIFIED |
 | BC01 | 1.5 TH/s | d-central.tech covers BC01/BC04/Thor X1 (ESP32, BM1370/BM1373) | ESTIMATED |
-| Bitaxe Gamma 601 | ~1.2 TH/s | Bitaxe is an open-hardware project; a "Hammer"-distributed variant needs vendor confirmation | UNVERIFIED |
+| Bitaxe Gamma 601 | ~1.2 TH/s | Retail listings (Newegg/eBay): BM1370, ~1.0-1.2 TH/s, ~17-18 W (~15 J/TH), open-source, $89-160. One listing's 11.2 TH/s / 1,820 W is an obvious typo. Open-hardware Bitaxe design - Hammer link/branding must be confirmed with the vendor | ESTIMATED (reseller) |
 | Thor X1 | 3.2 TH/s | asicminervalue.com listing exists; figures not extracted | ESTIMATED |
 | BC04 | 6 TH/s | ~6 TH/s, ~96 W, 4x BM1370 (Hashrate Index; Million Miner review) | ESTIMATED (~16 J/TH implied) |
 | Thor P2 | up to 10 TH/s | **CONFLICT**: asicminervalue: max 10 TH/s @ 155 W, 2x BM1373, released Jul 2026. Million Miner: 6.6 TH/s normal / 10 TH/s overclock, ~70 W normal | CONFLICTING |
-| Glod P3 | ? | none found | UNVERIFIED (name may be a typo; confirm) |
+| Glod P3 | ? | searched; nothing found | UNVERIFIED (name may be a typo; confirm) |
 | BC08 | ~12 TH/s | 12 TH/s, 8x BM1370 (Million Miner). Operator log: BM1370 x8 confirmed on unit | ESTIMATED + OBSERVED |
 | B30 | ? | none found | UNVERIFIED |
 
