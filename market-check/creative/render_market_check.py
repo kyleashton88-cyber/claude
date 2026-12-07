@@ -1,0 +1,420 @@
+#!/usr/bin/env python3
+"""Elite Intel — Market Check renderer (dark theme, code-plotted, phone-legible).
+
+USAGE
+  python render_market_check.py 2026-10-25 am          # reads research/2026-10-25-am.md -> creative/2026-10-25-am/
+  python render_market_check.py --levels <levels.json> --scores <scores.csv> --bt <research/bt.json> --candles <dir> --out <dir>   # sample mode (levels.json from select.py)
+
+OUTPUTS (brief mode) in creative/{date}-{am|pm}/
+  combined.png (1920x1080, BTC/ETH/SOL/XRP 2x2 + legend), {coin}.png per rotation pick (1600x900),
+  funding-feargreed.png, flows.png (1600x900 each), newstape.png (1600x300 red tape, Sydney times).
+
+DATA / FETCHES
+  Every level, price, reason, funding, fear&greed, flow and headline comes ONLY from the brief.
+  The only network fetch: daily candles for the chart lines from the Pionex public API
+  (https://api.pionex.com/api/v1/market/klines?symbol={COIN}_USDT&interval=1D&limit=90), same source as
+  selection-*/select.py. If a local candles_{COIN}.csv exists in --candles dir it is used instead (no fetch).
+
+RESEARCH BRIEF FORMAT  (research/{YYYY-MM-DD}-{am|pm}.md)
+  No research file existed when this was written, so this format is defined here. Free markdown is allowed;
+  the renderer reads ONLY the first ```yaml fenced block:
+
+  ```yaml
+  asof: "9:47pm 24 Oct 2026"          # Sydney local time (required; shown in footer as "... Sydney time")
+  sources: "Pionex public API daily candles + CoinGecko"   # footer {sources}
+  four:                                # exactly BTC, ETH, SOL, XRP for combined.png
+    - coin: BTC
+      now: 80672.37
+      enter: 80594.89                  # single example entry. Or entry_range: [lo, hi] -> midpoint used, labelled
+      exit: [85057.47, 87778.56]       # example exit zone
+      bottom: 79615.30
+      top: 87778.56
+      stop: 76430.69
+      grids: 13
+      type: arithmetic                 # or geometric
+      reason: "Crossed 30-day midline 5x; 46% of 90-day closes in range"   # ~8 words, computed from data, no predictions
+                                       # (or omit reason and give cross30 + inside90 -> line built by data_reason())
+  picks:                               # rotation picks, same fields; one 1600x900 chart each ({coin}.png); renders exactly the picks listed
+    - coin: WLD
+      ...
+  funding:                             # perp funding rate in percent per 8h
+    - {coin: BTC, rate_pct: 0.0100}
+  fear_greed: {value: 42, label: "Fear"}
+  flows:                               # e.g. ETF net flows, USD millions (negative = outflow)
+    - {name: "BTC spot ETFs", usd_m: -120.5}
+  news:                                # newstape, times in Sydney
+    - {time: "7:15pm", headline: "..."}
+  ```
+"""
+import sys, os, re, json, argparse, numpy as np, pandas as pd, matplotlib
+matplotlib.use("Agg"); import matplotlib.pyplot as plt, matplotlib.ticker
+from matplotlib.patches import FancyBboxPatch, Rectangle
+
+ROOT = "/workspace/elite-intel-market-check"
+SAMPLE_SKIP = {"WLD", "KAS", "DOT"}   # applied only in sample (--levels) mode for the 2026-10-24 sample; brief mode renders exactly the picks listed
+
+def data_reason(cross30, inside90):
+    """Reason line computed from data: scores.csv cross30 + research bt.json 'inside' (% of 90 daily closes in range)."""
+    return f"Crossed 30-day midline {int(cross30)}x; {int(inside90)}% of 90-day closes in range"
+BG, PANEL, TXT, GRN, RED, MUT, YEL, LGRN = "#0d1117", "#161b22", "#e6edf3", "#3fb950", "#ff5c5c", "#8b949e", "#ffd33d", "#7ee787"
+
+_SUB = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+
+def _fmt_tiny(v, sig=4):
+    """Compact 0.0ₙxxx (subscript leading zeros) to `sig` significant figures.
+
+    Works for any sub-0.001 price (SHIB, PEPE, etc.), so long labels do not
+    crush the sparkline. 4.44e-6 -> 0.0₅444; 1.23e-8 -> 0.0₇123.
+    """
+    if v == 0:
+        return "0"
+    rounded = float(f"{v:.{sig-1}e}")
+    if rounded == 0:
+        return "0"
+    exp = int(np.floor(np.log10(rounded)))
+    zeros = -exp - 1
+    if zeros < 1:
+        # rounded up into the normal decimal range (e.g. 9.996e-4 -> 0.001)
+        return f"{rounded:.4f}".rstrip("0").rstrip(".")
+    mantissa = rounded * (10 ** (zeros + 1))  # in [1, 10)
+    digits = f"{mantissa:.{sig-1}f}".replace(".", "").rstrip("0") or "0"
+    return "0.0" + str(zeros).translate(_SUB) + digits
+
+def fmt(v):
+    """Price label. Tiny values use compact subscript-zero notation so they fit."""
+    v = float(v)
+    if v < 0:
+        return r"\$-" + fmt(-v)[2:]  # fmt(-v) starts with \$
+    if v == 0:
+        r = "0"
+    elif v >= 1000:
+        r = f"{v:,.0f}"
+    elif v >= 10:
+        r = f"{v:.2f}"
+    elif v >= 0.01:
+        r = f"{v:.4f}"
+    elif v >= 0.001:
+        r = f"{v:.5f}".rstrip("0").rstrip(".")
+    else:
+        r = _fmt_tiny(v)
+    return "\\$" + r
+
+
+def footer(f, src, asof, y=0.012, fs=12, color=None):
+    t = f.text(0.5, y, f"Example only. General education, not financial advice. Data: {src}, as of {asof} Sydney time",
+           color=color or MUT, fontsize=fs, ha="center", va="center")
+    r = f.canvas.get_renderer(); W = f.get_window_extent(r).width * 0.98
+    if t.get_window_extent(r).width > W:
+        t.set_text(f"Example only. General education, not financial advice.\nData: {src}, as of {asof} Sydney time")
+        t.set_linespacing(1.3); t.set_y(y + 0.008)
+    while t.get_window_extent(r).width > W and t.get_fontsize() > 6:
+        t.set_fontsize(t.get_fontsize() - 0.5)
+    return t
+
+def norm(p):
+    """Normalise a level dict. Returns (p, note). Single enter wins; else midpoint of entry range."""
+    p = dict(p); note = None
+    if p.get("enter") is None:
+        if p.get("optimal") is not None: p["enter"] = p["optimal"]
+        elif p.get("entry_range") or p.get("entry"):
+            lo, hi = p.get("entry_range") or p.get("entry"); p["enter"] = (lo + hi) / 2; note = "midpoint of entry range"
+    return p, note
+
+def candles(coin, cdir=None, n=90):
+    fn = cdir and os.path.join(cdir, f"candles_{coin}.csv")
+    if fn and os.path.exists(fn):
+        return pd.read_csv(fn, parse_dates=["date"]).tail(n).reset_index(drop=True)
+    import urllib.request
+    u = f"https://api.pionex.com/api/v1/market/klines?symbol={coin}_USDT&interval=1D&limit={n}"
+    k = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20))["data"]["klines"]
+    d = pd.DataFrame(k).astype({c: float for c in ["open", "close", "high", "low"]}).sort_values("time")
+    d["date"] = pd.to_datetime(d.time.astype("int64"), unit="ms"); return d.tail(n).reset_index(drop=True)
+
+def plot_levels(ax, p, d, fs=1.0, ticks=15):
+    c = d.close.values; n = len(c); t = np.arange(n); lo, hi, sl = p["bottom"], p["top"], p["stop"]; r = hi - lo
+    ax.set_facecolor(PANEL); ax.axvspan(n-30, n-1, color="#ffffff", alpha=0.05)
+    ax.axhspan(lo, hi, color="#2ea043", alpha=0.12)
+    g = min(int(p.get("grids", 12)), 20) + 1
+    for y in (np.geomspace(lo, hi, g) if p.get("type") == "geometric" else np.linspace(lo, hi, g)):
+        ax.axhline(y, color=GRN, ls="--", lw=0.6, alpha=0.55)
+    ax.axhspan(*p["exit"], color=RED, alpha=0.16)
+    ax.axhline(hi, color=GRN, lw=1.8); ax.axhline(lo, color=GRN, lw=1.8); ax.axhline(sl, color=RED, lw=2.2)
+    col = np.where(d.close >= d.open, GRN, "#f85149")
+    ax.vlines(t, d.low, d.high, color=col, lw=0.8); ax.bar(t, (d.close-d.open).abs(), bottom=np.minimum(d.open, d.close), color=col, width=0.6)
+    ax.plot(t, c, color="#39d0ff", lw=1.8)
+    ax.scatter([n-1], [p["enter"]], marker="D", s=90*fs, color=LGRN, edgecolor="white", zorder=6)
+    ax.scatter([n-1], [c[-1]], s=120*fs, color=YEL, edgecolor="white", lw=1.5, zorder=7)
+    ax.set_ylim(min(d.low.min(), sl) - r*0.15, max(d.high.max(), hi) + r*0.3); ax.set_xlim(-1, n+1)
+    tk = list(range(0, n, ticks)); ax.set_xticks(tk); ax.set_xticklabels([d.date.iloc[i].strftime("%-d %b") for i in tk])
+    ax.yaxis.set_major_formatter(lambda v, _: fmt(v)); ax.tick_params(colors=TXT, labelsize=11*fs); ax.yaxis.tick_right()
+    for s in ax.spines.values(): s.set_color("#30363d")
+
+def level_rows(f, x, y, p, fs=1.0, step=0.06):
+    rows = [("EXIT ZONE (example)", f"{fmt(p['exit'][0])} – {fmt(p['exit'][1])}", "#ffa198"),
+            ("ENTER (example)", fmt(p["enter"]), GRN),
+            ("RANGE TOP (example)", fmt(p["top"]), LGRN), ("RANGE BOTTOM (example)", fmt(p["bottom"]), LGRN)]
+    for i, (lab, v, c) in enumerate(rows):
+        yy = y - i*step
+        f.text(x, yy, lab, color=c, fontsize=13*fs, weight="bold", va="center")
+        f.text(x, yy - step*0.42, v, color=TXT if i != 1 else GRN, fontsize=(15 if i != 1 else 19)*fs, weight="bold", va="center")
+
+def legend(f, x=0.70, y=0.86):
+    items = [(GRN, "Green = example entry zone (bot buys lower)"), (RED, "Red = example exit zone (bot sells higher) / stop-loss")]
+    for i, (c, t) in enumerate(items):
+        yy = y - i*0.028
+        f.add_artist(Rectangle((x, yy - 0.009), 0.014, 0.018, color=c, transform=f.transFigure))
+        f.text(x + 0.02, yy, t, color=TXT, fontsize=12, ha="left", va="center")
+
+def combined(four, src, asof, cdir, out):
+    f = plt.figure(figsize=(19.2, 10.8), dpi=100, facecolor=BG)
+    f.text(0.02, 0.955, "GRID BOT BUILDER", color=TXT, fontsize=20, weight="bold", va="center")
+    f.text(0.5, 0.955, "ELITE INTEL — MARKET CHECK", color=TXT, fontsize=28, weight="bold", ha="center", va="center")
+    f.add_artist(plt.Line2D([0.36, 0.64], [0.93, 0.93], color=RED, lw=3))
+    f.text(0.98, 0.955, asof.upper() + " SYDNEY", color=TXT, fontsize=18, ha="right", va="center")
+    f.text(0.02, 0.905, "BTC / ETH / SOL / XRP — EXAMPLE GRID LEVELS", color=RED, fontsize=17, weight="bold", va="center")
+    legend(f, y=0.912)
+    f.add_artist(plt.Line2D([0.01, 0.99], [0.875, 0.875], color="#2ea043", lw=1.2))
+    pos = [(0.015, 0.47), (0.51, 0.47), (0.015, 0.06), (0.51, 0.06)]; W, H = 0.475, 0.395
+    for (x, y), p in zip(pos, four):
+        f.add_artist(FancyBboxPatch((x, y), W, H, boxstyle="round,pad=0.004,rounding_size=0.01", fc=PANEL, ec="#2ea043", lw=1.5, transform=f.transFigure, zorder=-1))
+        f.text(x+0.012, y+H-0.03, p["coin"], color=TXT, fontsize=26, weight="bold", va="center")
+        f.text(x+0.075, y+H-0.03, "Now " + fmt(p["now"]), color=YEL, fontsize=24, weight="bold", va="center")
+        f.text(x+W-0.012, y+H-0.03, f"Example grid: {p['grids']} lines, {p['type']}", color=MUT, fontsize=13, ha="right", va="center")
+        f.text(x+0.012, y+H-0.072, p["reason"], color=TXT, fontsize=16, style="italic", va="center")
+        level_rows(f, x+0.012, y+H-0.108, p, fs=0.9, step=0.05)
+        f.text(x+0.012, y+0.035, f"STOP-LOSS (example) {fmt(p['stop'])}", color=RED, fontsize=26, weight="bold", va="center")
+        ax = f.add_axes([x+0.185, y+0.075, W-0.245, H-0.175]); plot_levels(ax, p, candles(p["coin"], cdir), fs=0.9, ticks=30)
+    footer(f, src, asof, y=0.022, fs=13)
+    f.savefig(out, facecolor=BG); plt.close(f)
+
+def coin_chart(p, src, asof, cdir, out):
+    f = plt.figure(figsize=(16, 9), dpi=100, facecolor=BG)
+    t = f.text(0.03, 0.94, p["coin"], color=TXT, fontsize=34, weight="bold", va="center")
+    bb = t.get_window_extent(f.canvas.get_renderer()).transformed(f.transFigure.inverted())
+    f.text(bb.x1 + 0.02, 0.94, "Now " + fmt(p["now"]), color=YEL, fontsize=30, weight="bold", va="center")
+    f.text(0.97, 0.94, f"Example grid: {p['grids']} lines, {p['type']}", color=MUT, fontsize=16, ha="right", va="center")
+    f.text(0.03, 0.88, p["reason"], color=TXT, fontsize=22, style="italic", va="center")
+    level_rows(f, 0.03, 0.79, p, fs=1.3, step=0.12)
+    ax = f.add_axes([0.32, 0.2, 0.6, 0.63]); plot_levels(ax, p, candles(p["coin"], cdir), fs=1.2)
+    f.text(0.03, 0.115, f"STOP-LOSS (example) {fmt(p['stop'])}", color=RED, fontsize=40, weight="bold", va="center")
+    f.text(0.92, 0.848, "Green band = example range · Red band = example exit zone", color=MUT, fontsize=13, ha="right", va="center")
+    footer(f, src, asof, y=0.03, fs=12)
+    f.savefig(out, facecolor=BG); plt.close(f)
+
+def funding_fg(b, out):
+    f = plt.figure(figsize=(16, 9), dpi=100, facecolor=BG)
+    f.text(0.5, 0.93, "FUNDING RATES & FEAR/GREED", color=TXT, fontsize=32, weight="bold", ha="center")
+    fu = b.get("funding", []); ax = f.add_axes([0.07, 0.15, 0.5, 0.68]); ax.set_facecolor(PANEL)
+    if fu:
+        names = [x["coin"] for x in fu]; v = [float(x["rate_pct"]) for x in fu]
+        ax.barh(names, v, color=[GRN if a >= 0 else RED for a in v])
+        for i, a in enumerate(v): ax.text(a, i, f" {a:+.4f}%", color=TXT, fontsize=16, va="center", ha="left" if a >= 0 else "right")
+        lo, hi = min(v + [0]), max(v + [0]); pad = (hi - lo) * 0.35 or 0.001
+        ax.set_xlim(lo - (pad if lo < 0 else 0), hi + (pad if hi > 0 else pad * 0.3))
+        ax.axvline(0, color=MUT); ax.invert_yaxis()
+    ax.set_title("Perp funding, % per 8h", color=TXT, fontsize=18); ax.tick_params(colors=TXT, labelsize=16)
+    for s in ax.spines.values(): s.set_color("#30363d")
+    fg = b.get("fear_greed") or {}
+    if fg:
+        v = int(fg["value"]); c = RED if v < 45 else (YEL if v <= 55 else GRN)
+        f.text(0.79, 0.6, str(v), color=c, fontsize=110, weight="bold", ha="center", va="center")
+        f.text(0.79, 0.42, fg.get("label", ""), color=c, fontsize=30, weight="bold", ha="center")
+        f.text(0.79, 0.34, "Crypto Fear & Greed (0–100)", color=MUT, fontsize=16, ha="center")
+    footer(f, b["sources"], b["asof"], y=0.03, fs=12); f.savefig(out, facecolor=BG); plt.close(f)
+
+def flows(b, out):
+    f = plt.figure(figsize=(16, 9), dpi=100, facecolor=BG)
+    f.text(0.5, 0.93, "FLOWS", color=TXT, fontsize=32, weight="bold", ha="center")
+    fl = b.get("flows", []); ax = f.add_axes([0.25, 0.15, 0.65, 0.68]); ax.set_facecolor(PANEL)
+    if fl:
+        names = [x["name"] for x in fl]; v = [float(x["usd_m"]) for x in fl]
+        ax.barh(names, v, color=[GRN if a >= 0 else RED for a in v])
+        for i, a in enumerate(v): ax.text(a, i, f" {'+' if a >= 0 else '-'}${abs(a):,.1f}M ", color=TXT, fontsize=16, va="center", ha="left" if a >= 0 else "right")
+        lo, hi = min(v + [0]), max(v + [0]); pad = (hi - lo) * 0.35 or 1
+        ax.set_xlim(lo - (pad if lo < 0 else 0), hi + (pad if hi > 0 else pad * 0.3))
+        ax.axvline(0, color=MUT); ax.invert_yaxis()
+    ax.set_title("Net flows, USD millions", color=TXT, fontsize=18); ax.tick_params(colors=TXT, labelsize=16)
+    for s in ax.spines.values(): s.set_color("#30363d")
+    footer(f, b["sources"], b["asof"], y=0.03, fs=12); f.savefig(out, facecolor=BG); plt.close(f)
+
+def _clip(h, n=100):
+    h = h.strip()
+    if len(h) <= n:
+        return h
+    return h[:n].rsplit(" ", 1)[0].rstrip(",;:-") + "…"
+
+
+def newstape(b, out):
+    f = plt.figure(figsize=(16, 3), dpi=100, facecolor="#8b0000")
+    f.text(0.015, 0.86, "NEWS TAPE · SYDNEY TIME", color="white", fontsize=18, weight="bold", va="center")
+    items = b.get("news", [])[:4]
+    for i, n in enumerate(items):
+        y = 0.68 - i*0.15
+        f.text(0.015, y, n["time"], color=YEL, fontsize=17, weight="bold", va="center")
+        f.text(0.11, y, _clip(n["headline"]).replace("$", r"\$"), color="white", fontsize=17, va="center")
+    footer(f, b["sources"], b["asof"], y=0.06, fs=11, color="#ffd0d0")
+    f.savefig(out, facecolor="#8b0000"); plt.close(f)
+
+
+# ---- PROPOSAL (4 Nov review): phone-first 3-image set, 1080x1350 portrait --------------------------
+# Font floor: a 1080px-wide image is shown ~390px wide on a phone (x0.361). At dpi 100, px_on_phone = pt * 1.389 * 0.361 = pt * 0.50.
+# MIN_BODY 22pt -> ~11px on phone; MIN_SMALL 18pt -> ~9px (ticks, footer only). Nothing on any image below MIN_SMALL.
+MIN_BODY, MIN_SMALL, PW, PH = 22, 18, 10.8, 13.5
+
+EXCH = r"\b(Pionex|Bybit|Binance|OKX|Coinbase|Kraken|Bitget|KuCoin|Gate\.io|MEXC|HTX|Huobi|Crypto\.com|Upbit|Bitstamp|Gemini)\b"
+def neutral(t):
+    """Strip exchange names from any on-image text (exchange-neutral rule)."""
+    t = re.sub(EXCH + r"[- ]?(public )?(API|spot|funding|perps?)?", "exchange data", str(t))
+    t = re.sub(r"(exchange data)(\s*[+,/&]\s*exchange data)+", r"\1", t)
+    return re.sub(r"\s{2,}", " ", t).strip()
+
+def footer_p(f, src, asof):
+    """ONE line, >= MIN_SMALL. Falls back to a shorter data label if the full source list doesn't fit."""
+    r = f.canvas.get_renderer(); W = f.get_window_extent(r).width * 0.96
+    for data in (neutral(src), "market data APIs"):
+        t = f.text(0.5, 0.018, f"Example levels only. Education only. Not financial advice. Data: {data}, as of {asof} Sydney time",
+                   color=MUT, fontsize=MIN_SMALL, ha="center", va="center")
+        if t.get_window_extent(r).width <= W: return t
+        t.remove()
+    # last resort (never below MIN_SMALL): same single sentence, wrapped
+    return f.text(0.5, 0.025, f"Example levels only. Education only. Not financial advice.\nData: market data APIs, as of {asof} Sydney time",
+                  color=MUT, fontsize=MIN_SMALL, ha="center", va="center", linespacing=1.2)
+
+def row(f, y, h, p, cdir):
+    """One coin row: name + now, example levels in big type, chart with range/exit/stop bands.
+
+    Side-by-side chart is the default (same layout as the other panes). If value
+    labels would still leave a squeezed sparkline — any tiny-priced coin whose
+    compact format somehow overflows, or any other long label — that row gets a
+    full-width chart under the labels so date ticks and the line stay legible.
+    """
+    r = f.canvas.get_renderer()
+    t = f.text(0.03, y+h-0.012, p["coin"], color=TXT, fontsize=30, weight="bold", va="top")
+    bb = t.get_window_extent(r).transformed(f.transFigure.inverted())
+    f.text(bb.x1 + 0.03, y+h-0.012, "Now " + fmt(p["now"]), color=YEL, fontsize=26, weight="bold", va="top")
+    lines = [("Example range", f"{fmt(p['bottom'])}–{fmt(p['top'])}", LGRN),
+             ("Example entry", fmt(p["enter"]), GRN),
+             ("Example exit", f"{fmt(p['exit'][0])}–{fmt(p['exit'][1])}", "#ffa198"),
+             ("Example stop", fmt(p["stop"]), RED)]
+    xmax = 0.275
+    probes = []
+    for lab, v, c in lines:
+        pr = f.text(0.275, 0, v, ha="left", color=c, fontsize=MIN_BODY, weight="bold", va="top", alpha=0)
+        xmax = max(xmax, pr.get_window_extent(r).transformed(f.transFigure.inverted()).x1)
+        probes.append(pr)
+    for pr in probes:
+        pr.remove()
+    side_x0 = max(0.62, xmax + 0.04)
+    use_side = (0.86 - side_x0) >= 0.20
+    if use_side:
+        for i, (lab, v, c) in enumerate(lines):
+            yy = y + h - 0.06 - i*0.034
+            f.text(0.03, yy, f"{lab}:", color=c, fontsize=MIN_BODY, va="top")
+            f.text(0.275, yy, v, ha="left", color=c, fontsize=MIN_BODY, weight="bold", va="top")
+        ax = f.add_axes([side_x0, y+0.025, 0.86 - side_x0, h-0.045])
+        plot_levels(ax, p, candles(p["coin"], cdir), fs=MIN_SMALL/11, ticks=45 if 0.86 - side_x0 >= 0.2 else 90)
+    else:
+        # Full-width chart under the example levels so nothing clips.
+        for i, (lab, v, c) in enumerate(lines):
+            yy = y + h - 0.048 - i*0.026
+            f.text(0.03, yy, f"{lab}:", color=c, fontsize=MIN_BODY, va="top")
+            f.text(0.275, yy, v, ha="left", color=c, fontsize=MIN_BODY, weight="bold", va="top")
+        ch = max(0.10, h * 0.40)
+        ax = f.add_axes([0.08, y+0.016, 0.80, ch])
+        plot_levels(ax, p, candles(p["coin"], cdir), fs=MIN_SMALL/11, ticks=30)
+    ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(3))
+    f.add_artist(plt.Line2D([0.03, 0.97], [y, y], color="#30363d", lw=1))
+
+
+def stack(coins, title, src, asof, cdir, out):
+    f = plt.figure(figsize=(PW, PH), dpi=100, facecolor=BG)
+    f.text(0.03, 0.965, title, color=TXT, fontsize=30, weight="bold", va="center")
+    f.text(0.03, 0.93, "Green band = example range · Red = example exit zone / example stop", color=MUT, fontsize=MIN_SMALL, va="center")
+    n = len(coins); top, bot = 0.905, 0.06; h = (top - bot) / max(n, 3)
+    for i, p in enumerate(coins): row(f, top - (i+1)*h, h, p, cdir)
+    footer_p(f, src, asof); f.savefig(out, facecolor=BG); plt.close(f)
+
+def dashboard(b, out):
+    """Funding + Fear & Greed + flows in one image. Funding chart uses the SAME reading quoted in the post."""
+    f = plt.figure(figsize=(PW, PH), dpi=100, facecolor=BG)
+    f.text(0.03, 0.965, "MOOD & MONEY FLOWS", color=TXT, fontsize=30, weight="bold", va="center")
+    fg = b.get("fear_greed") or {}
+    if fg:
+        v = int(fg["value"]); c = RED if v < 45 else (YEL if v <= 55 else GRN)
+        f.text(0.03, 0.86, f"Fear & Greed: {v}", color=c, fontsize=44, weight="bold", va="center")
+        f.text(0.03, 0.81, f"{fg.get('label','')} (0 = fear, 100 = greed)", color=MUT, fontsize=MIN_BODY, va="center")
+    for (key, lab, fmtv, yb) in (("funding", "Funding, % per 8h", lambda a: f"{a:+.4f}%", 0.45), ("flows", "ETF net flows, US$M", lambda a: f"{a:+,.1f}", 0.09)):
+        rows = b.get(key, [])
+        ax = f.add_axes([0.30, yb, 0.62, 0.25]); ax.set_facecolor(PANEL)
+        dt_ = sorted({m for x in rows for m in re.findall(r"\((.*?)\)", x.get("name", ""))})
+        if dt_: lab += " · " + ", ".join(dt_)
+        f.text(0.03, yb+0.28, lab, color=TXT, fontsize=26, weight="bold", va="center")
+        if rows:
+            names = [re.sub(r"\s*\(.*?\)", "", x.get("coin") or x.get("name")) for x in rows]; v = [float(x.get("rate_pct", x.get("usd_m", 0))) for x in rows]
+            ax.barh(names, v, color=[GRN if a >= 0 else RED for a in v]); ax.axvline(0, color=MUT); ax.invert_yaxis()
+            m = max(abs(a) for a in v) or 1; ax.set_xlim(-m*1.6, m*1.6); ax.set_xticks([])
+            for i, a in enumerate(v): ax.text(a, i, f" {fmtv(a)} ", color=TXT, fontsize=MIN_SMALL, va="center", ha="left" if a >= 0 else "right")
+        ax.tick_params(colors=TXT, labelsize=MIN_BODY)
+        for s in ax.spines.values(): s.set_color("#30363d")
+    footer_p(f, b["sources"], b["asof"]); f.savefig(out, facecolor=BG); plt.close(f)
+
+def empty_watched(b, out):
+    """Portrait placeholder when the brief lists no rotation picks, so the 3-image set stays complete."""
+    f = plt.figure(figsize=(PW, PH), dpi=100, facecolor=BG)
+    f.text(0.03, 0.965, "COINS WATCHED · EXAMPLE LEVELS", color=TXT, fontsize=30, weight="bold", va="center")
+    f.text(0.03, 0.93, "Green band = example range · Red = example exit zone / example stop", color=MUT, fontsize=MIN_SMALL, va="center")
+    ax = f.add_axes([0.06, 0.22, 0.88, 0.62])
+    ax.set_facecolor(PANEL)
+    for s in ax.spines.values(): s.set_color("#30363d")
+    ax.set_xticks([]); ax.set_yticks([])
+    ax.text(0.5, 0.70, "No rotation picks this run.", color=TXT, fontsize=28, weight="bold", ha="center", va="center", transform=ax.transAxes)
+    ax.text(0.5, 0.46,
+            "No coin in the rotation screen cleared the example-range\ncriteria, including the example-stop rule on the\nlatest daily close.",
+            color=MUT, fontsize=MIN_BODY, ha="center", va="center", transform=ax.transAxes, linespacing=1.45)
+    ax.text(0.5, 0.22, "This describes the screen result, not a signal.", color=MUT, fontsize=MIN_BODY, ha="center", va="center", transform=ax.transAxes)
+    footer_p(f, b["sources"], b["asof"]); f.savefig(out, facecolor=BG); plt.close(f)
+
+def proposal_set(b, four, picks, cdir, out):
+    stack(four, "BIG FOUR · EXAMPLE GRID LEVELS", b["sources"], b["asof"], cdir, f"{out}/big-four.png")
+    if picks:
+        stack(picks, "COINS WATCHED · EXAMPLE LEVELS", b["sources"], b["asof"], cdir, f"{out}/watched.png")
+    else:
+        empty_watched(b, f"{out}/watched.png")
+    dashboard(b, f"{out}/market.png")
+
+def load_brief(path):
+    import yaml
+    m = re.search(r"```ya?ml\s*\n(.*?)```", open(path).read(), re.S)
+    if not m: sys.exit(f"No ```yaml block in {path}")
+    return yaml.safe_load(m.group(1))
+
+def main():
+    a = argparse.ArgumentParser(); a.add_argument("date", nargs="?"); a.add_argument("slot", nargs="?", choices=["am", "pm"])
+    a.add_argument("--levels"); a.add_argument("--legacy", action="store_true", help="old 7-image 1920/1600 set (past posts only)"); a.add_argument("--candles"); a.add_argument("--out"); a.add_argument("--scores", help="scores.csv (sample mode)"); a.add_argument("--bt", help="research/bt.json (sample mode)")
+    g = a.parse_args(); notes = []
+    if g.levels:  # sample mode from select.py levels.json
+        L = json.load(open(g.levels)); sc = pd.read_csv(g.scores).set_index("coin"); bt = json.load(open(g.bt))
+        b = dict(asof=L["asof"].replace(" oct ", " Oct "), sources=L["source"], four=L["four"], picks=L["picks"])
+        for p in b["four"] + b["picks"]:
+            p["reason"] = data_reason(sc.loc[p["coin"], "cross30"], bt[p["coin"]]["inside"])
+            print("REASON", p["coin"], "cross30=%s inside90=%s ->" % (sc.loc[p["coin"], "cross30"], bt[p["coin"]]["inside"]), p["reason"])
+        out, cdir = g.out, g.candles
+    else:
+        b = load_brief(f"{ROOT}/research/{g.date}-{g.slot}.md"); out = g.out or f"{ROOT}/creative/{g.date}-{g.slot}"; cdir = g.candles
+    os.makedirs(out, exist_ok=True)
+    four = []; picks = []
+    for src, dst in ((b["four"], four), (b.get("picks", []), picks)):
+        for p in src:
+            q, note = norm(p)
+            if not q.get("reason") and "cross30" in q: q["reason"] = data_reason(q["cross30"], q["inside90"])
+            dst.append(q)
+            if note: notes.append(f"{q['coin']}: {note}")
+    if not g.levels and not g.legacy:
+        proposal_set(b, four, picks, cdir, out); print("\n".join(sorted(os.listdir(out)))); return
+    combined(four, b["sources"], b["asof"], cdir, f"{out}/combined.png")
+    for p in [q for q in (four + picks if g.levels else picks) if not (g.levels and q["coin"] in SAMPLE_SKIP)]: coin_chart(p, b["sources"], b["asof"], cdir, f"{out}/{p['coin'].lower()}.png")
+    if not g.levels:
+        funding_fg(b, f"{out}/funding-feargreed.png"); flows(b, f"{out}/flows.png"); newstape(b, f"{out}/newstape.png")
+    print("\n".join(sorted(os.listdir(out)))); [print("NOTE", n) for n in notes]
+
+if __name__ == "__main__": main()
