@@ -130,6 +130,45 @@ def candles(coin, cdir=None, n=90):
     d = pd.DataFrame(k).astype({c: float for c in ["open", "close", "high", "low"]}).sort_values("time")
     d["date"] = pd.to_datetime(d.time.astype("int64"), unit="ms"); return d.tail(n).reset_index(drop=True)
 
+# ---- STOP CHECK (7 Dec 2026, Stewart-approved: permanent) -----------------------------------------
+# A big-four coin whose latest COMPLETED UTC daily close, or whose Now price, is below the slot's example stop is drawn
+# "Example range: NOT ACTIVE" (no range/entry/exit boxes or green bands; Now row + dashed example-stop line kept).
+# The per-coin close/stop/Now values are written to <out>/stop-check.json. qa_stop_check.py re-checks the finished card.
+import datetime as _dt
+
+def last_completed_close(coin, cdir=None, today_utc=None):
+    """(close, 'YYYY-MM-DD') of the last CLOSED UTC daily candle: the newest candle dated before today (UTC)."""
+    today_utc = today_utc or _dt.datetime.now(_dt.timezone.utc).date()
+    d = candles(coin, cdir, 5)
+    d = d[d.date.dt.date < today_utc]
+    if d.empty: raise ValueError(f"{coin}: no completed daily candle before {today_utc}")
+    return float(d.close.iloc[-1]), str(d.date.iloc[-1].date())
+
+def stop_check(four, cdir=None, today_utc=None):
+    """Annotate each big-four dict in place (lastclose, lastclose_date, inactive, inactive_reason); return sidecar records.
+    Inactive if latest completed close < stop OR Now < stop. If the close cannot be fetched, falls back to Now only and says so."""
+    recs = []
+    for p in four:
+        stop, now = float(p["stop"]), float(p["now"]); err = None
+        try: close, cdate = last_completed_close(p["coin"], cdir, today_utc)
+        except Exception as e: close, cdate, err = None, None, f"{type(e).__name__}: {e}"[:160]; print(f"WARNING stop-check {p['coin']}: close unavailable ({err}); using Now only")
+        cb = close is not None and close < stop; nb = now < stop
+        p["lastclose"], p["lastclose_date"] = close, cdate
+        p["inactive"] = bool(cb or nb); p["inactive_reason"] = "both" if (cb and nb) else "close" if cb else "now" if nb else None
+        recs.append(dict(coin=p["coin"], stop=stop, now=now, last_completed_close=close, last_completed_close_utc_date=cdate,
+                         close_below_stop=cb, now_below_stop=nb, not_active=p["inactive"], reason=p["inactive_reason"], close_error=err))
+    return recs
+
+def write_stop_check(recs, b, out):
+    doc = dict(asof=b["asof"], generated_utc=_dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+               rule="NOT ACTIVE if latest completed UTC daily close < example stop OR Now < example stop",
+               close_source="Pionex public 1D klines (last closed UTC candle)", coins=recs)
+    json.dump(doc, open(f"{out}/stop-check.json", "w"), indent=1)
+    print("STOP CHECK  coin   completed-close(UTC date)        stop          Now   status")
+    for r in recs:
+        c = "n/a" if r["last_completed_close"] is None else f"{r['last_completed_close']:<12.10g}({r['last_completed_close_utc_date']})"
+        print(f"            {r['coin']:<5} {c:<30} {r['stop']:<12.10g} {r['now']:<10.10g} " + (f"NOT ACTIVE ({r['reason']})" if r["not_active"] else "active"))
+
 def plot_levels(ax, p, d, fs=1.0, ticks=15):
     c = d.close.values; n = len(c); t = np.arange(n); lo, hi, sl = p["bottom"], p["top"], p["stop"]; r = hi - lo
     ax.set_facecolor(PANEL); ax.axvspan(n-30, n-1, color="#ffffff", alpha=0.05)
@@ -280,6 +319,28 @@ def footer_p(f, src, asof):
     return f.text(0.5, 0.025, f"Example levels only. Education only. Not financial advice.\nData: market data APIs, as of {asof} Sydney time",
                   color=MUT, fontsize=MIN_SMALL, ha="center", va="center", linespacing=1.2)
 
+def row_inactive(f, y, h, p, cdir):
+    """Big-four row whose example range is not active (close and/or Now below the example stop). Same look as the 5-7 Dec hand fixes."""
+    r = f.canvas.get_renderer()
+    t = f.text(0.03, y+h-0.012, p["coin"], color=TXT, fontsize=30, weight="bold", va="top")
+    bb = t.get_window_extent(r).transformed(f.transFigure.inverted())
+    f.text(bb.x1 + 0.03, y+h-0.012, "Now " + fmt(p["now"]), color=YEL, fontsize=26, weight="bold", va="top")
+    f.text(0.03, y+h-0.06, "Example range: NOT ACTIVE", color=RED, fontsize=MIN_BODY, weight="bold", va="top")
+    if p.get("inactive_reason") == "now":   # close still above the stop, but Now is below it
+        lines = ["Latest daily close " + fmt(p["lastclose"]), "Now price is below the example", "invalidation (" + fmt(p["stop"]) + "). Not in play."]
+    else:
+        lc = "Latest daily close " + fmt(p["lastclose"]) if p.get("lastclose") is not None else "Now price"
+        lines = [lc, "is below the example invalidation", "(" + fmt(p["stop"]) + "). Previous range not in play."]
+    for i, ln in enumerate(lines): f.text(0.03, y+h-0.094-i*0.034, ln, color=TXT, fontsize=MIN_BODY, va="top")
+    ax = f.add_axes([0.62, y+0.025, 0.24, h-0.045]); d = candles(p["coin"], cdir); c = d.close.values; n = len(c)
+    ax.set_facecolor(PANEL); ax.plot(np.arange(n), c, color="#39d0ff", lw=1.8); ax.axhline(p["stop"], color=RED, lw=2.2, ls="--")
+    ax.scatter([n-1], [c[-1]], s=120*MIN_SMALL/11, color=YEL, edgecolor="white", lw=1.5, zorder=7)
+    tk = list(range(0, n, 45)); ax.set_xticks(tk); ax.set_xticklabels([d.date.iloc[i].strftime("%-d %b") for i in tk])
+    ax.yaxis.set_major_formatter(lambda v, _: fmt(v)); ax.tick_params(colors=TXT, labelsize=MIN_SMALL); ax.yaxis.tick_right()
+    ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(3))
+    for s_ in ax.spines.values(): s_.set_color("#30363d")
+    f.add_artist(plt.Line2D([0.03, 0.97], [y, y], color="#30363d", lw=1))
+
 def row(f, y, h, p, cdir):
     """One coin row: name + now, example levels in big type, chart with range/exit/stop bands.
 
@@ -288,6 +349,7 @@ def row(f, y, h, p, cdir):
     compact format somehow overflows, or any other long label — that row gets a
     full-width chart under the labels so date ticks and the line stay legible.
     """
+    if p.get("inactive"): return row_inactive(f, y, h, p, cdir)   # stop check: close or Now below example stop
     r = f.canvas.get_renderer()
     t = f.text(0.03, y+h-0.012, p["coin"], color=TXT, fontsize=30, weight="bold", va="top")
     bb = t.get_window_extent(r).transformed(f.transFigure.inverted())
@@ -375,6 +437,7 @@ def empty_watched(b, out):
     footer_p(f, b["sources"], b["asof"]); f.savefig(out, facecolor=BG); plt.close(f)
 
 def proposal_set(b, four, picks, cdir, out):
+    write_stop_check(stop_check(four, cdir), b, out)   # sets p["inactive"] used by row(); writes <out>/stop-check.json
     stack(four, "BIG FOUR · EXAMPLE GRID LEVELS", b["sources"], b["asof"], cdir, f"{out}/big-four.png")
     if picks:
         stack(picks, "COINS WATCHED · EXAMPLE LEVELS", b["sources"], b["asof"], cdir, f"{out}/watched.png")
@@ -390,7 +453,7 @@ def load_brief(path):
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument("date", nargs="?"); a.add_argument("slot", nargs="?", choices=["am", "pm"])
-    a.add_argument("--levels"); a.add_argument("--legacy", action="store_true", help="old 7-image 1920/1600 set (past posts only)"); a.add_argument("--candles"); a.add_argument("--out"); a.add_argument("--scores", help="scores.csv (sample mode)"); a.add_argument("--bt", help="research/bt.json (sample mode)")
+    a.add_argument("--levels"); a.add_argument("--legacy", action="store_true", help="old 7-image 1920/1600 set (past posts only)"); a.add_argument("--candles"); a.add_argument("--out"); a.add_argument("--scores", help="scores.csv (sample mode)"); a.add_argument("--bt", help="research/bt.json (sample mode)"); a.add_argument("--brief", help="brief .md to read instead of research/{date}-{slot}.md (tests)")
     g = a.parse_args(); notes = []
     if g.levels:  # sample mode from select.py levels.json
         L = json.load(open(g.levels)); sc = pd.read_csv(g.scores).set_index("coin"); bt = json.load(open(g.bt))
@@ -400,7 +463,7 @@ def main():
             print("REASON", p["coin"], "cross30=%s inside90=%s ->" % (sc.loc[p["coin"], "cross30"], bt[p["coin"]]["inside"]), p["reason"])
         out, cdir = g.out, g.candles
     else:
-        b = load_brief(f"{ROOT}/research/{g.date}-{g.slot}.md"); out = g.out or f"{ROOT}/creative/{g.date}-{g.slot}"; cdir = g.candles
+        b = load_brief(g.brief or f"{ROOT}/research/{g.date}-{g.slot}.md"); out = g.out or f"{ROOT}/creative/{g.date}-{g.slot}"; cdir = g.candles
     os.makedirs(out, exist_ok=True)
     four = []; picks = []
     for src, dst in ((b["four"], four), (b.get("picks", []), picks)):
