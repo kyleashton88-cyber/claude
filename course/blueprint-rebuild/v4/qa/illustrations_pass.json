@@ -1,0 +1,12 @@
+{
+ "standard": "Machine checks (qa_illustrations.py, OCR at 2x) plus a visual review of every machine pass on 10 Dec 2026 AEDT. Pass = legible at 28px or larger, one clear idea that matches the beat, no prompt text, no forecast or profit claim, no jargon the lesson does not teach.",
+ "BP-04": [3, 8, 17, 22, 29, 44, 46, 53, 54, 57, 58, 62, 65, 66, 70, 74, 100],
+ "BP-04_failed_visual_review": {
+  "5": "dense small labels, cluttered", "32": "mostly empty frame, jargon 'neutral reference level'",
+  "33": "abstract shapes, idea cannot be read with the sound off", "34": "says the path 'helps predict what happens', which the lesson rules out",
+  "63": "slogan chip 'Built for a Spot Grid'", "72": "layout does not show inside vs near the top/bottom clearly",
+  "81": "untaught jargon (resistance, support) and an unexplained 'Count = 6'", "91": "confusing message, 'no reliable order can be assumed'",
+  "97": "dense small labels and untaught 'range entry'"
+ },
+ "BP-05_to_BP-11": "All 316 illustration slots are empty code placeholders (under 3% of the frame drawn). None pass. These need ChatGPT images."
+}

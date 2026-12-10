@@ -1,0 +1,8 @@
+# Rendered media never goes in git or Git LFS.
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.aac
+__pycache__/
