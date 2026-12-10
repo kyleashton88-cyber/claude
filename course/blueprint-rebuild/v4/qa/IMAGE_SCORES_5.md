@@ -1,0 +1,37 @@
+# The five previously unscored images, BP-04 to BP-11
+
+Scored 10 Dec 2026 (AEDT) against the existing rubric (`blueprint-image-qa/REPORT.md`, `skills/image-quality-standard`):
+clarity / composition / craft / brand / legibility / character / label accuracy, 1 to 5. Pass = every category 4 or
+more and no hard fail. "-" means the category does not apply.
+
+## Shared across all eight lessons
+
+| Image | Scores | Result | Notes |
+|---|---|---|---|
+| Title art, full cover (`course/images/style-ref/01M6MSHVNHX3WQH81XS8KQK1HT.png`) | 4 / 4 / 4 / 3 / 2 / 4 / 1 | **FAIL** (hard fail) | Prints "Consistent returns" and "Proven strategy", shows coin logos and an author name, and the feature-strip text is tiny. Never shown full frame. |
+| Title art, GRID BOT BUILDER wordmark crop only (the only use) | 5 / 5 / 4 / 5 / 4 / - / 5 | PASS | The letter-spaced "BUILDER" is logo art, not text; it reads at 150 px on the title card and is a logo mark in the 58 px header. |
+| Mascot (`course/images/mascot/blueprint-mascot.png`) | 5 / 5 / 5 / 5 / - / 5 / - | PASS | Dark background keyed out; never cropped. |
+
+## Per lesson (code-drawn by the v4 renderer)
+
+| Lesson | Title card | End card | Thumbnail (1280x720) |
+|---|---|---|---|
+| BP-04 | 5/4/4/5/5/5/5 PASS | 5/4/4/5/5/5/5 PASS | 5/4/4/5/5/5/5 PASS |
+| BP-05 | 5/4/4/5/5/5/5 PASS | 5/4/4/5/5/5/5 PASS | 5/4/4/5/5/5/5 PASS |
+| BP-06 | 5/4/4/5/5/5/5 PASS | 5/4/4/5/5/5/5 PASS | 5/4/4/5/5/5/5 PASS |
+| BP-07 | 5/4/4/5/5/5/5 PASS | 5/4/4/5/5/5/5 PASS | 5/4/4/5/5/5/5 PASS |
+| BP-08 | 5/4/4/5/5/5/5 PASS | 5/4/4/5/5/5/5 PASS | 5/4/4/5/5/5/5 PASS |
+| BP-09 | 5/4/4/5/5/5/5 PASS | 5/4/4/5/5/5/5 PASS | 5/4/4/5/5/5/5 PASS |
+| BP-10 | 5/4/4/5/5/5/5 PASS | 5/4/4/5/5/5/5 PASS | 5/4/4/5/5/5/5 PASS |
+| BP-11 | 5/4/4/5/5/5/5 PASS | 5/4/4/5/5/5/5 PASS | 5/4/4/5/5/5/5 PASS |
+
+Composition is 4 rather than 5 on every card: the title card leaves the lower third empty, and the end card's lower
+half is empty now that it shows only the spoken words (the next-lesson line and the caption). Every line on these cards
+is 28 px or larger at 1080p. The title appears once, on the title card. The end card names the next lesson exactly as
+spoken; BP-11's reads "End of the Blueprint. The spot page stands."
+
+## Illustration beats (the 357 in visuals-25nov)
+
+See `illustrations.json` (machine checks) and `illustrations_pass.json` (visual review). BP-04: 17 pass and are used.
+BP-05 to BP-11: all 316 are empty code placeholders and none pass; they need ChatGPT images (`gen_images.py`, waiting
+on `api.openai.com` network access and an `OPENAI_API_KEY`).

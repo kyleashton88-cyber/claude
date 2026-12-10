@@ -200,8 +200,8 @@ def assign(number: str, beats: list[dict], timing: dict) -> None:
     for b in beats:
         b["kind"] = None
     for b in beats:
-        if b["p"] == 0:
-            b["kind"] = "title"
+        if b["p"] == 0 and b["n"] == 0:
+            b["kind"] = "title"  # one title card; a long title line hands its second beat to the opening card
         elif b["p"] == disc_p:
             b["kind"] = "disclaimer"
         elif end_p is not None and b["p"] == end_p:

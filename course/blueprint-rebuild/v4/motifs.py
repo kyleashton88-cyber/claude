@@ -12,16 +12,17 @@ import re
 from style import CYAN, DIM, GLASS, LINE, WHITE, Log, one_line
 
 RULES = [
+    ("skip", r"\b(margin|liquidation|liquidated|leverage|borrowed|borrow|isolated|cross|contract|contracts|multiple|futures)\b"),
     ("stop", r"\b(stop|finish|confirmed|confirm)\b"),
     ("fee", r"\b(fee|fees|cost|cents|dollar|dollars|charge)\b"),
     ("break", r"\b(break|jump|leaves?|left|outside|trend)\b"),
     ("band", r"\b(range|ranging|inside|top line|bottom line|middle|near the top|near the bottom)\b"),
     ("ladder", r"\b(gap|gaps|ladder|lines|spacing|step|grids?)\b"),
     ("calendar", r"\b(date|dates|day|daily|UTC|October|July|August|September|March|window)\b"),
-    ("page", r"\b(page|write|written|notebook|paper|form|label|sentence|card)\b"),
+    ("page", r"\b(page|pages|write|written|notebook|notes|paper|form|label|sentence|card|bring|keep)\b"),
     ("check", r"\b(check|recount|count|question|answer|self-check)\b"),
 ]
-LABELS = {"stop": "Stop rule", "fee": "Fee", "ladder": "Lines and gaps", "break": "Leaves the lines",
+LABELS = {"skip": "Not taught here", "stop": "Stop rule", "fee": "Fee", "ladder": "Lines and gaps", "break": "Leaves the lines",
           "band": "Inside the range", "calendar": "Daily closing price", "page": "Your page", "check": "Check it"}
 
 
@@ -30,7 +31,8 @@ def pick(text: str, previous: str | None) -> str | None:
     for name in hits:
         if name != previous:
             return name
-    return None
+    # Only the same diagram fits again: keep it (the key line still changes) rather than show the mascot.
+    return hits[0] if hits else None
 
 
 def draw(dr, log: Log, name: str, box: tuple) -> None:
@@ -84,6 +86,12 @@ def draw(dr, log: Log, name: str, box: tuple) -> None:
                for k in range(8)]
         dr.polygon(pts, outline=CYAN, fill=(0, 70, 92), width=8)
         dr.line([(cx - r * 0.45, cy), (cx + r * 0.45, cy)], fill=WHITE, width=14)
+    elif name == "skip":
+        dr.rounded_rectangle((cx - s, cy - s * 0.7, cx + s, cy + s * 0.7), 16, outline=LINE, width=5)
+        pts = [(cx - s * 0.8 + k * s * 0.32, cy + (0.35 if k % 2 == 0 else -0.25) * s) for k in range(6)]
+        dr.line(pts, fill=DIM, width=6)
+        dr.ellipse((cx - s * 0.95, cy - s * 0.95, cx + s * 0.95, cy + s * 0.95), outline=CYAN, width=10)
+        dr.line([(cx - s * 0.67, cy + s * 0.67), (cx + s * 0.67, cy - s * 0.67)], fill=CYAN, width=10)
     elif name == "check":
         dr.ellipse((cx - s, cy - s, cx + s, cy + s), outline=CYAN, width=8)
         dr.line([(cx - s * 0.45, cy), (cx - s * 0.1, cy + s * 0.35), (cx + s * 0.5, cy - s * 0.35)],

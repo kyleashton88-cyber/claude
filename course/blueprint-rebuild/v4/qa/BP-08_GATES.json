@@ -26,17 +26,15 @@
    "bare_silences": []
   },
   "holds": {
-   "pass": false,
+   "pass": true,
    "longest_hold_s": 7.725,
    "beats": 152,
-   "freezedetect_8s": [
-    10.3
-   ]
+   "freezedetect_8s": []
   },
   "text": {
    "pass": true,
    "min_px": 28,
-   "lines": 1045,
+   "lines": 1050,
    "illustrations_used": 0,
    "illustrations_not_on_pass_list": []
   },
@@ -56,7 +54,7 @@
    "hits": []
   }
  },
- "all_gates_pass": false,
+ "all_gates_pass": true,
  "beat_kinds": {
   "title": 1,
   "disclaimer": 6,
@@ -69,12 +67,12 @@
   "layout": 9,
   "typography": 9,
   "pacing": 8,
-  "frozen_frames": 5,
+  "frozen_frames": 9,
   "clutter": 8,
   "text_overflow": 9,
   "audio": 9,
   "music": 8
  },
- "overall": 8.12,
- "picture_share": 0.65
+ "overall": 8.62,
+ "picture_share": 0.67
 }

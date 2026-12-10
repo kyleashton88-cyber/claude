@@ -162,7 +162,7 @@ HEROES = {
             ("sum", "Page two: 72,715 − 56,555 = 16,160"), ("kv", "Summer width", "5,401"),
             ("head", "Do not copy 900"),
         ]),
-        H("10-3", [r"changes the range and nothing else", r"range changes"], "One change", [
+        H("10-3", [r"change the range and nothing else", r"change one thing", r"one change is the range"], "One change", [
             ("kv", "Range", "changes"), ("kv", "Pair", "stays bitcoin"), ("kv", "Spot", "stays coins you hold"),
         ], example=False),
         H("10-4", [r"[Mm]ultiple"], "Not this", [
@@ -405,7 +405,7 @@ def _buckets(dr, log, hero, box, shown, _extra):
         one_line(dr, log, f"Page {i + 1}", (cx + cw / 2, y0 + 110), 48, "bold", WHITE, anchor="ma")
         sy = y0 + 300
         dr.line([(cx + 120, sy), (cx + cw - 120, sy)], fill=CYAN, width=5)
-        one_line(dr, log, "its own stop line", (cx + cw / 2, sy + 24), 36, "bold", CYAN, anchor="ma")
+        one_line(dr, log, f"Page {i + 1} stop line", (cx + cw / 2, sy + 24), 36, "bold", CYAN, anchor="ma")
 
 
 LAYOUTS = {"rows": _rows, "ladder": _ladder, "shapes": _shapes, "twocol": _twocol, "inside": _inside,
