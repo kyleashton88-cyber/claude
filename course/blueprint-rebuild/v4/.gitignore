@@ -6,3 +6,4 @@
 *.m4a
 *.aac
 __pycache__/
+.env.local

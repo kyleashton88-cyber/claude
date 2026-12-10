@@ -213,7 +213,7 @@ def _said_rows(hero, said: str) -> int:
     return last
 
 
-def draw(im, log: Log, hero, step: int, extra_text: str = "", said: str = "") -> None:
+def draw(im, log: Log, hero, step: int, extra_text: str = "", said: str = "", span: int = 1) -> None:
     """Draw the card into STAGE. Rows build with the narration, one more per beat at least."""
     dr = ImageDraw.Draw(im)
     x0, y0, x1, y1 = STAGE
@@ -222,8 +222,14 @@ def draw(im, log: Log, hero, step: int, extra_text: str = "", said: str = "") ->
     if hero["example"]:
         example_badge(dr, log, x1 - 32, y0 + 28)
     body = (x0 + 40, y0 + 110, x1 - 40, y1 - 36)
+    import math
+    need = rows_needed(hero)
     floor = 2 if len(hero["rows"]) >= 4 else 1
-    shown = min(rows_needed(hero), max(step + 1, _said_rows(hero, said) if hero["layout"] == "rows" else 0, floor if hero["layout"] == "rows" else 1))
+    # Build in step with the beats so the whole card is up by its last beat,
+    # and never behind a figure that has already been spoken.
+    paced = math.ceil((step + 1) / max(1, span) * need)
+    said_rows = _said_rows(hero, said) if hero["layout"] == "rows" else 0
+    shown = min(need, max(step + 1, paced, said_rows, floor if hero["layout"] == "rows" else 1))
     fn = LAYOUTS[hero["layout"]]
     fn(dr, log, hero, body, shown, extra_text)
 

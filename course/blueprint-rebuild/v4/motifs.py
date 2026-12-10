@@ -14,9 +14,9 @@ from style import CYAN, DIM, GLASS, LINE, WHITE, Log, one_line
 RULES = [
     ("stop", r"\b(stop|finish|confirmed|confirm)\b"),
     ("fee", r"\b(fee|fees|cost|cents|dollar|dollars|charge)\b"),
-    ("ladder", r"\b(gap|gaps|ladder|lines|spacing|step|grids?)\b"),
     ("break", r"\b(break|jump|leaves?|left|outside|trend)\b"),
-    ("band", r"\b(range|inside|top line|bottom line|middle|near the top|near the bottom)\b"),
+    ("band", r"\b(range|ranging|inside|top line|bottom line|middle|near the top|near the bottom)\b"),
+    ("ladder", r"\b(gap|gaps|ladder|lines|spacing|step|grids?)\b"),
     ("calendar", r"\b(date|dates|day|daily|UTC|October|July|August|September|March|window)\b"),
     ("page", r"\b(page|write|written|notebook|paper|form|label|sentence|card)\b"),
     ("check", r"\b(check|recount|count|question|answer|self-check)\b"),

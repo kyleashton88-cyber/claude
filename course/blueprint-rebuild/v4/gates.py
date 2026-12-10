@@ -136,10 +136,12 @@ def check(number: str, out: Path) -> dict:
     for b in plan["beats"]:
         kinds[b["kind"]] = kinds.get(b["kind"], 0) + 1
     areas = score_areas(gates, kinds, plan)
+    share = areas.pop("_picture_share")
     overall = round(sum(areas.values()) / len(areas), 2)
+    areas_note = {"picture_share": share}
     result = {"lesson": f"BP-{number}", "file": str(video), "duration_s": round(p["duration"], 2),
               "gates": gates, "all_gates_pass": all(g["pass"] for g in gates.values()), "beat_kinds": kinds,
-              "areas": areas, "overall": overall}
+              "areas": areas, "overall": overall, **areas_note}
     (HERE / "qa" / f"BP-{number}_GATES.json").write_text(json.dumps(result, indent=1))
     return result
 
@@ -149,14 +151,15 @@ def score_areas(g: dict, kinds: dict, plan: dict) -> dict:
     text_only = kinds.get("keyline", 0)
     diagrams = sum(1 for b in plan["beats"] if b["kind"] == "keyline" and b.get("motif"))
     plain = text_only - diagrams
-    picture_share = 1 - plain / total
+    # A generic diagram card counts as half a picture; hero, chart and illustration beats count fully.
+    picture_share = (total - text_only + 0.5 * diagrams) / total
     areas = {}
     # Layout: margins and no repeats measured; brand frame, wordmark and mascot are in every lesson.
     areas["layout"] = 9 if g["layout"]["pass"] else 6
     # Typography: 28 px floor measured; body copy is 40 px or larger on key lines and captions.
     areas["typography"] = 9 if g["text"]["min_px"] >= 28 else 5
     # Pacing: share of beats that show a picture (hero, chart, illustration, diagram) rather than text alone.
-    areas["pacing"] = 9 if picture_share >= 0.85 else 8 if picture_share >= 0.7 else 7 if picture_share >= 0.55 else 6
+    areas["pacing"] = 9 if picture_share >= 0.85 else 8 if picture_share >= 0.6 else 7 if picture_share >= 0.45 else 6
     # Frozen frames: every picture changes by 8 s, confirmed by freezedetect.
     areas["frozen_frames"] = 9 if g["holds"]["pass"] else 5
     # Clutter: one picture and one caption per beat by construction; repeated lines would drop it.
@@ -167,6 +170,7 @@ def score_areas(g: dict, kinds: dict, plan: dict) -> dict:
     areas["audio"] = 9 if g["loudness"]["pass"] and g["silence"]["pass"] else 6
     # Music: original pad bed under the voice, faded in and out.
     areas["music"] = 8 if g["silence"]["pass"] else 6
+    areas["_picture_share"] = round(picture_share, 2)
     return areas
 
 

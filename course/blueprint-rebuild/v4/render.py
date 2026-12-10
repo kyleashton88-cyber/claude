@@ -246,7 +246,8 @@ def assign(number: str, beats: list[dict], timing: dict) -> None:
                 best, overlap = r, o
         if best and overlap >= max(4, 0.4 * (b["w1"] - b["w0"])):
             b["kind"] = "illustration"
-            b["image"] = str(VIS / f"BP-{number}" / "stills" / f"{best['n']:03d}.png")
+            made = Path("/home/claude/out/images") / f"BP-{number}" / f"{best['n']:03d}.png"
+            b["image"] = str(made if made.is_file() else VIS / f"BP-{number}" / "stills" / f"{best['n']:03d}.png")
             used.add(best["n"])
     prev = None
     for b in beats:
@@ -268,7 +269,8 @@ def picture(number: str, title: str, b: dict, beats: list[dict], timing: dict) -
         if im.size != (S.W, S.H):
             im = im.resize((S.W, S.H), Image.Resampling.LANCZOS)
         return im, log
-    im = S.chrome(number, title, log, footer=True) if kind != "title" else S.background().copy()
+    # The disclaimer card already prints the footer line, so it does not get a second copy.
+    im = S.chrome(number, title, log, footer=kind != "disclaimer") if kind != "title" else S.background().copy()
     dr = ImageDraw.Draw(im)
     x0, y0, x1, y1 = S.STAGE
     if kind == "title":
@@ -329,7 +331,8 @@ def picture(number: str, title: str, b: dict, beats: list[dict], timing: dict) -
         hero = next(h for h in heroes_mod.HEROES[number] if h["id"] == b["hero"])
         extra = b["text"] if hero["layout"] == "selfcheck" else ""
         said = " ".join(bb["text"] for bb in beats if bb.get("hero") == hero["id"] and bb["n"] <= b["n"])
-        heroes_mod.draw(im, log, hero, b["step"], extra, said)
+        span = sum(1 for bb in beats if bb.get("hero") == hero["id"])
+        heroes_mod.draw(im, log, hero, b["step"], extra, said, span)
         if hero["layout"] != "selfcheck":
             S.caption(dr, log, b["text"])
     elif kind == "chart":
@@ -441,6 +444,22 @@ def encode(work: Path, beats: list[dict], frames: list[np.ndarray], audio: Path,
         raise SystemExit("ffmpeg failed")
 
 
+def thumbnail(number: str, title: str, dest: Path) -> list:
+    """1280x720 thumbnail: wordmark, lesson number, title, mascot. Drawn at 1080p, so 28 px floor holds."""
+    log = Log()
+    im = S.background().copy()
+    dr = ImageDraw.Draw(im)
+    wm = S.scaled(S.wordmark(), 130)
+    im.paste(wm, (S.MX - 10, 90), wm)
+    masc = S.scaled(S.mascot(), 860)
+    im.paste(masc, (S.W - masc.width - 40, 150), masc)
+    S.one_line(dr, log, f"Lesson {int(number)}", (S.MX, 330), 84, "bold", CYAN)
+    S.text_block(dr, log, title, (S.MX, 450, S.W - masc.width - 60, 980), 120, min_size=72, weight="bold",
+                 color=WHITE)
+    im.resize((1280, 720), Image.Resampling.LANCZOS).save(dest, quality=92)
+    return log.texts
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("number")
@@ -474,6 +493,7 @@ def main() -> None:
     for b in beats:
         kinds[b["kind"]] = kinds.get(b["kind"], 0) + 1
     print(f"BP-{number}: {len(beats)} beats, longest hold {max(b['end'] - b['s'] for b in beats[:-1]):.2f}s, {kinds}")
+    thumbnail(number, title, work / f"bp-{number}-thumbnail.jpg")
     if args.stills_only:
         return
     seconds = timing["duration"] + 1.5
