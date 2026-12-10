@@ -292,9 +292,14 @@ def picture(number: str, title: str, b: dict, beats: list[dict], timing: dict) -
             y = y0 + 110
             for i, line in enumerate(DISCLAIMER_LINES):
                 spoken = line.split(".")[0][:24] in said or line[:24] in said
+                # The line being read now is cyan with a bar, so every disclaimer beat visibly changes.
+                current = line[:20] in b["text"] or (i == 0 and b["text"].startswith(("Education", "Not financial")))
                 size = 52 if i == 0 else 40
-                _, y = S.text_block(dr, log, line, (x0 + 40, y, x1 - 40, y + 140), size, min_size=36,
-                                    weight="bold" if i == 0 else "medium", color=WHITE if spoken else DIM)
+                if current:
+                    dr.rounded_rectangle((x0 + 30, y - 4, x0 + 40, y + size + 8), 4, fill=CYAN)
+                _, y = S.text_block(dr, log, line, (x0 + 60, y, x1 - 40, y + 140), size, min_size=36,
+                                    weight="bold" if i == 0 else "medium",
+                                    color=CYAN if current else (WHITE if spoken else DIM))
                 y += 34
         else:
             S.glass(dr, S.STAGE)
@@ -323,9 +328,7 @@ def picture(number: str, title: str, b: dict, beats: list[dict], timing: dict) -
             S.one_line(dr, log, "End of the Blueprint", (x0 + 50, y0 + 60), 44, "medium", DIM)
             S.text_block(dr, log, "The spot page stands.", (x0 + 50, y0 + 130, x1 - masc.width - 80, y0 + 420),
                          72, min_size=48, weight="bold", color=WHITE)
-        if b["n"] > first_end:
-            S.text_block(dr, log, "Bring your page, your range, your gaps and your stop rule.",
-                         (x0 + 50, y0 + 450, x1 - masc.width - 80, y1 - 40), 40, weight="medium", color=CYAN)
+        # Only the spoken words appear (in the caption). No added "bring" line.
         S.caption(dr, log, b["text"])
     elif kind == "hero":
         hero = next(h for h in heroes_mod.HEROES[number] if h["id"] == b["hero"])

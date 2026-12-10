@@ -379,8 +379,8 @@ def _inside(dr, log, hero, box, shown, _extra):
     if shown >= 3:
         x = xv(e["value"])
         dr.ellipse((x - 20, yy - 20, x + 20, yy + 20), fill=CYAN, outline=WHITE, width=4)
-        one_line(dr, log, f"7 Oct 2023: {e['value']:,}", (x, yy - 120), 44, "bold", CYAN, anchor="ma")
-        one_line(dr, log, "inside, a little above the middle", (x, yy - 66), 32, "medium", WHITE, anchor="ma")
+        one_line(dr, log, f"7 Oct 2023: {e['value']:,}", (x, yy - 170), 44, "bold", CYAN, anchor="ma")
+        one_line(dr, log, "inside, a little above the middle", (x, yy - 108), 32, "medium", WHITE, anchor="ma")
 
 
 def _selfcheck(dr, log, hero, box, shown, extra_text):

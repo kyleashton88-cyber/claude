@@ -119,8 +119,12 @@ def check(number: str, out: Path) -> dict:
             if key in seen and len(key) > 12:
                 dupes.append((b["n"], t["text"]))
             seen.add(key)
-            if key == title and t["px"] >= 56:
-                title_heads += 1
+
+    # The title may wrap, so join each frame's large lines before looking for it.
+    for b in plan["beats"]:
+        big = " ".join(t["text"] for t in b["texts"] if t["px"] >= 56).lower()
+        if title in big:
+            title_heads += 1
     gates["layout"] = {"pass": not outside and not dupes and title_heads == 1, "outside_margins": outside[:10],
                        "repeated_lines": dupes[:10], "title_headings": title_heads}
 

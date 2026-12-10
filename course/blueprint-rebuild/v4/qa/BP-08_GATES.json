@@ -1,0 +1,80 @@
+{
+ "lesson": "BP-08",
+ "file": "/home/claude/out/bp-08/bp-08.mp4",
+ "duration_s": 765.8,
+ "gates": {
+  "format": {
+   "pass": true,
+   "w": 1920,
+   "h": 1080,
+   "fps": 30.0,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "sr": 48000,
+   "ch": 2,
+   "abitrate": 287996,
+   "duration": 765.8
+  },
+  "loudness": {
+   "pass": true,
+   "integrated": -14.0,
+   "true_peak": -1.4,
+   "lra": 1.7
+  },
+  "silence": {
+   "pass": true,
+   "bare_silences": []
+  },
+  "holds": {
+   "pass": false,
+   "longest_hold_s": 7.725,
+   "beats": 152,
+   "freezedetect_8s": [
+    10.3
+   ]
+  },
+  "text": {
+   "pass": true,
+   "min_px": 28,
+   "lines": 1045,
+   "illustrations_used": 0,
+   "illustrations_not_on_pass_list": []
+  },
+  "layout": {
+   "pass": true,
+   "outside_margins": [],
+   "repeated_lines": [],
+   "title_headings": 1
+  },
+  "script": {
+   "pass": true,
+   "words": 1954,
+   "signed_words": 1954
+  },
+  "compliance": {
+   "pass": true,
+   "hits": []
+  }
+ },
+ "all_gates_pass": false,
+ "beat_kinds": {
+  "title": 1,
+  "disclaimer": 6,
+  "keyline": 84,
+  "hero": 17,
+  "chart": 42,
+  "end": 2
+ },
+ "areas": {
+  "layout": 9,
+  "typography": 9,
+  "pacing": 8,
+  "frozen_frames": 5,
+  "clutter": 8,
+  "text_overflow": 9,
+  "audio": 9,
+  "music": 8
+ },
+ "overall": 8.12,
+ "picture_share": 0.65
+}
