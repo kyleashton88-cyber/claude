@@ -12,7 +12,7 @@
    "acodec": "aac",
    "sr": 48000,
    "ch": 2,
-   "abitrate": 289281,
+   "abitrate": 288772,
    "duration": 673.533333
   },
   "loudness": {
@@ -27,15 +27,15 @@
   },
   "holds": {
    "pass": true,
-   "longest_hold_s": 7.393,
+   "longest_hold_s": 7.394,
    "beats": 135,
    "freezedetect_8s": []
   },
   "text": {
    "pass": true,
    "min_px": 28,
-   "lines": 927,
-   "illustrations_used": 0,
+   "lines": 806,
+   "illustrations_used": 20,
    "illustrations_not_on_pass_list": []
   },
   "layout": {
@@ -58,7 +58,8 @@
  "beat_kinds": {
   "title": 1,
   "disclaimer": 6,
-  "keyline": 81,
+  "illustration": 20,
+  "keyline": 61,
   "chart": 24,
   "hero": 21,
   "end": 2
@@ -74,5 +75,5 @@
   "music": 8
  },
  "overall": 8.62,
- "picture_share": 0.64
+ "picture_share": 0.72
 }

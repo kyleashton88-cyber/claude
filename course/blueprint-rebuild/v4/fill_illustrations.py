@@ -85,8 +85,9 @@ def spec_for(sentence: str, n: int) -> Spec:
     kind = kind_for(sentence)
     headline, labels = POOLS[kind]
     # Neighbours of the same kind still differ: highlight, variant, label order.
-    roll = n % 3
-    labels = labels[roll:] + labels[:roll]
+    # Order and secret plates do not rotate: the checked row must stay the safe word.
+    roll = 0 if kind in ("order", "secret") else n % 3
+    labels = list(labels[roll:] + labels[:roll])
     params: dict = {"headline": headline, "labels": list(labels), "example": True, "concept": kind}
     plate = "flowchart"
     if kind in ("range", "width", "close"):
@@ -110,7 +111,7 @@ def spec_for(sentence: str, n: int) -> Spec:
         params["labels"] = labels[:2]
     elif kind in ("page", "check", "order", "secret"):
         plate = "checklist"
-        params["highlight"] = n % 3
+        params["highlight"] = 0 if kind in ("order", "secret") else n % 3
     elif kind in ("skip", "rails", "risk"):
         # The third fence chip sits on the EXAMPLE stamp. Two labels keep both readable.
         plate = "analogy_fence"

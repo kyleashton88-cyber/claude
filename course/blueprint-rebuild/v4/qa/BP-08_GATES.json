@@ -1,7 +1,7 @@
 {
  "lesson": "BP-08",
  "file": "/home/claude/out/bp-08/bp-08.mp4",
- "duration_s": 765.8,
+ "duration_s": 765.83,
  "gates": {
   "format": {
    "pass": true,
@@ -12,8 +12,8 @@
    "acodec": "aac",
    "sr": 48000,
    "ch": 2,
-   "abitrate": 287996,
-   "duration": 765.8
+   "abitrate": 288025,
+   "duration": 765.832
   },
   "loudness": {
    "pass": true,
@@ -27,15 +27,15 @@
   },
   "holds": {
    "pass": true,
-   "longest_hold_s": 7.725,
+   "longest_hold_s": 7.726,
    "beats": 152,
    "freezedetect_8s": []
   },
   "text": {
    "pass": true,
    "min_px": 28,
-   "lines": 1050,
-   "illustrations_used": 0,
+   "lines": 781,
+   "illustrations_used": 42,
    "illustrations_not_on_pass_list": []
   },
   "layout": {
@@ -58,7 +58,8 @@
  "beat_kinds": {
   "title": 1,
   "disclaimer": 6,
-  "keyline": 84,
+  "illustration": 42,
+  "keyline": 42,
   "hero": 17,
   "chart": 42,
   "end": 2
@@ -74,5 +75,5 @@
   "music": 8
  },
  "overall": 8.62,
- "picture_share": 0.67
+ "picture_share": 0.82
 }

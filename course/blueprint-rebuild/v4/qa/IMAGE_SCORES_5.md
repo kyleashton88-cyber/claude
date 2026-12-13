@@ -32,6 +32,6 @@ spoken; BP-11's reads "End of the Blueprint. The spot page stands."
 
 ## Illustration beats (the 357 in visuals-25nov)
 
-See `illustrations.json` (machine checks) and `illustrations_pass.json` (visual review). BP-04: 17 pass and are used.
-BP-05 to BP-11: all 316 are empty code placeholders and none pass; they need ChatGPT images (`gen_images.py`, waiting
-on `api.openai.com` network access and an `OPENAI_API_KEY`).
+See `illustrations_pass.json` and `prompts/BP-NN.json`. BP-04: 17 pass and are used.
+BP-05 to BP-11: the 316 empty placeholders were replaced with illustration-engine plates on 13 Dec 2026.
+All 316 passed OCR at 2x and a visual review of the plate types, and the lessons use the ones that overlap a free beat.
