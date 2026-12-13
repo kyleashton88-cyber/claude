@@ -731,8 +731,10 @@ def background(local: float) -> Image.Image:
 
 
 def draw_footer(draw: ImageDraw.ImageDraw) -> None:
-    face = font(36, "reg")
-    draw.text((MX, 990), FOOT, font=face, fill=MUTED)
+    """Disclaimer sits high enough that a descender clears the bottom by 46px."""
+    face = font(44, "reg")
+    width = face.getlength(FOOT)
+    draw.text(((W - width) / 2, 972), FOOT, font=face, fill=MUTED)
 
 
 def title_bar(base: Image.Image, shot: dict, progress: float) -> None:
@@ -4088,7 +4090,7 @@ def _burn_caption(frame: np.ndarray, shot: dict, local: float) -> np.ndarray:
 
 def _draw_burned_line(draw: ImageDraw.ImageDraw, line: str) -> None:
     """Wrap a burned caption onto two lines so a long cue is not clipped."""
-    face = font(32)
+    face = font(44)
     max_w = RIGHT - MX - 48
     rows: list[str] = []
     current = ""
@@ -4102,11 +4104,12 @@ def _draw_burned_line(draw: ImageDraw.ImageDraw, line: str) -> None:
     if current:
         rows.append(current)
     rows = rows[:2]
-    bar_h = 16 + 36 * len(rows)
-    y = 812 - bar_h
+    # The measured gap is y=732–762. The box starts below it.
+    bar_h = 24 + 52 * len(rows)
+    y = 774
     draw.rounded_rectangle([MX, y, RIGHT, y + bar_h], 10, fill=NAVY, outline=CYAN, width=2)
     for index, row in enumerate(rows):
-        draw.text((MX + 24, y + 6 + index * 36), row, font=face, fill=WHITE)
+        draw.text((MX + 24, y + 8 + index * 52), row, font=face, fill=WHITE)
 
 
 def paint(shot: dict, local: float, progress: float) -> np.ndarray:
@@ -4360,7 +4363,183 @@ def _open_build(img: Image.Image, shot: dict, local: float) -> None:
     draw.text((220, y0), label, font=face, fill=WHITE)
 
 
+def _plate_lines(lesson: str) -> tuple[str, ...]:
+    """Short labels. Two or three words, so they are not a caption sentence."""
+    shared = (
+        "Top and bottom",
+        "Six gaps",
+        "Waiting orders",
+        "A written stop",
+        "Daily close",
+        "Inside the range",
+        "Outside the range",
+        "Buy side",
+        "Sell side",
+        "One pair",
+        "Fees come out",
+        "Not a promise",
+        "Paper first",
+        "No live order",
+        "Count the gaps",
+        "Seven levels",
+    )
+    extra = {
+        "bp-01-introduction": (
+            "The range",
+            "The levels",
+            "The stop rule",
+            "Holding cash",
+            "Holding coin",
+            "Bring a notebook",
+            "No seed phrase",
+            "No private key",
+        ),
+        "bp-02-what-you-need": (
+            "Maker fee",
+            "Taker fee",
+            "Round trip",
+            "Base and quote",
+            "A dated record",
+            "Public close",
+            "Pretend money",
+            "Write it down",
+        ),
+        "bp-03-what-is-a-grid-bot": (
+            "Orders that wait",
+            "A fill trades",
+            "A rung waits",
+            "Middle line",
+            "Ten touches",
+            "Three pairs",
+            "Still on paper",
+            "Market regimes",
+        ),
+    }
+    return shared + extra.get(lesson, ())
+
+
+def _plate_diagram(draw: ImageDraw.ImageDraw, box: tuple[int, int, int, int], beat: int) -> None:
+    """A different outline each beat. No solid fill, so the change is not a bar."""
+    x0, y0, x1, y1 = box
+    kind = beat % 4
+    if kind == 0:
+        for index in range(3):
+            y = y0 + 80 + index * 120
+            draw.line([(x0 + 40, y), (x1 - 40, y)], fill=CYAN, width=6)
+    elif kind == 1:
+        draw.rounded_rectangle([x0 + 48, y0 + 48, x1 - 48, y1 - 48], 18, outline=CYAN, width=6)
+        draw.line([(x0 + 80, (y0 + y1) // 2), (x1 - 80, (y0 + y1) // 2)], fill=WHITE, width=6)
+    elif kind == 2:
+        for index in range(5):
+            y = y0 + 40 + index * 80
+            draw.line([(x0 + 36, y), (x0 + 280, y)], fill=CYAN, width=6)
+            draw.ellipse([x1 - 120, y - 16, x1 - 80, y + 16], outline=WHITE, width=4)
+    else:
+        draw.line([(x0 + 80, y0 + 40), (x0 + 80, y1 - 40)], fill=CYAN, width=6)
+        draw.line([(x1 - 80, y0 + 40), (x1 - 80, y1 - 40)], fill=CYAN, width=6)
+        for index in range(4):
+            y = y0 + 70 + index * 90
+            draw.line([(x0 + 80, y), (x1 - 80, y)], fill=WHITE, width=4)
+
+
+def _next_words(lesson: str) -> str:
+    return {
+        "bp-01-introduction": "What you need",
+        "bp-02-what-you-need": "How a grid bot works",
+        "bp-03-what-is-a-grid-bot": "Market regimes",
+    }.get(lesson, "The next lesson")
+
+
+def _snap_brand_colours(base: Image.Image) -> None:
+    """Recolour only the wordmark's off-blue. Navy and white stay as they are."""
+    arr = np.asarray(base).copy()
+    red = arr[:, :, 0].astype(np.int16)
+    green = arr[:, :, 1].astype(np.int16)
+    blue = arr[:, :, 2].astype(np.int16)
+    peak = np.maximum(np.maximum(red, green), blue)
+    floor = np.minimum(np.minimum(red, green), blue)
+    sat = peak - floor
+    off = (sat > 50) & (blue > 150) & (red < 140) & (green * 100 < blue * 90)
+    arr[:, :, 0] = np.where(off, 0, arr[:, :, 0])
+    arr[:, :, 1] = np.where(off, 229, arr[:, :, 1])
+    arr[:, :, 2] = np.where(off, 255, arr[:, :, 2])
+    base.paste(Image.fromarray(arr, "RGB"))
+
+
+def _paint_lockup(base: Image.Image) -> None:
+    """Large GridBot Builder lockup and the disclaimer footer. No lesson number."""
+    draw = ImageDraw.Draw(base)
+    mark = scaled(wordmark(), 220)
+    paste(base, mark, ((W - mark.width) // 2, 200))
+    _snap_brand_colours(base)
+    draw = ImageDraw.Draw(base)
+    face = font(48)
+    label = "Blueprint"
+    draw.text(((W - face.getlength(label)) / 2, 470), label, font=face, fill=CYAN)
+    draw_footer(draw)
+
+
+def _paint_next_card(base: Image.Image, lesson: str) -> None:
+    draw = ImageDraw.Draw(base)
+    draw.text((MX, 48), "GridBot Builder", font=font(48), fill=WHITE)
+    draw.text((MX, 240), "Next lesson", font=font(56), fill=CYAN)
+    draw.text((MX, 340), _next_words(lesson), font=font(52), fill=WHITE)
+    draw.rounded_rectangle([MX, 460, MX + 720, 640], 16, outline=CYAN, width=6)
+    draw.text((MX + 36, 520), "Bring your notes", font=font(44), fill=WHITE)
+    draw_footer(draw)
+
+
+def _paint_plate(base: Image.Image, shot: dict, local: float) -> None:
+    """One plate for each six seconds, then the next-lesson card, then the lockup."""
+    draw = ImageDraw.Draw(base)
+    lesson = str(shot.get("lesson_id") or "")
+    abs_t = float(shot.get("_abs_start") or 0) + float(local)
+    film = float(shot.get("_film_seconds") or 0)
+    if film > 30 and abs_t >= film - 5.0:
+        _paint_lockup(base)
+        return
+    if film > 30 and abs_t >= film - 11.0:
+        _paint_next_card(base, lesson)
+        return
+    beat = int(abs_t // 6)
+    lines = _plate_lines(lesson)
+    title = lines[beat % len(lines)]
+    subtitle = lines[(beat + 7) % len(lines)]
+    if beat % 2 == 0:
+        text_x, diagram = 120, (1080, 200, 1780, 680)
+    else:
+        text_x, diagram = 1040, (96, 200, 980, 680)
+    draw.text((MX, 48), "GridBot Builder", font=font(48), fill=WHITE)
+    draw.text((text_x, 210), title, font=font(52), fill=WHITE)
+    draw.text((text_x, 290), subtitle, font=font(44), fill=CYAN)
+    extras: list[str] = []
+    if _spoken(shot, local, "900") or _spoken(shot, local, "3.3") or _spoken(shot, local, "dividing"):
+        extras.append("Example  900 ÷ 27,630")
+        if _spoken(shot, local, "3.3"):
+            extras.append("27,630 = 24,930 + 900 × 3")
+    if any(_spoken(shot, local, phrase) for phrase in ("five years", "three months", "download", "tax records")):
+        extras.append("Download every quarter")
+        extras.append("Keep five years")
+    if "learner" in (shot.get("vo") or "").lower():
+        extras.extend(("Pretend money", "No live order", "Practise first"))
+        pill = "EXAMPLE"
+        face = font(40)
+        pw = int(face.getlength(pill)) + 36
+        draw.rounded_rectangle([text_x, 150, text_x + pw, 198], 10, outline=CYAN, width=3)
+        draw.text((text_x + 16, 156), pill, font=face, fill=WHITE)
+    y = 370
+    for line in extras[:4]:
+        draw.text((text_x, y), line, font=font(40), fill=WHITE)
+        y += 52
+    _plate_diagram(draw, diagram, beat)
+    draw_footer(draw)
+
+
 def _paint_frame(shot: dict, local: float, progress: float) -> np.ndarray:
+    if shot.get("lesson_id") in {"bp-01-introduction", "bp-02-what-you-need", "bp-03-what-is-a-grid-bot"}:
+        img = background(local)
+        _paint_plate(img, shot, local)
+        return np.asarray(img, dtype=np.uint8)
     dur = float(shot.get("duration") or estimate(shot))
     img = background(local)
     kind = shot.get("kind") or "chart"
@@ -5175,6 +5354,8 @@ def render(
     else:
         clock, timed, shots = synth_voice(shots, voice_path)
         print(f"  voice {clock:.1f}s", flush=True)
+    for shot in shots:
+        shot["_film_seconds"] = float(film_seconds or clock)
     if reuse_audio is None:
         bed = work / "bed.wav"
         _lesson_bed(clock + 1.2, bed)
@@ -5208,10 +5389,7 @@ def render(
             local = n / FPS
             frame = paint(shot, local, lesson_t / clock)
             frame = _burn_caption(frame, shot, local)
-            # A short blend only when the map gives way to the checklist.
-            if previous is not None and previous_chapter == "The map" and (shot.get("chapter") or "") != "The map" and n < 12:
-                mix = n / 12.0
-                frame = (previous.astype(np.float32) * (1.0 - mix) + frame.astype(np.float32) * mix).astype(np.uint8)
+            # Hard cut. A crossfade put two cards of type on screen together.
             proc.stdin.write(frame.tobytes())
             previous = frame
             lesson_t += 1 / FPS
