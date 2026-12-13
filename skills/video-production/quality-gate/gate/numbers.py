@@ -168,7 +168,10 @@ def lesson_figures(path: Path) -> tuple[set[str], list[str]]:
 
     for key in ("disclaimer_spoken", "disclaimer_on_screen"):
         take(str(data.get(key) or ""))
-    for beat in data.get("beats") or data.get("sections") or []:
+    beats = data.get("beats") if isinstance(data.get("beats"), list) else None
+    if beats is None:
+        beats = data.get("sections") if isinstance(data.get("sections"), list) else []
+    for beat in beats:
         for key in ("vo", "narration", "on_screen", "cap", "caption", "sub"):
             take(str(beat.get(key) or ""))
         visual = beat.get("visual") or {}
