@@ -158,20 +158,21 @@ def draw_ladder(canvas, params: dict) -> None:
     canvas.glow_line(cx - rail, top, cx - rail, bottom, t.accent, sw=t.s(5))
     canvas.glow_line(cx + rail, top, cx + rail, bottom, t.accent, sw=t.s(5))
     rungs = 6
-    highlight = int(params.get("highlight") or 3)
-    highlight = max(0, min(rungs - 1, highlight))
+    highlight = int(params.get("highlight") or 2)
+    highlight = max(0, min(rungs - 2, highlight))
+    rung_y = []
     for i in range(rungs):
         gy = top + (bottom - top) * (i + 0.5) / rungs
+        rung_y.append(gy)
         sw = t.s(5) if i == highlight else t.s(3.2)
         color = t.ink if i == highlight else t.accent
         canvas.glow_line(cx - rail, gy, cx + rail, gy, color, sw=sw)
-        if i == highlight:
-            canvas.leader(cx + rail + 10, gy, cx + 180, gy)
-            canvas.chip(names[0], cx + 200, gy, anchor="start")
-    if len(names) > 1:
-        canvas.chip(names[1], x + 90, top + 10, anchor="start")
-    if len(names) > 2:
-        canvas.chip(names[2], x + w - 80, bottom - 10, anchor="end")
+    # "Gap" points at the space between two rungs, not at a rung line.
+    gap_y = (rung_y[highlight] + rung_y[highlight + 1]) / 2
+    canvas.chip("Rungs", x + 80, top + 8, anchor="start")
+    canvas.leader(cx + rail + 8, gap_y, cx + rail + 150, gap_y)
+    canvas.chip("Gap", cx + rail + 168, gap_y, anchor="start")
+    canvas.guides = {"gap": gap_y, "rungs": rung_y}
     canvas.stamp_example()
 
 

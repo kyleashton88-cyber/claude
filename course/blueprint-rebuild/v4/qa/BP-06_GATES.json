@@ -1,7 +1,7 @@
 {
  "lesson": "BP-06",
  "file": "/home/claude/out/bp-06/bp-06.mp4",
- "duration_s": 705.46,
+ "duration_s": 707.8,
  "gates": {
   "format": {
    "pass": true,
@@ -12,8 +12,8 @@
    "acodec": "aac",
    "sr": 48000,
    "ch": 2,
-   "abitrate": 288960,
-   "duration": 705.463
+   "abitrate": 288859,
+   "duration": 707.8
   },
   "loudness": {
    "pass": true,
@@ -28,13 +28,13 @@
   "holds": {
    "pass": true,
    "longest_hold_s": 7.348,
-   "beats": 140,
+   "beats": 141,
    "freezedetect_8s": []
   },
   "text": {
    "pass": true,
-   "min_px": 28,
-   "lines": 655,
+   "min_px": 32,
+   "lines": 678,
    "illustrations_used": 44,
    "illustrations_not_on_pass_list": []
   },
@@ -62,7 +62,8 @@
   "hero": 13,
   "keyline": 38,
   "chart": 36,
-  "end": 2
+  "end": 2,
+  "lockup": 1
  },
  "areas": {
   "layout": 9,
@@ -75,5 +76,5 @@
   "music": 8
  },
  "overall": 8.62,
- "picture_share": 0.81
+ "picture_share": 0.82
 }

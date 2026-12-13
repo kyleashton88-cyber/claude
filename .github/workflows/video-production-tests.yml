@@ -27,3 +27,5 @@ jobs:
             echo "== $dir =="
             ( cd "$dir" && python -m unittest tests/test_*.py )
           done
+          echo "== illustration-engine labels =="
+          ( cd ../illustration-engine && python -m unittest tests/test_label_roles.py )

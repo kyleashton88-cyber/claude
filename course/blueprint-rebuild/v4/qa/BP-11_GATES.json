@@ -1,7 +1,7 @@
 {
  "lesson": "BP-11",
  "file": "/home/claude/out/bp-11/bp-11.mp4",
- "duration_s": 862.12,
+ "duration_s": 864.47,
  "gates": {
   "format": {
    "pass": true,
@@ -12,8 +12,8 @@
    "acodec": "aac",
    "sr": 48000,
    "ch": 2,
-   "abitrate": 288119,
-   "duration": 862.12
+   "abitrate": 288040,
+   "duration": 864.466667
   },
   "loudness": {
    "pass": true,
@@ -28,13 +28,13 @@
   "holds": {
    "pass": true,
    "longest_hold_s": 7.307,
-   "beats": 172,
+   "beats": 173,
    "freezedetect_8s": []
   },
   "text": {
    "pass": true,
-   "min_px": 28,
-   "lines": 982,
+   "min_px": 30,
+   "lines": 1023,
    "illustrations_used": 35,
    "illustrations_not_on_pass_list": []
   },
@@ -62,7 +62,8 @@
   "illustration": 35,
   "keyline": 73,
   "chart": 40,
-  "end": 2
+  "end": 2,
+  "lockup": 1
  },
  "areas": {
   "layout": 9,
@@ -75,5 +76,5 @@
   "music": 8
  },
  "overall": 8.62,
- "picture_share": 0.74
+ "picture_share": 0.75
 }

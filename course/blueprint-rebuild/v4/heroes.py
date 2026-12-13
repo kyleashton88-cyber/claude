@@ -7,6 +7,8 @@ from the signed spoken script; a card appears on the first beat that says one.
 """
 from __future__ import annotations
 
+import re
+
 from PIL import ImageDraw
 
 from style import (CYAN, DIM, GLASS, LINE, STAGE, WHITE, Log, example_badge, font, glass, one_line, strike,
@@ -123,10 +125,16 @@ HEROES = {
             ("note", "24 Oct closed at 33,902, still outside (3,571 above): stop fired 24 Oct"),
         ]),
         H("08-3", [r"review record"], "The fourth row", [
-            ("head", "Review record, not a target"), ("text", "Four words. No score."),
+            ("head", "Review record, not a target"),
+            ("text", "You can leave the fourth row blank."),
+            ("text", "Four words. No score."),
+            ("text", "The three answers are the check."),
         ], example=False),
         H("08-4", [r"then you close", r"close the (card|page)"], "When to stop", [
-            ("text", "Question one"), ("text", "Question two"), ("head", "Then close the page"),
+            ("text", "Inside the range?"),
+            ("text", "Which side of the middle?"),
+            ("text", "Is the stop still in force?"),
+            ("head", "Then close the page"),
         ], example=False),
         H("08-5", [r"alert"], "No alerts", [
             ("head", "This course does not run an alert service"), ("text", "You check the page yourself"),
@@ -219,7 +227,7 @@ def draw(im, log: Log, hero, step: int, extra_text: str = "", said: str = "", sp
     x0, y0, x1, y1 = STAGE
     glass(dr, STAGE)
     one_line(dr, log, hero["title"], (x0 + 40, y0 + 30), 46, "bold", WHITE, max_w=x1 - x0 - 330)
-    if hero["example"]:
+    if hero["example"] or re.search(r"\d", extra_text or ""):
         example_badge(dr, log, x1 - 32, y0 + 28)
     body = (x0 + 40, y0 + 110, x1 - 40, y1 - 36)
     import math
@@ -288,7 +296,7 @@ def _ladder(dr, log, hero, box, shown, _extra):
         for i in range(len(ys) - 1):
             ym = (ys[i] + ys[i + 1]) / 2
             dr.rounded_rectangle((lx0 + 280, ym - 20, lx0 + 440, ym + 20), 10, fill=(0, 60, 80))
-            one_line(dr, log, f"gap {i + 1}", (lx0 + 360, ym), 28, "bold", CYAN, anchor="mm")
+            one_line(dr, log, f"gap {i + 1}", (lx0 + 360, ym), 36, "bold", CYAN, anchor="mm")
     rx = lx1 + 240
     words = hero["extra"].get("words") or f"{len(levels)} lines · {len(levels) - 1} gaps"
     text_block(dr, log, words, (rx, y0 + 40, x1, y0 + 260), 52, weight="bold", color=WHITE, hot=CYAN)

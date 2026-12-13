@@ -50,6 +50,7 @@ class Canvas:
         self.example = False
         self.headline_text = ""
         self.character = "none"
+        self.guides: dict = {}
 
     @property
     def width(self) -> int:

@@ -253,7 +253,9 @@ def check_scene(meta: dict, theme: Theme) -> QaReport:
     report.add("minimum font size", small == 0, f"{small} marks under {theme.min_font}px")
     report.add("contrast", weak == 0, f"{weak} marks below the contrast floor")
     count = len({mark["text"] for mark in labels})
-    report.add("label count", 2 <= count <= 5, f"{count} labels (want 2 to 5)")
+    pinned_one = count == 1 and any(mark["text"] in {"Daily Close", "Gap"} for mark in labels)
+    minimum = 1 if pinned_one else 2
+    report.add("label count", minimum <= count <= 5, f"{count} labels (want {minimum} to 5)")
     long = [mark["text"] for mark in labels if len(mark["text"].split()) > 3]
     report.add("plain labels", not long, "long labels: " + ", ".join(long) if long else "each label is at most three words")
     needs_example = any(

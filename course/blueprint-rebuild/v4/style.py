@@ -29,10 +29,14 @@ LINE = (34, 72, 100)
 FONT_DIR = ROOT / "skills/video-production/fonts/inter"
 MIN_PX = 28
 MX = 96
-SAFE = (MX, 54, W - MX, H - 40)
-STAGE = (MX, 140, W - MX, 840)
-CAPTION = (MX, 868, W - MX, 1000)
-FOOT_Y = 1012
+# Secondary text is 40px em so the cap height clears 28px on screen.
+SEC = 40
+FOOT_PX = 40
+SAFE = (MX, 54, W - MX, H - 48)
+STAGE = (MX, 140, W - MX, 820)
+CAPTION = (MX, 848, W - MX, 980)
+# Bottom of the footer ink box sits at least 45px above the frame edge.
+FOOT_Y = H - 45 - FOOT_PX
 # The full title poster (coin logos, "Consistent returns", "Proven strategy",
 # an author name) is retired. Only this clean GRID BOT BUILDER crop may be loaded.
 WORDMARK = ROOT / "course/images/style-ref/gridbot-builder-wordmark.png"
@@ -219,13 +223,13 @@ def chrome(lesson_no: str, title: str, log: Log, footer: bool = True) -> Image.I
     im.paste(wm, (MX - 6, 54), wm)
     dr = ImageDraw.Draw(im)
     tag = f"Lesson {int(lesson_no)}  ·  {title}"
-    f = font(30, "medium")
+    f = font(SEC, "medium")
     while text_w(tag, f) > W - 2 * MX - wm.width - 60:
         tag = tag[:-4] + "…"
-    one_line(dr, log, tag, (W - MX, 70), 30, "medium", DIM, anchor="ra")
+    one_line(dr, log, tag, (W - MX, 62), SEC, "medium", DIM, anchor="ra")
     dr.line([(MX, 128), (W - MX, 128)], fill=LINE, width=2)
     if footer:
-        one_line(dr, log, FOOT, (MX, FOOT_Y), 28, "medium", DIM)
+        one_line(dr, log, FOOT, (MX, FOOT_Y), FOOT_PX, "medium", DIM)
     return im
 
 
@@ -234,10 +238,10 @@ def glass(dr: ImageDraw.ImageDraw, box: tuple, outline=CYAN, width=3, radius=22,
 
 
 def example_badge(dr, log: Log, right: int, top: int) -> None:
-    f = font(30, "bold")
-    w = text_w("EXAMPLE", f) + 36
-    dr.rounded_rectangle((right - w, top, right, top + 48), 10, fill=CYAN)
-    one_line(dr, log, "EXAMPLE", (right - w / 2, top + 24), 30, "bold", NAVY, anchor="mm")
+    f = font(SEC, "bold")
+    w = text_w("EXAMPLE", f) + 40
+    dr.rounded_rectangle((right - w, top, right, top + 56), 10, fill=CYAN)
+    one_line(dr, log, "EXAMPLE", (right - w / 2, top + 28), SEC, "bold", NAVY, anchor="mm")
 
 
 def strike(dr, box: tuple, color=CYAN, width=6) -> None:
@@ -264,9 +268,9 @@ def chart(dr, log: Log, box: tuple, series: list[dict], *, levels=(), marks=(), 
     x0, y0, x1, y1 = box
     glass(dr, box)
     if title:
-        one_line(dr, log, title, (x0 + 32, y0 + 24), 32, "bold", WHITE, max_w=(x1 - x0) - 280)
+        one_line(dr, log, title, (x0 + 32, y0 + 24), SEC, "bold", WHITE, max_w=(x1 - x0) - 320)
     example_badge(dr, log, x1 - 28, y0 + 18)
-    px0, py0, px1, py1 = x0 + 60, y0 + 100, x1 - 300, y1 - 80
+    px0, py0, px1, py1 = x0 + 48, y0 + 96, x1 - 380, y1 - 88
     closes = [p["close"] for p in series]
     lo = min([p["low"] for p in series] + [l[0] for l in levels])
     hi = max([p["high"] for p in series] + [l[0] for l in levels])
@@ -287,8 +291,8 @@ def chart(dr, log: Log, box: tuple, series: list[dict], *, levels=(), marks=(), 
         dr.line([(px0, y), (px1, y)], fill=(26, 50, 74), width=1)
         v += step
     # date labels at the ends
-    one_line(dr, log, _date(series[0]["date"]), (px0, py1 + 22), 28, "regular", DIM, anchor="la")
-    one_line(dr, log, _date(series[-1]["date"]), (px1, py1 + 22), 28, "regular", DIM, anchor="ra")
+    one_line(dr, log, _date(series[0]["date"]), (px0, py1 + 16), SEC, "regular", DIM, anchor="la")
+    one_line(dr, log, _date(series[-1]["date"]), (px1, py1 + 16), SEC, "regular", DIM, anchor="ra")
     # levels
     used: list[float] = []
     for value, label in levels:
@@ -296,10 +300,10 @@ def chart(dr, log: Log, box: tuple, series: list[dict], *, levels=(), marks=(), 
         for xx in range(int(px0), int(px1), 22):
             dr.line([(xx, y), (min(xx + 12, px1), y)], fill=CYAN, width=3)
         ly = y
-        while any(abs(ly - u) < 38 for u in used):
-            ly += 38
+        while any(abs(ly - u) < 48 for u in used):
+            ly += 48
         used.append(ly)
-        one_line(dr, log, label, (px1 + 16, ly), 28, "bold", CYAN, anchor="lm", max_w=x1 - px1 - 30)
+        one_line(dr, log, label, (px1 + 16, ly), SEC, "bold", CYAN, anchor="lm", max_w=x1 - px1 - 20)
     n = max(2, int(len(series) * reveal))
     pts = [(xv(i), yv(c)) for i, c in enumerate(closes[:n])]
     dr.line(pts, fill=WHITE, width=4, joint="curve")
@@ -312,7 +316,7 @@ def chart(dr, log: Log, box: tuple, series: list[dict], *, levels=(), marks=(), 
         ty = y - 52 if y - 52 > py0 else y + 24
         anchor = "ra" if x > (px0 + px1) / 2 else "la"
         tx = x - 16 if anchor == "ra" else x + 16
-        one_line(dr, log, label, (tx, ty), 28, "bold", WHITE, anchor=anchor)
+        one_line(dr, log, label, (tx, ty), 36, "bold", WHITE, anchor=anchor)
 
 
 MONTHS = "January February March April May June July August September October November December".split()

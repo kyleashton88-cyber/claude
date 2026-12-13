@@ -38,7 +38,21 @@ from style import CYAN, DIM, WHITE, Log  # noqa: E402
 ROOT = S.ROOT
 FPS = 30
 MAX_BEAT = 7.4
-XFADE = 0.30
+XFADE = 0.20
+DIP = 0.20
+TEXTISH = {"keyline", "disclaimer", "end", "title", "lockup", "hero"}
+# On-screen headlines only. The spoken track is not changed.
+SCREEN = (
+    ("05", "same test as 900", "Same test: 900 against about 54. Both are Example."),
+    ("05", "Equal dollars means", "Equal dollars: the same amount between each line."),
+    ("05", "of dollars as the last gap", "Last gap: 175 to 200."),
+    ("08", "Three hundred and thirty-nine is the distance", "339 above the middle. Not a result."),
+    ("08", "Thirty-three thousand and eighty-six minus", "33,086 - 30,331"),
+    ("11", "Thirty-three thousand and eighty-six minus", "33,086 - 30,331"),
+    ("11", "thousand six hundred and thirty is three hundred", "27,630 is 339 above the middle."),
+    ("11", "Twenty-seven thousand nine hundred and sixty-nine minus", "27,969 - 27,630"),
+    ("11", "fee on the worked pair", "Worked pair fee: about US$0.54"),
+)
 PRICES = json.loads((ROOT / "course/data/public-prices/btc-usd-windows.json").read_text())
 VIS = ROOT / "course/visuals-25nov"
 NEXT = {
@@ -119,8 +133,38 @@ def pack(timing: dict) -> list[dict]:
         b["w0"] = idx
         idx += len(b["words"])
         b["w1"] = idx
-    out[-1]["end"] = total + 1.5
+    out[-1]["end"] = total + 0.35
     return out
+
+
+def on_screen(number: str, text: str) -> str:
+    """Punchy on-screen line. Spoken words stay in the audio."""
+    low = text.lower()
+    for lesson, needle, line in SCREEN:
+        if number == lesson and needle.lower() in low:
+            return line
+    return text
+
+
+def append_lockup(beats: list[dict], total: float) -> None:
+    """Large wordmark card after the next-lesson card. At least 3s, at most 8s."""
+    last = beats[-1]
+    last["end"] = total + 0.35
+    if last["end"] - last["s"] > 7.9:
+        last["end"] = last["s"] + 7.9
+    start = last["end"]
+    beats.append({
+        "n": last["n"] + 1,
+        "s": start,
+        "end": start + 3.5,
+        "p": last["p"],
+        "words": [],
+        "text": "",
+        "w0": last.get("w1", 0),
+        "w1": last.get("w1", 0),
+        "ks": [],
+        "kind": "lockup",
+    })
 
 
 # ------------------------------------------------------------------ illustrations
@@ -270,7 +314,7 @@ def picture(number: str, title: str, b: dict, beats: list[dict], timing: dict) -
             im = im.resize((S.W, S.H), Image.Resampling.LANCZOS)
         return im, log
     # The disclaimer card already prints the footer line, so it does not get a second copy.
-    im = S.chrome(number, title, log, footer=kind != "disclaimer") if kind != "title" else S.background().copy()
+    im = S.background().copy() if kind in {"title", "lockup"} else S.chrome(number, title, log, footer=kind != "disclaimer")
     dr = ImageDraw.Draw(im)
     x0, y0, x1, y1 = S.STAGE
     if kind == "title":
@@ -282,7 +326,7 @@ def picture(number: str, title: str, b: dict, beats: list[dict], timing: dict) -
         S.one_line(dr, log, f"Lesson {int(number)}", (S.MX, 450), 60, "bold", CYAN)
         S.text_block(dr, log, title, (S.MX, 540, S.W - masc.width - 120, 860), 92, min_size=56, weight="bold",
                      color=WHITE)
-        S.one_line(dr, log, S.FOOT, (S.MX, S.FOOT_Y), 28, "medium", DIM)
+        S.one_line(dr, log, S.FOOT, (S.MX, S.FOOT_Y), S.FOOT_PX, "medium", DIM)
     elif kind == "disclaimer":
         said = " ".join(bb["text"] for bb in beats if bb["kind"] == "disclaimer" and bb["n"] <= b["n"])
         legal_now = any(b["text"].startswith(s) or s in b["text"] for s in LEGAL_STARTS)
@@ -328,33 +372,43 @@ def picture(number: str, title: str, b: dict, beats: list[dict], timing: dict) -
             S.one_line(dr, log, "End of the Blueprint", (x0 + 50, y0 + 60), 44, "medium", DIM)
             S.text_block(dr, log, "The spot page stands.", (x0 + 50, y0 + 130, x1 - masc.width - 80, y0 + 420),
                          72, min_size=48, weight="bold", color=WHITE)
-        # Only the spoken words appear (in the caption). No added "bring" line.
-        S.caption(dr, log, b["text"])
+        S.caption(dr, log, on_screen(number, b["text"]))
+    elif kind == "lockup":
+        wm = S.scaled(S.wordmark(), 280)
+        im.paste(wm, ((S.W - wm.width) // 2, 280), wm)
+        S.one_line(dr, log, S.FOOT, (S.MX, S.FOOT_Y), S.FOOT_PX, "medium", DIM)
     elif kind == "hero":
         hero = next(h for h in heroes_mod.HEROES[number] if h["id"] == b["hero"])
         extra = b["text"] if hero["layout"] == "selfcheck" else ""
         said = " ".join(bb["text"] for bb in beats if bb.get("hero") == hero["id"] and bb["n"] <= b["n"])
         span = sum(1 for bb in beats if bb.get("hero") == hero["id"])
         heroes_mod.draw(im, log, hero, b["step"], extra, said, span)
-        if hero["layout"] != "selfcheck":
-            S.caption(dr, log, b["text"])
+        # The skip card already prints its phrase. A second copy in the caption is a duplicate subtitle.
+        card_lines = [str(row[1]).strip().rstrip(".").lower() for row in hero["rows"] if len(row) > 1]
+        spoken = b["text"].strip().rstrip(".").lower()
+        skip_dup = (hero["id"] == "11-5" and "skipped on purpose" in spoken) or spoken in card_lines
+        if hero["layout"] != "selfcheck" and not skip_dup:
+            S.caption(dr, log, on_screen(number, b["text"]))
     elif kind == "chart":
         c = b["chart"]
         S.chart(dr, log, S.STAGE, c["series"], levels=c["levels"], marks=c["marks"], title=c["title"])
-        S.caption(dr, log, b["text"])
+        S.caption(dr, log, on_screen(number, b["text"]))
     else:  # keyline: the spoken line large, with a diagram of what it is about
         S.glass(dr, S.STAGE)
-        dr.rounded_rectangle((x0 + 36, y0 + 60, x0 + 46, y1 - 60), 5, fill=CYAN)
+        shown = on_screen(number, b["text"])
+        if re.search(r"\d", shown) or b.get("motif") in {"fee", "ladder", "band", "stop", "ruler", "size", "break"}:
+            S.example_badge(dr, log, x1 - 28, y0 + 18)
+        dr.rounded_rectangle((x0 + 36, y0 + 70, x0 + 46, y1 - 60), 5, fill=CYAN)
         motif = b.get("motif")
         if motif:
-            side = y1 - y0 - 80
-            motifs.draw(dr, log, motif, (x1 - side - 40, y0 + 40, x1 - 40, y1 - 40))
+            side = y1 - y0 - 100
+            motifs.draw(dr, log, motif, (x1 - side - 40, y0 + 88, x1 - 40, y1 - 36))
             right = x1 - side - 90
         else:
             masc = S.scaled(S.mascot(), 420)
             im.paste(masc, (x1 - masc.width - 40, y1 - masc.height - 30), masc)
             right = x1 - masc.width - 80
-        S.text_block(dr, log, b["text"], (x0 + 90, y0 + 60, right, y1 - 60), 64, min_size=40,
+        S.text_block(dr, log, shown, (x0 + 90, y0 + 70, right, y1 - 60), 64, min_size=40,
                      weight="bold", color=WHITE, hot=CYAN, valign="middle")
     return im, log
 
@@ -411,8 +465,13 @@ def master_audio(work: Path, seconds: float) -> Path:
 
 # ------------------------------------------------------------------ frames
 
+def _textish(kind: str) -> bool:
+    return kind in TEXTISH
+
+
 def encode(work: Path, beats: list[dict], frames: list[np.ndarray], audio: Path, dest: Path, seconds: float) -> None:
     nframes = int(round(seconds * FPS))
+    bg = cv2.cvtColor(np.asarray(S.background().convert("RGB")), cv2.COLOR_RGB2BGR)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{S.W}x{S.H}",
            "-r", str(FPS), "-i", "-", "-i", str(audio), "-map", "0:v", "-map", "1:a",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-profile:v", "high",
@@ -432,7 +491,18 @@ def encode(work: Path, beats: list[dict], frames: list[np.ndarray], audio: Path,
             z = 1.0 + 0.035 * min(1.0, (t - b["s"]) / dur)
             M = cv2.getRotationMatrix2D((S.W / 2, S.H / 2), 0, z)
             img = cv2.warpAffine(img, M, (S.W, S.H), flags=cv2.INTER_LINEAR)
-        if bi > 0 and t - b["s"] < XFADE:
+        prev_kind = beats[bi - 1]["kind"] if bi else ""
+        next_kind = beats[bi + 1]["kind"] if bi + 1 < len(beats) else ""
+        # Text cards dip to the background so two headlines never sit on screen together.
+        if _textish(b["kind"]) and _textish(next_kind):
+            remain = beats[bi + 1]["s"] - t
+            if 0 <= remain < DIP / 2:
+                u = remain / (DIP / 2)
+                img = cv2.addWeighted(img, u, bg, 1 - u, 0)
+        elif _textish(prev_kind) and _textish(b["kind"]) and t - b["s"] < DIP / 2:
+            u = (t - b["s"]) / (DIP / 2)
+            img = cv2.addWeighted(img, u, bg, 1 - u, 0)
+        elif bi > 0 and t - b["s"] < XFADE and not (_textish(prev_kind) and _textish(b["kind"])):
             a = (t - b["s"]) / XFADE
             prev = frames[bi - 1]
             if beats[bi - 1]["kind"] == "illustration":
@@ -475,6 +545,7 @@ def main() -> None:
     title = timing["title"].split(" ", 1)[1] if timing["title"].startswith("BP-") else timing["title"]
     beats = pack(timing)
     assign(number, beats, timing)
+    append_lockup(beats, timing["duration"])
     frames, logs = [], []
     stills = work / "stills"
     stills.mkdir(exist_ok=True)
@@ -499,7 +570,7 @@ def main() -> None:
     thumbnail(number, title, work / f"bp-{number}-thumbnail.jpg")
     if args.stills_only:
         return
-    seconds = timing["duration"] + 1.5
+    seconds = beats[-1]["end"]
     audio = master_audio(work, seconds)
     dest = work / f"bp-{number}.mp4"
     encode(work, beats, frames, audio, dest, seconds)

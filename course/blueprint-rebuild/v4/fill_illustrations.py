@@ -47,7 +47,9 @@ POOLS = {
     "secret": ("KEEP PRIVATE", ["SECRET", "YOURS", "KEEP"]),
     "cash": ("COIN OR CASH", ["COIN", "CASH", "HOLD"]),
     "width": ("THE WIDTH", ["HIGH", "LOW", "WIDTH"]),
-    "path": ("ONE PATH", ["LOOK", "NAME", "NEXT"]),
+    "path": ("WRITE IT", ["LOOK", "NAME", "NEXT"]),
+    "row": ("FOURTH ROW", ["BLANK", "REVIEW", "LATER"]),
+    "blank": ("LEAVE BLANK", ["SIZE", "BLANK", "CLOSE"]),
     "rails": ("STAY INSIDE", ["RAIL", "PATH", "INSIDE"]),
 }
 
@@ -57,8 +59,10 @@ RULES = (
     ("risk", ("high risk", "lose all", "money you put", "past performance")),
     ("forecast", ("forecast", "promise", "indicator of future", "next window")),
     ("order", ("no order", "not sent", "do not send", "not a live", "affiliated", "not an exchange")),
+    ("blank", ("leave size blank", "invent a number", "blank size", "blank finish", "leave the form", "close it than")),
+    ("row", ("fourth row", "review record", "realised", "unrealised")),
     ("fee", ("fee", "fees", "cents", "charge")),
-    ("stop", ("stop", "finish", "confirmed")),
+    ("stop", ("stop rule", "the stop", "fire the stop", "stop fired", "stop line", "do not fire")),
     ("leave", ("outside", "break", "leaves", "left the")),
     ("ladder", ("gap", "spacing", "ladder", "rung", "counted", "spaces")),
     ("close", ("closing price", "last price", "daily")),
@@ -73,8 +77,13 @@ RULES = (
 
 def kind_for(sentence: str) -> str:
     low = sentence.lower()
+    if "not a fee" in low or "no fee" in low:
+        low_fee = low.replace("not a fee", " ").replace("no fee", " ")
+    else:
+        low_fee = low
     for kind, keys in RULES:
-        if keys and any(k in low for k in keys):
+        blob = low_fee if kind == "fee" else low
+        if keys and any(k in blob for k in keys):
             return kind
     if "buy" in low and "sell" in low:
         return "trade"
@@ -86,30 +95,40 @@ def spec_for(sentence: str, n: int) -> Spec:
     headline, labels = POOLS[kind]
     # Neighbours of the same kind still differ: highlight, variant, label order.
     # Order and secret plates do not rotate: the checked row must stay the safe word.
-    roll = 0 if kind in ("order", "secret") else n % 3
+    pinned = kind in {"stop", "close", "ladder", "leave", "range", "width", "order", "secret", "row", "blank"}
+    roll = 0 if pinned else n % 3
     labels = list(labels[roll:] + labels[:roll])
     params: dict = {"headline": headline, "labels": list(labels), "example": True, "concept": kind}
     plate = "flowchart"
-    if kind in ("range", "width", "close"):
+    if kind == "close":
+        plate = "price_range"
+        params["variant"] = "close"
+        params["daily_close"] = True
+        params["headline"] = "DAILY CLOSE"
+        params["labels"] = ["Daily close"]
+    elif kind in ("range", "width"):
         plate = "price_range"
         params["variant"] = "inside"
+        params["labels"] = ["Upper", "Lower", "Inside"]
     elif kind == "stop":
         plate = "price_range"
         params["variant"] = "stop"
         params["stop"] = True
+        params["headline"] = "THE STOP"
+        params["labels"] = ["Upper", "Lower", "Stop"]
     elif kind == "leave":
         plate = "price_range"
         params["variant"] = "leave"
     elif kind == "ladder":
-        # The third ladder chip sits on the EXAMPLE stamp.
         plate = "analogy_ladder"
-        params["labels"] = labels[:2]
-        params["highlight"] = 1 + (n % 5)
+        params["headline"] = "THE GAP"
+        params["labels"] = ["Gap"]
+        params["highlight"] = 2
     elif kind in ("fee", "trade", "cash", "forecast"):
         plate = "comparison"
         params["variant"] = "shown"
         params["labels"] = labels[:2]
-    elif kind in ("page", "check", "order", "secret"):
+    elif kind in ("page", "check", "order", "secret", "row", "blank"):
         plate = "checklist"
         params["highlight"] = 0 if kind in ("order", "secret") else n % 3
     elif kind in ("skip", "rails", "risk"):
