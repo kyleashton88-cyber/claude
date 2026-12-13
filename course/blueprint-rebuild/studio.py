@@ -4466,8 +4466,8 @@ def _draw_chart(draw: ImageDraw.ImageDraw, callout: str, show_cross: bool) -> No
     top, bot = y_of(30331), y_of(24930)
     draw.line([(plot[0] + 24, top), (plot[2] - 150, top)], fill=CYAN, width=3)
     draw.line([(plot[0] + 24, bot), (plot[2] - 150, bot)], fill=CYAN, width=3)
-    draw.text((plot[2] - 140, top - 28), "30,331", font=font(40), fill=CYAN)
-    draw.text((plot[2] - 140, bot - 8), "24,930", font=font(40), fill=CYAN)
+    draw.text((1320, top - 44), "30,331", font=font(40), fill=CYAN)
+    draw.text((1320, bot - 20), "24,930", font=font(40), fill=CYAN)
     pts = []
     span = plot[2] - plot[0] - 190
     for index, row in enumerate(rows):
@@ -4475,9 +4475,10 @@ def _draw_chart(draw: ImageDraw.ImageDraw, callout: str, show_cross: bool) -> No
         pts.append((x, y_of(float(row["close"]))))
     if len(pts) > 1:
         draw.line(pts, fill=WHITE, width=3)
-    _example_pill(draw, 1520, 500)
+    draw.text((1640, top - 44), "EXAMPLE", font=font(36), fill=CYAN)
+    draw.text((1640, bot - 20), "EXAMPLE", font=font(36), fill=CYAN)
     if show_cross:
-        draw.text((160, 640), "28 crossings, not 28 results", font=font(40), fill=WHITE)
+        draw.text((160, 430), "28 crossings, not 28 results", font=font(40), fill=WHITE)
 
 
 def _draw_candle(draw: ImageDraw.ImageDraw, callout: str) -> None:
@@ -4592,58 +4593,172 @@ def _draw_figures(draw: ImageDraw.ImageDraw, lines: list[str], title: str) -> No
         y += 64
 
 
+def _draw_disclaimer_card(draw: ImageDraw.ImageDraw, spark: bool) -> None:
+    """The official line, large enough to read. Not a thumbnail."""
+    draw.rounded_rectangle([140, 180, 1780, 700], 18, outline=CYAN, width=4)
+    draw.text((180, 220), "Money put in can be lost.", font=font(52), fill=WHITE)
+    draw.text((180, 310), "Past performance is not a reliable", font=font(40), fill=CYAN)
+    draw.text((180, 370), "indicator of future results.", font=font(40), fill=CYAN)
+    if not spark:
+        return
+    rows = _closes()
+    closes = [float(row["close"]) for row in rows]
+    lo, hi = min(closes), max(closes)
+    pts = []
+    for index, price in enumerate(closes):
+        x = 220 + 1400 * index / max(1, len(closes) - 1)
+        y = 640 - (price - lo) / max(1.0, hi - lo) * 180
+        pts.append((x, y))
+    if len(pts) > 1:
+        draw.line(pts, fill=CYAN, width=4)
+
+
+def _draw_range_card(draw: ImageDraw.ImageDraw) -> None:
+    """Full-frame range: the real path, both lines marked EXAMPLE."""
+    draw.text((140, 160), "A price line is not a result", font=font(48), fill=WHITE)
+    plot = (160, 250, 1500, 700)
+    draw.rounded_rectangle(plot, 12, outline=CYAN, width=3)
+    rows = _closes()
+    closes = [float(row["close"]) for row in rows]
+    lo = min(min(closes), 24930) - 400
+    hi = max(max(closes), 30331) + 400
+
+    def y_of(price: float) -> int:
+        return int(plot[3] - 36 - (price - lo) / (hi - lo) * (plot[3] - plot[1] - 72))
+
+    top, bot = y_of(30331), y_of(24930)
+    draw.line([(plot[0] + 20, top), (plot[2] - 20, top)], fill=CYAN, width=3)
+    draw.line([(plot[0] + 20, bot), (plot[2] - 20, bot)], fill=CYAN, width=3)
+    draw.text((1520, top - 48), "EXAMPLE", font=font(36), fill=CYAN)
+    draw.text((1520, top + 8), "30,331", font=font(40), fill=WHITE)
+    draw.text((1520, bot - 48), "EXAMPLE", font=font(36), fill=CYAN)
+    draw.text((1520, bot + 8), "24,930", font=font(40), fill=WHITE)
+    pts = []
+    span = plot[2] - plot[0] - 40
+    for index, price in enumerate(closes):
+        x = plot[0] + 20 + span * index / max(1, len(closes) - 1)
+        pts.append((x, y_of(price)))
+    if len(pts) > 1:
+        draw.line(pts, fill=WHITE, width=3)
+
+
+def _latest_key(shot: dict, local: float, keys: tuple[str, ...], back: float = 8) -> str:
+    words, now = _abs_words(shot, local)
+    found = ""
+    found_at = -1.0
+    for text, start, _end in words:
+        if not (now - back < float(start) <= now):
+            continue
+        token = str(text).lower().strip(".,")
+        for key in keys:
+            if key in token and float(start) >= found_at:
+                found = key
+                found_at = float(start)
+    return found
+
+
+_TEACHING = (
+    (("sideways", "bouncing"), "Price moves sideways", "It bounces between a top and a bottom", "lines"),
+    (("capture bounces", "where it loses"), "Bounces, and where it loses", "Plan it on paper before anything is real", "orders"),
+    (("grid is a ladder", "waiting orders", "ladder of"), "A ladder of waiting orders", "Buys below the price. Sells above it", "orders"),
+    (("sell order", "spot account", "swaps coin"), "A sell needs coin you hold", "Cash one way. Coin the other", "orders"),
+    (("seed phrase", "master password"), "Never type a seed phrase", "It unlocks the wallet. Leave it off the page", "warn"),
+    (("api secret", "withdrawal"), "Keep the API key off the page", "Withdrawal permission stays off", "warn"),
+    (("two-factor", "second code"), "A second code, as well as the password", "Turn it on before any order", "warn"),
+    (("deposit",), "A deposit is money you send in", "Write the stop in one sentence first", "lines"),
+    (("seven-item", "seven items"), "Seven items, on paper", "Every secret stays off that page", "list"),
+    (("three words",), "Range, levels, and stop", "Say the three words before any number", "lines"),
+    (("seed",), "No seed phrase on the page", "The list of words stays offline", "warn"),
+    (("wallet",), "A wallet holds the coin", "The seed phrase is what unlocks it", "warn"),
+    (("recap",), "Seven written facts", "Every figure is marked Example", "list"),
+    (("no order is sent", "does not send", "no order"), "No order is sent", "This page is practice", "orders"),
+    (("grid bot",), "Orders that wait", "They do not chase the price", "orders"),
+    (("limit order",), "A limit order waits", "It names a price and stays there", "orders"),
+    (("market order",), "A market order does not wait", "It takes the price that is there now", "orders"),
+    (("a fill",), "A fill is a trade", "The waiting order has traded", "orders"),
+    (("inventory", "holding the coin", "holding coin"), "You can be left holding coin", "A fall through the bottom does that", "lines"),
+    (("regime", "trend"), "Name the market first", "Sideways, a trend, or a break", "lines"),
+    (("pair",), "Name what you buy", "And what you pay with", "orders"),
+    (("stop",), "The stop is your written rule", "Write it before you start", "lines"),
+    (("risk", "could lose", "high risk"), "Money put in can be lost", "Decide the size before you start", "warn"),
+    (("education only", "general information", "not financial"), "Education only", "Not financial advice", "warn"),
+)
+
+
+def _teaching(recent: str) -> tuple[str, str, str] | None:
+    for needles, title, line, kind in _TEACHING:
+        if any(needle in recent for needle in needles):
+            return title, line, kind
+    return None
+
+
+def _draw_plate(draw: ImageDraw.ImageDraw, kind: str) -> None:
+    """A labelled plate on the right, so that side is never an empty box."""
+    box = (980, 220, 1760, 660)
+    draw.rounded_rectangle(box, 16, outline=CYAN, width=4)
+    if kind == "lines":
+        draw.line([(1040, 340), (1700, 340)], fill=CYAN, width=4)
+        draw.text((1060, 360), "Top", font=font(44), fill=WHITE)
+        draw.line([(1040, 500), (1700, 500)], fill=CYAN, width=4)
+        draw.text((1060, 520), "Bottom", font=font(44), fill=WHITE)
+    elif kind == "orders":
+        y = 300
+        for label in ("Buy below", "Sell above", "They wait"):
+            draw.rounded_rectangle([1040, y, 1680, y + 70], 12, outline=CYAN, width=3)
+            draw.text((1070, y + 14), label, font=font(40), fill=WHITE)
+            y += 100
+    elif kind == "list":
+        y = 280
+        for label in ("Notebook", "Range, levels, stop", "No secrets", "A written stop"):
+            draw.text((1060, y), label, font=font(40), fill=WHITE)
+            y += 70
+    else:
+        draw.text((1060, 340), "Can be lost", font=font(48), fill=WHITE)
+        draw.text((1060, 430), "Write the rule first", font=font(40), fill=CYAN)
+
+
 def _paint_synced(base: Image.Image, shot: dict, local: float) -> None:
     """A picture of what this moment is saying. The line changes with the words."""
     draw = ImageDraw.Draw(base)
     lesson = str(shot.get("lesson_id") or "")
     abs_t = float(shot.get("_abs_start") or 0) + float(local)
     film = float(shot.get("_film_seconds") or 0)
-    words = shot.get("word_times") or []
-    last_word = max((float(end) for _t, _s, end in words), default=0.0)
-    speech_end = float(shot.get("_abs_start") or 0) + last_word
+    film_words = shot.get("_film_words") or []
+    if film_words:
+        speech_end = max(float(end) for _text, _start, end in film_words)
+    else:
+        words = shot.get("word_times") or []
+        last_word = max((float(end) for _t, _s, end in words), default=0.0)
+        speech_end = float(shot.get("_abs_start") or 0) + last_word
     recent = _window(shot, local, 8)
     heard = _said(shot, local)
-    # The lockup is only after the voice, except lessons 1 and 2 where the
-    # approved ending is the last five seconds.
-    if lesson == "bp-03-what-is-a-grid-bot" and film and abs_t >= speech_end - 0.05 and speech_end > 30:
+    # Lockup only after the last spoken word of the film, so a shot gap
+    # never flashes the end card in the middle of the lesson.
+    if film > 30 and speech_end > 30 and abs_t >= speech_end - 0.05:
         _paint_lockup(base)
         return
-    if lesson != "bp-03-what-is-a-grid-bot" and film > 30 and abs_t >= film - 5.0:
-        _paint_lockup(base)
-        return
-    if film > 30 and abs_t >= film - 12.0 and lesson != "bp-03-what-is-a-grid-bot":
-        _paint_next_card(base, lesson)
-        return
-    if (
-        lesson == "bp-03-what-is-a-grid-bot"
-        and "next lesson" in heard
-        and speech_end - 6.0 <= abs_t < speech_end
-    ):
+    if film > 30 and speech_end - 6.0 <= abs_t < speech_end:
         _paint_next_card(base, lesson)
         return
     draw.text((MX, 48), "GridBot Builder", font=font(48), fill=WHITE)
     # Diagram, then the same point in words. The switch is the hold break.
     words_turn = int(abs_t // 6) % 2 == 1
 
-    def concept(title: str, subtitle: str) -> None:
+    def concept(title: str, subtitle: str, example: bool = False) -> None:
         draw.rectangle([120, 180, 1800, 680], fill=(7, 17, 31))
         draw.text((140, 220), title, font=font(64), fill=WHITE)
-        draw.text((140, 320), subtitle, font=font(48), fill=CYAN)
-        draw.text((140, 420), shot.get("chapter") or "Blueprint", font=font(44), fill=WHITE)
+        draw.text((140, 330), subtitle, font=font(48), fill=CYAN)
+        if example:
+            _example_pill(draw, 140, 420)
         draw_footer(draw)
 
     if "past performance" in recent:
-        if words_turn:
-            concept("Past performance", "Not a guide to the future")
-            return
-        _paste_still(base, "003.png")
+        _draw_disclaimer_card(draw, spark=not words_turn)
         draw_footer(draw)
         return
     fresh = _window(shot, local, 5)
-    if lesson == "bp-03-what-is-a-grid-bot" and (
-        "24,930" in fresh or "not a result" in fresh
-    ):
-        _paste_still(base, "012.png")
+    if "24,930" in fresh or "not a result" in fresh or "both figures" in fresh:
+        _draw_range_card(draw)
         draw_footer(draw)
         return
     if lesson == "bp-02-what-you-need" and shot.get("chapter") == "Seven items" and abs_t < 105:
@@ -4679,8 +4794,9 @@ def _paint_synced(base: Image.Image, shot: dict, local: float) -> None:
         "3.3" in recent or "0.2 percent" in recent
     ):
         if words_turn:
-            subtitle = "900 ÷ 27,630" if "dividing" in heard or "3.3" in heard else "Ten cents a side"
-            concept("The fee on one pair", subtitle)
+            show_sum = "dividing" in heard or "3.3" in heard
+            subtitle = "900 ÷ 27,630" if show_sum else "Ten cents a side"
+            concept("The fee on one pair", subtitle, example=show_sum)
             return
         _draw_fee(draw, heard)
         draw_footer(draw)
@@ -4692,16 +4808,44 @@ def _paint_synced(base: Image.Image, shot: dict, local: float) -> None:
         _draw_journal(draw, heard)
         draw_footer(draw)
         return
-    if "267" in recent and "dollars" in recent:
-        lines = ["Buy  267 dollars 30"]
-        if "276" in heard:
-            lines.append("Sell  276 dollars 30")
-        if "9 dollars" in heard:
-            lines.append("Gross  nine dollars")
+    figure = _latest_key(
+        shot, local, ("33,086", "26,050", "525", "25,830", "258", "276", "267", "26,730")
+    )
+    if figure == "33,086":
         if words_turn:
-            concept("Coin size times the price", "EXAMPLE  267 dollars 30")
+            concept("Above the top line", "33,086 − 30,331 = 2,755", example=True)
             return
-        _draw_figures(draw, lines, "One step, as prices")
+        _draw_figures(draw, ["33,086 − 30,331", "= 2,755"], "Above the top line")
+        draw_footer(draw)
+        return
+    if figure == "26,050":
+        if words_turn:
+            concept("Below the middle", "Close  26,050", example=True)
+            return
+        _draw_figures(draw, ["Close  26,050", "Below the middle"], "One day in the window")
+        draw_footer(draw)
+        return
+    if figure in {"525", "258", "25,830", "276", "267"}:
+        if figure == "525":
+            lines = ["$525.60", "$267.30 + $258.30"]
+            title = "Cash used for the coin"
+        elif figure in {"258", "25,830"}:
+            lines = ["$258.30"]
+            if "267" in heard:
+                lines.append("$267.30")
+            title = "One hundredth of the coin"
+        elif figure == "276":
+            lines = ["$276.30", "$267.30"]
+            title = "One step, as prices"
+        else:
+            lines = ["$267.30"]
+            if "276" in heard:
+                lines.append("$276.30")
+            title = "One step, as prices"
+        if words_turn:
+            concept(title, lines[0], example=True)
+            return
+        _draw_figures(draw, lines, title)
         draw_footer(draw)
         return
     if "higher buy" in recent or ("26,730" in recent and "sell waiting" in recent):
@@ -4745,31 +4889,16 @@ def _paint_synced(base: Image.Image, shot: dict, local: float) -> None:
             draw.text((140, 280), "Marked Example", font=font(48), fill=CYAN)
         draw_footer(draw)
         return
-    # A definition card. The headline is this moment, not a rotating shape.
-    title = "The lesson"
-    for needle, label in (
-        ("grid bot", "Orders that wait"),
-        ("limit order", "A limit order waits"),
-        ("market order", "A market order does not wait"),
-        ("a fill", "A fill is a trade"),
-        ("stop", "The stop is your rule"),
-        ("seed", "No seed phrase"),
-        ("api", "No API secret"),
-        ("risk", "Money put in can be lost"),
-        ("education", "Education only"),
-        ("regime", "Market regimes"),
-        ("inventory", "Coin against cash"),
-        ("pair", "One buy and one sell"),
-    ):
-        if needle in recent:
-            title = label
+    taught = _teaching(recent)
+    if taught is None:
+        taught = ("Orders that wait", "Buys below. Sells above.", "orders")
+    title, line, kind = taught
     if words_turn:
-        concept(title, str(shot.get("chapter") or "This lesson"))
+        concept(title, line)
         return
-    _draw_headline(draw, title, 240)
-    draw.rounded_rectangle([160, 360, 900, 640], 16, outline=CYAN, width=4)
-    draw.text((190, 420), shot.get("chapter") or "Blueprint", font=font(44), fill=CYAN)
-    draw.text((190, 500), "One idea at a time", font=font(40), fill=WHITE)
+    _draw_headline(draw, title, 200)
+    draw.text((160, 280), line, font=font(40), fill=CYAN)
+    _draw_plate(draw, kind)
     draw_footer(draw)
 
 
