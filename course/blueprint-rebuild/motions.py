@@ -530,8 +530,10 @@ def _paint_stop_card(draw, shot: dict, local: float, ui) -> None:
         if show_out:
             label = "23 Oct 33,086    24 Oct 33,902"
         face = ui.font(28)
-        # The date sits in the left column, not across the path.
-        draw.text((box[0] + 340, box[1] + 250), label, font=face, fill=ui.WHITE)
+        # Below the path and above the bottom line, so the date does not cross either.
+        low = max(point[1] for point in pts)
+        text_y = min(max(low + 18, top_y + 48), bot_y - 44)
+        draw.text((plot[0] + 16, text_y), label, font=face, fill=ui.WHITE)
         if show_out and len(pts) >= 2:
             # Words sit to the right of the plot. No leader through the type.
             for index, (x, y) in enumerate(pts[-2:]):
