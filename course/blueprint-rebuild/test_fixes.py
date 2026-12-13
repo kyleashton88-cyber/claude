@@ -77,14 +77,28 @@ class PipelineTests(unittest.TestCase):
             self.assertIn("skills/video-production/fonts/inter", str(path))
 
     def test_title_art_is_crop_only(self):
-        mark = studio.wordmark()
         from PIL import Image
 
-        full = Image.open(studio.COVER)
-        self.assertLess(mark.size[0], full.size[0])
-        self.assertLess(mark.size[1], full.size[1])
+        retired = studio.WORDMARK.with_name(studio.RETIRED_COVER_NAME)
+        self.assertFalse(retired.is_file(), "the full title cover must stay deleted")
+        mark = studio.wordmark()
+        crop = Image.open(studio.WORDMARK)
+        try:
+            self.assertEqual(crop.size, studio.CROP_SIZE)
+        finally:
+            crop.close()
+        self.assertEqual(mark.size, studio.CROP_SIZE)
+        self.assertLess(mark.size[0], studio.POSTER_SIZE[0])
+        self.assertLess(mark.size[1], studio.POSTER_SIZE[1])
         with self.assertRaises(SystemExit):
-            studio.load_picture(studio.COVER)
+            studio.load_picture(retired)
+        poster = ROOT / "course/blueprint-rebuild/qa" / "_retired_poster_probe.png"
+        Image.new("RGB", studio.POSTER_SIZE, (0, 0, 0)).save(poster)
+        try:
+            with self.assertRaises(SystemExit):
+                studio.load_picture(poster)
+        finally:
+            poster.unlink(missing_ok=True)
 
     def test_date_tag_stays_off_the_level_lines(self):
         shots = lesson_scripts.attach_series(lesson_scripts.walk(

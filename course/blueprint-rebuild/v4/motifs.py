@@ -14,20 +14,33 @@ from style import CYAN, DIM, GLASS, LINE, WHITE, Log, one_line
 RULES = [
     ("skip", r"\b(margin|liquidation|liquidated|leverage|borrowed|borrow|isolated|cross|contract|contracts|multiple|futures)\b"),
     ("stop", r"\b(stop|finish|confirmed|confirm)\b"),
-    ("fee", r"\b(fee|fees|cost|cents|dollar|dollars|charge)\b"),
+    ("size", r"\b(ceiling|position size|divided by|division)\b"),
+    ("ruler", r"\b(dollar|dollars|width|equal dollars|measure)\b"),
+    ("fee", r"\b(fee|fees|cents|charge)\b"),
     ("break", r"\b(break|jump|leaves?|left|outside|trend)\b"),
     ("band", r"\b(range|ranging|inside|top line|bottom line|middle|near the top|near the bottom)\b"),
     ("ladder", r"\b(gap|gaps|ladder|lines|spacing|step|grids?)\b"),
     ("calendar", r"\b(date|dates|day|daily|UTC|October|July|August|September|March|window)\b"),
-    ("page", r"\b(page|pages|write|written|notebook|notes|paper|form|label|sentence|card|bring|keep)\b"),
+    ("page", r"\b(page|pages|write|written|notebook|notes|paper|form|journal|label|sentence|card|bring|keep)\b"),
     ("check", r"\b(check|recount|count|question|answer|self-check)\b"),
 ]
-LABELS = {"skip": "Not taught here", "stop": "Stop rule", "fee": "Fee", "ladder": "Lines and gaps", "break": "Leaves the lines",
-          "band": "Inside the range", "calendar": "Daily closing price", "page": "Your page", "check": "Check it"}
+LABELS = {
+    "skip": "Not taught here", "stop": "Stop rule", "fee": "Fee", "size": "Position size",
+    "ruler": "Measure the width", "ladder": "Lines and gaps", "break": "Leaves the lines",
+    "band": "Inside the range", "calendar": "Daily closing price", "page": "Your page", "check": "Check it",
+}
 
 
 def pick(text: str, previous: str | None) -> str | None:
-    hits = [name for name, rx in RULES if re.search(rx, text, re.I)]
+    low = text or ""
+    hits = [name for name, rx in RULES if re.search(rx, low, re.I)]
+    # A journal line that merely lists "fee" as a column is a page, not a fee pie.
+    if "fee" in hits and re.search(r"\bjournal\b", low, re.I):
+        hits = [name for name in hits if name != "fee"]
+    # Reading the next close before a jump counts as confirmed is a closing-price
+    # plate. "Confirmed" and "jump" must not pull in the stop octagon or the break chart.
+    if re.search(r"closing price", low, re.I) and re.search(r"before it treats", low, re.I):
+        hits = ["calendar"]
     for name in hits:
         if name != previous:
             return name
@@ -58,7 +71,9 @@ def draw(dr, log: Log, name: str, box: tuple) -> None:
             if name == "band":
                 y = cy + s * 0.4 * math.sin(t * 13)
             else:
-                y = cy + s * 0.3 * math.sin(t * 13) if t < 0.6 else cy - s * 0.3 - (t - 0.6) * s * 2.6
+                y = cy + s * 0.3 * math.sin(t * 13) if t < 0.6 else cy - s * 0.3 - (t - 0.6) * s * 1.1
+            x = min(max(x, x0 + 16), x1 - 16)
+            y = min(max(y, y0 + 16), y1 - 16)
             pts.append((x, y))
         dr.line(pts, fill=WHITE, width=6, joint="curve")
     elif name == "calendar":
@@ -76,6 +91,17 @@ def draw(dr, log: Log, name: str, box: tuple) -> None:
             y = cy - s * 0.6 + i * s * 0.32
             dr.line([(cx - s * 0.5, y), (cx + s * (0.5 if i % 2 == 0 else 0.15), y)], fill=(40, 70, 100), width=6)
         dr.line([(cx + s * 0.2, cy + s * 0.65), (cx + s * 0.95, cy - s * 0.15)], fill=CYAN, width=12)
+    elif name == "ruler":
+        dr.line([(cx - s, cy), (cx + s, cy)], fill=CYAN, width=8)
+        for i, frac in enumerate((0.0, 0.5, 1.0)):
+            xx = cx - s + frac * 2 * s
+            dr.line([(xx, cy - 28), (xx, cy + 28)], fill=WHITE, width=6)
+        dr.line([(cx - s * 0.15, cy - 70), (cx + s * 0.55, cy - 70)], fill=CYAN, width=4)
+    elif name == "size":
+        dr.rounded_rectangle((cx - s, cy - 36, cx + s, cy + 36), 12, outline=CYAN, width=6)
+        for i in range(1, 4):
+            xx = cx - s + i * (2 * s / 4)
+            dr.line([(xx, cy - 36), (xx, cy + 36)], fill=WHITE, width=4)
     elif name == "fee":
         dr.ellipse((cx - s * 0.8, cy - s * 0.8, cx + s * 0.8, cy + s * 0.8), outline=CYAN, width=8)
         dr.ellipse((cx - s * 0.55, cy - s * 0.55, cx + s * 0.55, cy + s * 0.55), outline=LINE, width=4)

@@ -42,6 +42,7 @@ LEAKED = re.compile(r"cyan|white mark|never red|no slogan|slogan chip|stamp it|p
 NEGATED = re.compile(r"(not|no)\s+(a\s+)?guarantee", re.I)
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 MIN_BOX = 20
+MIN_INK = 0.08
 
 
 def manifest_beats(number: str) -> list[dict]:
@@ -72,7 +73,7 @@ def ocr(path: Path) -> list[dict]:
     im = Image.open(path).convert("L")
     im.resize((im.width * 2, im.height * 2), Image.Resampling.LANCZOS).save(big)
     tsv = subprocess.run(
-        ["tesseract", str(big), "-", "--psm", "11", "tsv"],
+        ["tesseract", str(big), "-", "--psm", "6", "tsv"],
         capture_output=True, text=True, check=False,
     ).stdout
     big.unlink(missing_ok=True)
@@ -88,8 +89,18 @@ def ocr(path: Path) -> list[dict]:
     return rows
 
 
+def ink_fraction(path: Path) -> float:
+    """Share of pixels that are not the empty navy field. Placeholders sit under 3%."""
+    import numpy as np
+    from PIL import Image
+
+    arr = np.asarray(Image.open(path).convert("RGB"))
+    return float((arr.max(axis=2) > 48).mean())
+
+
 def check(number: str, beat: dict) -> dict:
     path = VIS / f"BP-{number}" / "stills" / f"{beat['n']:03d}.png"
+    ink = ink_fraction(path)
     words = ocr(path)
     text = " ".join(w["t"] for w in words)
     small = [w["t"] for w in words if w["h"] < MIN_BOX and len(w["t"]) > 2 and w["conf"] >= 60]
@@ -114,10 +125,13 @@ def check(number: str, beat: dict) -> dict:
         problems.append("compliance: " + ", ".join(sorted(set(claims))))
     if sentence_ratio > 0.8 and len(spoken) > 6:
         problems.append("prints the spoken sentence")
+    if ink < MIN_INK:
+        problems.append(f"empty placeholder, ink {ink:.1%}")
     return {
         "lesson": f"BP-{number}", "beat": beat["n"], "file": str(path.relative_to(ROOT)),
         "sentence": beat["sentence"], "ocr": text[:400], "small_words": small[:12],
         "extra_numbers": extra, "claims": claims, "sentence_ratio": round(sentence_ratio, 2),
+        "ink": round(ink, 3),
         "auto_pass": not problems, "problems": problems,
     }
 

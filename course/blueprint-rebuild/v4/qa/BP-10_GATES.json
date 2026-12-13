@@ -1,7 +1,7 @@
 {
  "lesson": "BP-10",
  "file": "/home/claude/out/bp-10/bp-10.mp4",
- "duration_s": 734.66,
+ "duration_s": 737.0,
  "gates": {
   "format": {
    "pass": true,
@@ -12,8 +12,8 @@
    "acodec": "aac",
    "sr": 48000,
    "ch": 2,
-   "abitrate": 288947,
-   "duration": 734.659
+   "abitrate": 288713,
+   "duration": 737.0
   },
   "loudness": {
    "pass": true,
@@ -27,15 +27,15 @@
   },
   "holds": {
    "pass": true,
-   "longest_hold_s": 7.589,
-   "beats": 142,
+   "longest_hold_s": 7.291,
+   "beats": 143,
    "freezedetect_8s": []
   },
   "text": {
    "pass": true,
-   "min_px": 28,
-   "lines": 952,
-   "illustrations_used": 0,
+   "min_px": 32,
+   "lines": 795,
+   "illustrations_used": 32,
    "illustrations_not_on_pass_list": []
   },
   "layout": {
@@ -58,10 +58,12 @@
  "beat_kinds": {
   "title": 1,
   "disclaimer": 6,
-  "keyline": 92,
+  "illustration": 32,
+  "keyline": 60,
   "hero": 14,
   "chart": 27,
-  "end": 2
+  "end": 2,
+  "lockup": 1
  },
  "areas": {
   "layout": 9,
@@ -74,5 +76,5 @@
   "music": 8
  },
  "overall": 8.62,
- "picture_share": 0.62
+ "picture_share": 0.77
 }

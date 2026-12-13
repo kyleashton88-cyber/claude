@@ -111,7 +111,7 @@ These are the KEEP candidates. Before any render, `image_gate.py` must confirm t
 | BP-10 | 001, 004–015, 020 (14) | 002, 003, 016–019 |
 | BP-11 | 001, 004–015, 019 (14) | 002, 003, 016–018, 020 |
 
-- Shared PASS assets: the wordmark crop (`style-ref/01M6MSHVNHX3WQH81XS8KQK1HT.png`), the mascot (`mascot/blueprint-mascot.png`) and the ladder and list analogies.
+- Shared PASS assets: the wordmark crop (`style-ref/gridbot-builder-wordmark.png`), the mascot (`mascot/blueprint-mascot.png`) and the ladder and list analogies. The full title poster is retired and is not in the repo.
 - **Title, disclaimer and outro cards are code-drawn** for BP-01 to 03 (PASS), so the missing 002, 003 and 020 stills in BP-04 to 11 should also be code-drawn, not generated.
 
 ## What failed repeatedly (design these out)

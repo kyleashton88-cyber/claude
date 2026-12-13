@@ -29,13 +29,23 @@ LINE = (34, 72, 100)
 FONT_DIR = ROOT / "skills/video-production/fonts/inter"
 MIN_PX = 28
 MX = 96
-SAFE = (MX, 54, W - MX, H - 40)
-STAGE = (MX, 140, W - MX, 840)
-CAPTION = (MX, 868, W - MX, 1000)
-FOOT_Y = 1012
-COVER = ROOT / "course/images/style-ref/01M6MSHVNHX3WQH81XS8KQK1HT.png"
+# Secondary text is 40px em so the cap height clears 28px on screen.
+SEC = 40
+FOOT_PX = 40
+SAFE = (MX, 54, W - MX, H - 48)
+# Right edge sits 2px inside the 96px margin so a 3px stroke still clears 96px.
+STAGE = (MX, 140, W - MX - 2, 820)
+CAPTION = (MX, 848, W - MX, 980)
+# Bottom of the footer ink box sits at least 45px above the frame edge.
+# +8px above the 45px floor so a descender such as "y" still clears 46px.
+FOOT_Y = H - 45 - FOOT_PX - 8
+# The full title poster (coin logos, "Consistent returns", "Proven strategy",
+# an author name) is retired. Only this clean GRID BOT BUILDER crop may be loaded.
+WORDMARK = ROOT / "course/images/style-ref/gridbot-builder-wordmark.png"
+RETIRED_COVER_NAME = "01M6MSHVNHX3WQH81XS8KQK1HT.png"
+CROP_SIZE = (500, 124)
+POSTER_SIZE = (1024, 1536)
 MASCOT = ROOT / "course/images/mascot/blueprint-mascot.png"
-WORD_BOX = (260, 52, 760, 176)
 FOOT = "Education only. Not financial advice."
 
 TERMS = {
@@ -156,14 +166,28 @@ def _knockout(im: Image.Image) -> Image.Image:
     return Image.fromarray(np.dstack([arr.astype(np.uint8), alpha]), "RGBA")
 
 
+def refuse_retired_cover(path: Path, im: Image.Image | None = None) -> None:
+    """The full title poster must not be opened, even if someone puts the file back."""
+    if path.name == RETIRED_COVER_NAME:
+        raise SystemExit(
+            "title cover is retired. It printed Consistent returns and Proven strategy. "
+            "Use the clean logo crop only."
+        )
+    if im is not None and im.size == POSTER_SIZE:
+        raise SystemExit("refusing a 1024x1536 title poster. Only the clean logo crop is allowed.")
+
+
 @lru_cache(maxsize=1)
 def wordmark() -> Image.Image:
-    """Only the GRID BOT BUILDER crop of the cover. The full cover is never shown."""
-    src = Image.open(COVER).convert("RGB")
-    crop = src.crop(WORD_BOX)
-    if crop.size[0] >= src.size[0]:
-        raise SystemExit("wordmark crop failed")
-    return _knockout(crop)
+    """The clean GRID BOT BUILDER crop. The full cover file is not on disk."""
+    retired = WORDMARK.with_name(RETIRED_COVER_NAME)
+    if retired.is_file():
+        raise SystemExit(f"retired title cover is still present: {retired.name}")
+    src = Image.open(WORDMARK).convert("RGB")
+    refuse_retired_cover(WORDMARK, src)
+    if src.size != CROP_SIZE:
+        raise SystemExit(f"wordmark must be the {CROP_SIZE[0]}x{CROP_SIZE[1]} logo crop, not a poster")
+    return _knockout(src)
 
 
 @lru_cache(maxsize=1)
@@ -201,13 +225,13 @@ def chrome(lesson_no: str, title: str, log: Log, footer: bool = True) -> Image.I
     im.paste(wm, (MX - 6, 54), wm)
     dr = ImageDraw.Draw(im)
     tag = f"Lesson {int(lesson_no)}  ·  {title}"
-    f = font(30, "medium")
+    f = font(SEC, "medium")
     while text_w(tag, f) > W - 2 * MX - wm.width - 60:
         tag = tag[:-4] + "…"
-    one_line(dr, log, tag, (W - MX, 70), 30, "medium", DIM, anchor="ra")
+    one_line(dr, log, tag, (W - MX, 62), SEC, "medium", DIM, anchor="ra")
     dr.line([(MX, 128), (W - MX, 128)], fill=LINE, width=2)
     if footer:
-        one_line(dr, log, FOOT, (MX, FOOT_Y), 28, "medium", DIM)
+        one_line(dr, log, FOOT, (MX, FOOT_Y), FOOT_PX, "medium", DIM)
     return im
 
 
@@ -216,10 +240,10 @@ def glass(dr: ImageDraw.ImageDraw, box: tuple, outline=CYAN, width=3, radius=22,
 
 
 def example_badge(dr, log: Log, right: int, top: int) -> None:
-    f = font(30, "bold")
-    w = text_w("EXAMPLE", f) + 36
-    dr.rounded_rectangle((right - w, top, right, top + 48), 10, fill=CYAN)
-    one_line(dr, log, "EXAMPLE", (right - w / 2, top + 24), 30, "bold", NAVY, anchor="mm")
+    f = font(SEC, "bold")
+    w = text_w("EXAMPLE", f) + 40
+    dr.rounded_rectangle((right - w, top, right, top + 56), 10, fill=CYAN)
+    one_line(dr, log, "EXAMPLE", (right - w / 2, top + 28), SEC, "bold", NAVY, anchor="mm")
 
 
 def strike(dr, box: tuple, color=CYAN, width=6) -> None:
@@ -246,9 +270,9 @@ def chart(dr, log: Log, box: tuple, series: list[dict], *, levels=(), marks=(), 
     x0, y0, x1, y1 = box
     glass(dr, box)
     if title:
-        one_line(dr, log, title, (x0 + 32, y0 + 24), 32, "bold", WHITE, max_w=(x1 - x0) - 280)
+        one_line(dr, log, title, (x0 + 32, y0 + 24), SEC, "bold", WHITE, max_w=(x1 - x0) - 320)
     example_badge(dr, log, x1 - 28, y0 + 18)
-    px0, py0, px1, py1 = x0 + 60, y0 + 100, x1 - 300, y1 - 80
+    px0, py0, px1, py1 = x0 + 48, y0 + 96, x1 - 380, y1 - 88
     closes = [p["close"] for p in series]
     lo = min([p["low"] for p in series] + [l[0] for l in levels])
     hi = max([p["high"] for p in series] + [l[0] for l in levels])
@@ -269,8 +293,8 @@ def chart(dr, log: Log, box: tuple, series: list[dict], *, levels=(), marks=(), 
         dr.line([(px0, y), (px1, y)], fill=(26, 50, 74), width=1)
         v += step
     # date labels at the ends
-    one_line(dr, log, _date(series[0]["date"]), (px0, py1 + 22), 28, "regular", DIM, anchor="la")
-    one_line(dr, log, _date(series[-1]["date"]), (px1, py1 + 22), 28, "regular", DIM, anchor="ra")
+    one_line(dr, log, _date(series[0]["date"]), (px0, py1 + 16), SEC, "regular", DIM, anchor="la")
+    one_line(dr, log, _date(series[-1]["date"]), (px1, py1 + 16), SEC, "regular", DIM, anchor="ra")
     # levels
     used: list[float] = []
     for value, label in levels:
@@ -278,10 +302,10 @@ def chart(dr, log: Log, box: tuple, series: list[dict], *, levels=(), marks=(), 
         for xx in range(int(px0), int(px1), 22):
             dr.line([(xx, y), (min(xx + 12, px1), y)], fill=CYAN, width=3)
         ly = y
-        while any(abs(ly - u) < 38 for u in used):
-            ly += 38
+        while any(abs(ly - u) < 48 for u in used):
+            ly += 48
         used.append(ly)
-        one_line(dr, log, label, (px1 + 16, ly), 28, "bold", CYAN, anchor="lm", max_w=x1 - px1 - 30)
+        one_line(dr, log, label, (px1 + 16, ly), SEC, "bold", CYAN, anchor="lm", max_w=x1 - px1 - 20)
     n = max(2, int(len(series) * reveal))
     pts = [(xv(i), yv(c)) for i, c in enumerate(closes[:n])]
     dr.line(pts, fill=WHITE, width=4, joint="curve")
@@ -294,7 +318,7 @@ def chart(dr, log: Log, box: tuple, series: list[dict], *, levels=(), marks=(), 
         ty = y - 52 if y - 52 > py0 else y + 24
         anchor = "ra" if x > (px0 + px1) / 2 else "la"
         tx = x - 16 if anchor == "ra" else x + 16
-        one_line(dr, log, label, (tx, ty), 28, "bold", WHITE, anchor=anchor)
+        one_line(dr, log, label, (tx, ty), 36, "bold", WHITE, anchor=anchor)
 
 
 MONTHS = "January February March April May June July August September October November December".split()

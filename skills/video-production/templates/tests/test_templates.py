@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from PIL import Image
 
@@ -70,12 +71,21 @@ class ThumbnailTests(unittest.TestCase):
             shutil.rmtree(folder)
 
     def test_auto_uses_the_engine_only_when_it_is_installed(self):
-        # This branch does not vendor the engine. The fallback must run.
-        self.assertFalse(engine_installed())
+        # This checkout vendors the engine. Auto calls it, and uses Pillow when that render does not produce a file.
+        self.assertTrue(engine_installed())
         folder = Path(tempfile.mkdtemp())
         try:
-            meta = make_thumbnail("Range", "EXAMPLE", folder / "t.png", engine="auto")
-            self.assertEqual(meta["renderer"], "pil-fallback")
+            with mock.patch("pack.distribute.render_cover", return_value=False) as render:
+                missed = make_thumbnail("Range", "EXAMPLE", folder / "miss.png", engine="auto")
+            render.assert_called_once()
+            self.assertEqual(missed["renderer"], "pil-fallback")
+            made = make_thumbnail("Range", "EXAMPLE", folder / "t.png", engine="auto")
+            self.assertIn(made["renderer"], {"illustration-engine", "pil-fallback"})
+            image = Image.open(folder / "t.png")
+            try:
+                self.assertEqual(image.size, (1280, 720))
+            finally:
+                image.close()
         finally:
             shutil.rmtree(folder)
 
