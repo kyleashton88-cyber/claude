@@ -43,7 +43,7 @@ DIP = 0.20
 TEXTISH = {"keyline", "disclaimer", "end", "title", "lockup", "hero"}
 # On-screen headlines only. The spoken track is not changed.
 SCREEN = (
-    ("05", "same test as 900", "Same test: 900 against about 54. Both are Example."),
+    ("05", "same test as 900", "Same test: 900 against about 54. Mark both Example."),
     ("05", "Equal dollars means", "Equal dollars: the same amount between each line."),
     ("05", "of dollars as the last gap", "Last gap: 175 to 200."),
     ("08", "Three hundred and thirty-nine is the distance", "339 above the middle. Not a result."),
@@ -52,6 +52,10 @@ SCREEN = (
     ("11", "thousand six hundred and thirty is three hundred", "27,630 is 339 above the middle."),
     ("11", "Twenty-seven thousand nine hundred and sixty-nine minus", "27,969 - 27,630"),
     ("11", "fee on the worked pair", "Worked pair fee: about US$0.54"),
+    ("09", "sit just above", "Two prices inside the window sit just above 25,830."),
+    ("09", "Six times 300 is 1,800", "Six times 300 is 1,800, not 5,401."),
+    ("10", "Sixteen thousand one hundred and sixty", "16,160 divided by six is about 2,693."),
+    ("10", "keep six gaps, at about 2,693", "Keep six gaps at about 2,693. Write the finish sentence."),
 )
 PRICES = json.loads((ROOT / "course/data/public-prices/btc-usd-windows.json").read_text())
 VIS = ROOT / "course/visuals-25nov"
@@ -380,6 +384,9 @@ def picture(number: str, title: str, b: dict, beats: list[dict], timing: dict) -
     elif kind == "hero":
         hero = next(h for h in heroes_mod.HEROES[number] if h["id"] == b["hero"])
         extra = b["text"] if hero["layout"] == "selfcheck" else ""
+        if extra.startswith("The answer is about US$0.54, from 0.1 percent of the"):
+            extra = ("The answer is about US$0.54, from 0.1 percent of the 26,730 buy "
+                     "and 0.1 percent of the 27,630 sell.")
         said = " ".join(bb["text"] for bb in beats if bb.get("hero") == hero["id"] and bb["n"] <= b["n"])
         span = sum(1 for bb in beats if bb.get("hero") == hero["id"])
         heroes_mod.draw(im, log, hero, b["step"], extra, said, span)
@@ -396,7 +403,7 @@ def picture(number: str, title: str, b: dict, beats: list[dict], timing: dict) -
     else:  # keyline: the spoken line large, with a diagram of what it is about
         S.glass(dr, S.STAGE)
         shown = on_screen(number, b["text"])
-        if re.search(r"\d", shown) or b.get("motif") in {"fee", "ladder", "band", "stop", "ruler", "size", "break"}:
+        if re.search(r"\d", shown) or b.get("motif") in {"fee", "ladder", "band", "stop", "ruler", "size", "break", "calendar"}:
             S.example_badge(dr, log, x1 - 28, y0 + 18)
         dr.rounded_rectangle((x0 + 36, y0 + 70, x0 + 46, y1 - 60), 5, fill=CYAN)
         motif = b.get("motif")
@@ -469,6 +476,23 @@ def _textish(kind: str) -> bool:
     return kind in TEXTISH
 
 
+def _plate(kind: str) -> bool:
+    return kind in {"illustration", "chart"}
+
+
+def _dip(a: str, b: str) -> bool:
+    """Text must not crossfade over another card's words, including a plate headline."""
+    if not a or not b:
+        return False
+    if _textish(a) and _textish(b):
+        return True
+    if _plate(a) and _textish(b):
+        return True
+    if _textish(a) and _plate(b):
+        return True
+    return False
+
+
 def encode(work: Path, beats: list[dict], frames: list[np.ndarray], audio: Path, dest: Path, seconds: float) -> None:
     nframes = int(round(seconds * FPS))
     bg = cv2.cvtColor(np.asarray(S.background().convert("RGB")), cv2.COLOR_RGB2BGR)
@@ -494,15 +518,15 @@ def encode(work: Path, beats: list[dict], frames: list[np.ndarray], audio: Path,
         prev_kind = beats[bi - 1]["kind"] if bi else ""
         next_kind = beats[bi + 1]["kind"] if bi + 1 < len(beats) else ""
         # Text cards dip to the background so two headlines never sit on screen together.
-        if _textish(b["kind"]) and _textish(next_kind):
+        if next_kind and _dip(b["kind"], next_kind):
             remain = beats[bi + 1]["s"] - t
             if 0 <= remain < DIP / 2:
                 u = remain / (DIP / 2)
                 img = cv2.addWeighted(img, u, bg, 1 - u, 0)
-        elif _textish(prev_kind) and _textish(b["kind"]) and t - b["s"] < DIP / 2:
+        elif prev_kind and _dip(prev_kind, b["kind"]) and t - b["s"] < DIP / 2:
             u = (t - b["s"]) / (DIP / 2)
             img = cv2.addWeighted(img, u, bg, 1 - u, 0)
-        elif bi > 0 and t - b["s"] < XFADE and not (_textish(prev_kind) and _textish(b["kind"])):
+        elif bi > 0 and t - b["s"] < XFADE and not _dip(prev_kind, b["kind"]):
             a = (t - b["s"]) / XFADE
             prev = frames[bi - 1]
             if beats[bi - 1]["kind"] == "illustration":
@@ -571,7 +595,14 @@ def main() -> None:
     if args.stills_only:
         return
     seconds = beats[-1]["end"]
-    audio = master_audio(work, seconds)
+    existing = work / "master.wav"
+    reuse = False
+    if existing.is_file():
+        info = sf.info(str(existing))
+        reuse = abs(info.frames / info.samplerate - seconds) < 0.05
+    audio = existing if reuse else master_audio(work, seconds)
+    if reuse:
+        print(f"reuse audio {existing}")
     dest = work / f"bp-{number}.mp4"
     encode(work, beats, frames, audio, dest, seconds)
     print(f"wrote {dest}")

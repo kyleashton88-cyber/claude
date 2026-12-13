@@ -21,7 +21,13 @@ def draw_flowchart(canvas, params: dict) -> None:
         cx = left + i * (card_w + gap)
         slots.append(cx)
         canvas.glass(cx, top, card_w, card_h, rx=t.s(26))
-        canvas.text(name, cx + card_w / 2, top + card_h * 0.5, t.label, t.ink, weight="bold", anchor="middle", role="label", bg=t.card)
+        notes = params.get("notes") or []
+        note = notes[i] if i < len(notes) else ""
+        label_y = top + card_h * (0.42 if note else 0.5)
+        canvas.text(name, cx + card_w / 2, label_y, t.label, t.ink, weight="bold", anchor="middle", role="label", bg=t.card)
+        if note:
+            canvas.text(note, cx + card_w / 2, top + card_h * 0.62, max(t.min_font, 32), t.ink, weight="bold",
+                        anchor="middle", role="note", bg=t.card)
     for i, cx in enumerate(slots):
         if i:
             canvas.arrow(cx - gap + t.s(6), top + card_h * 0.46, cx - t.s(8), top + card_h * 0.46)
@@ -127,22 +133,43 @@ def draw_fence(canvas, params: dict) -> None:
     canvas.glow_line(left, rail_top, right, rail_top, t.accent, sw=t.s(2.4))
     canvas.glow_line(left, rail_bot, right, rail_bot, t.accent, sw=t.s(2.4))
     mid = (rail_top + rail_bot) / 2
-    canvas.svg.polyline(
-        [
-            (left + 30, mid),
-            (left + w * 0.2, rail_top + 30),
-            (left + w * 0.4, rail_bot - 30),
-            (left + w * 0.62, mid - 10),
-            (right - 40, mid + 16),
-        ],
-        t.ink,
-        sw=3,
-    )
-    canvas.chip(names[0], (left + right) / 2, mid + 48)
+    path_pts = [
+        (left + 30, mid),
+        (left + w * 0.2, rail_top + 30),
+        (left + w * 0.4, rail_bot - 30),
+        (left + w * 0.62, mid - 10),
+        (right - 40, mid + 16),
+    ]
+    canvas.svg.polyline(path_pts, t.ink, sw=3)
+    # The chip sits on a path vertex, not on either rail. Guides let the test
+    # check the role even when the label list is shuffled.
+    path_at = path_pts[3]
+    canvas.guides = {"rail_top": rail_top, "rail_bot": rail_bot, "path": path_at[1]}
+
+    def named(preferred: str, options: set[str], fallback: str) -> str:
+        for name in names:
+            if name.lower() == preferred:
+                return name
+        for name in names:
+            if name.lower() in options:
+                return name
+        return fallback
+
+    # Path sits on the price path. Rail sits on a rail. List order cannot swap them.
+    path_label = named("path", {"inside"}, names[0])
+    canvas.chip(path_label, path_at[0], path_at[1] + 28)
+    used = {path_label.lower()}
     if len(names) > 1:
-        canvas.chip(names[1], left + 40, rail_top - 36, anchor="start")
+        rail_fallback = next((name for name in names if name.lower() not in used), names[0])
+        rail_label = named("rail", {"fence"}, rail_fallback)
+        if rail_label.lower() in used:
+            rail_label = rail_fallback
+        canvas.chip(rail_label, left + 36, rail_top - 6, anchor="start")
+        used.add(rail_label.lower())
     if len(names) > 2:
-        canvas.chip(names[2], right - 20, rail_bot + 40, anchor="end")
+        rest = [name for name in names if name.lower() not in used]
+        if rest:
+            canvas.chip(rest[0], right - 20, rail_bot + 40, anchor="end")
     canvas.stamp_example()
 
 

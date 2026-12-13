@@ -34,8 +34,8 @@
   "text": {
    "pass": true,
    "min_px": 32,
-   "lines": 1030,
-   "illustrations_used": 9,
+   "lines": 1048,
+   "illustrations_used": 8,
    "illustrations_not_on_pass_list": []
   },
   "layout": {
@@ -58,9 +58,9 @@
  "beat_kinds": {
   "title": 1,
   "disclaimer": 6,
-  "keyline": 76,
+  "keyline": 77,
   "hero": 27,
-  "illustration": 9,
+  "illustration": 8,
   "chart": 25,
   "end": 2,
   "lockup": 1
@@ -76,5 +76,5 @@
   "music": 8
  },
  "overall": 8.62,
- "picture_share": 0.69
+ "picture_share": 0.68
 }

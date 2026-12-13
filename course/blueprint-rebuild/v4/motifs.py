@@ -37,6 +37,10 @@ def pick(text: str, previous: str | None) -> str | None:
     # A journal line that merely lists "fee" as a column is a page, not a fee pie.
     if "fee" in hits and re.search(r"\bjournal\b", low, re.I):
         hits = [name for name in hits if name != "fee"]
+    # Reading the next close before a jump counts as confirmed is a closing-price
+    # plate. "Confirmed" and "jump" must not pull in the stop octagon or the break chart.
+    if re.search(r"closing price", low, re.I) and re.search(r"before it treats", low, re.I):
+        hits = ["calendar"]
     for name in hits:
         if name != previous:
             return name
@@ -67,7 +71,9 @@ def draw(dr, log: Log, name: str, box: tuple) -> None:
             if name == "band":
                 y = cy + s * 0.4 * math.sin(t * 13)
             else:
-                y = cy + s * 0.3 * math.sin(t * 13) if t < 0.6 else cy - s * 0.3 - (t - 0.6) * s * 2.6
+                y = cy + s * 0.3 * math.sin(t * 13) if t < 0.6 else cy - s * 0.3 - (t - 0.6) * s * 1.1
+            x = min(max(x, x0 + 16), x1 - 16)
+            y = min(max(y, y0 + 16), y1 - 16)
             pts.append((x, y))
         dr.line(pts, fill=WHITE, width=6, joint="curve")
     elif name == "calendar":

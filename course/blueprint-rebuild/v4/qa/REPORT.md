@@ -17,7 +17,7 @@ Renderer: `course/blueprint-rebuild/v4` (voice_lessons.py, render.py, gates.py).
 
 | Lesson | Layout | Typography | Pacing | Frozen | Clutter | Overflow | Audio | Music | Picture share |
 |---|---|---|---|---|---|---|---|---|---|
-| BP-04 | 9 | 9 | 8 | 9 | 8 | 9 | 9 | 8 | 0.69 |
+| BP-04 | 9 | 9 | 8 | 9 | 8 | 9 | 9 | 8 | 0.68 |
 | BP-05 | 9 | 9 | 8 | 9 | 8 | 9 | 9 | 8 | 0.71 |
 | BP-06 | 9 | 9 | 8 | 9 | 8 | 9 | 9 | 8 | 0.82 |
 | BP-07 | 9 | 9 | 8 | 9 | 8 | 9 | 9 | 8 | 0.85 |
@@ -41,7 +41,7 @@ Picture share counts hero cards, charts and illustrations fully and a generic di
 
 ## Beat mix
 
-- BP-04: {'title': 1, 'disclaimer': 6, 'keyline': 76, 'hero': 27, 'illustration': 9, 'chart': 25, 'end': 2, 'lockup': 1}
+- BP-04: {'title': 1, 'disclaimer': 6, 'keyline': 77, 'hero': 27, 'illustration': 8, 'chart': 25, 'end': 2, 'lockup': 1}
 - BP-05: {'title': 1, 'disclaimer': 6, 'illustration': 20, 'keyline': 61, 'chart': 24, 'hero': 21, 'end': 2, 'lockup': 1}
 - BP-06: {'title': 1, 'disclaimer': 6, 'illustration': 44, 'hero': 13, 'keyline': 38, 'chart': 36, 'end': 2, 'lockup': 1}
 - BP-07: {'title': 1, 'disclaimer': 6, 'illustration': 45, 'keyline': 32, 'chart': 22, 'hero': 14, 'end': 3, 'lockup': 1}
@@ -56,5 +56,12 @@ End card: a large GridBot Builder lockup plus the disclaimer footer follows the 
 Stop, daily-close, and gap plates pin labels to the rails, the path, and the space between rungs. A unit test checks those coordinates.
 Fee pies no longer appear on dollar or journal lines. Fourth-row and blank-size lines have their own plates.
 BP-08's fourth-row card and the three monitoring questions are filled in. BP-04's three off-style frames are house cards, and the word signal is gone.
-Footer sits 45px above the bottom edge at 40px. Text-to-text cuts dip to the background for 0.2s.
+Footer ink sits 46px above the bottom edge at 40px, so a descender clears the 45px floor. Text-to-text and plate-to-text cuts dip to the background for 0.2s.
 BP-10 at 0:41 says "bigger feeling" in the signed script, so the caption was left as spoken.
+
+## Pass 3 frame fixes
+
+Spoken audio is the existing master, reused byte for byte. BP-06 was not rendered again.
+BP-04 6:30 uses the daily closing-price calendar. BP-04 3:49 keeps the break line inside its plate. BP-04 7:30 and 7:36 are house cards with 96px side margins.
+BP-08 4:30 puts Path on the price path and Rail on the top rail. A unit test checks that placement when the label list is shuffled.
+BP-08 12:30 reads Look, Name, Next. BP-07 2:30 and 8:07 are filled teaching diagrams. Headlines on BP-05, BP-09, BP-10, and BP-11 match the checked frames.

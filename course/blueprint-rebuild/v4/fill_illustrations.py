@@ -48,6 +48,8 @@ POOLS = {
     "cash": ("COIN OR CASH", ["COIN", "CASH", "HOLD"]),
     "width": ("THE WIDTH", ["HIGH", "LOW", "WIDTH"]),
     "path": ("WRITE IT", ["LOOK", "NAME", "NEXT"]),
+    "readboth": ("READ BOTH", ["BEFORE", "FINISH", "STAND"]),
+    "paper": ("ON PAPER", ["PAPER", "PRETEND", "NOTEBOOK"]),
     "row": ("FOURTH ROW", ["BLANK", "REVIEW", "LATER"]),
     "blank": ("LEAVE BLANK", ["SIZE", "BLANK", "CLOSE"]),
     "rails": ("STAY INSIDE", ["RAIL", "PATH", "INSIDE"]),
@@ -58,6 +60,8 @@ RULES = (
     ("skip", ("liquidat", "leverage", "isolated", "borrowed", "futures", "financial product", "does not teach", "does not recommend")),
     ("risk", ("high risk", "lose all", "money you put", "past performance")),
     ("forecast", ("forecast", "promise", "indicator of future", "next window")),
+    ("readboth", ("finish sentence", "before sentence")),
+    ("paper", ("paper reminder", "pretend money")),
     ("order", ("no order", "not sent", "do not send", "not a live", "affiliated", "not an exchange")),
     ("blank", ("leave size blank", "invent a number", "blank size", "blank finish", "leave the form", "close it than")),
     ("row", ("fourth row", "review record", "realised", "unrealised")),
@@ -95,7 +99,7 @@ def spec_for(sentence: str, n: int) -> Spec:
     headline, labels = POOLS[kind]
     # Neighbours of the same kind still differ: highlight, variant, label order.
     # Order and secret plates do not rotate: the checked row must stay the safe word.
-    pinned = kind in {"stop", "close", "ladder", "leave", "range", "width", "order", "secret", "row", "blank"}
+    pinned = kind in {"stop", "close", "ladder", "leave", "range", "width", "order", "secret", "row", "blank", "path", "rails", "readboth", "paper"}
     roll = 0 if pinned else n % 3
     labels = list(labels[roll:] + labels[:roll])
     params: dict = {"headline": headline, "labels": list(labels), "example": True, "concept": kind}
@@ -128,6 +132,20 @@ def spec_for(sentence: str, n: int) -> Spec:
         plate = "comparison"
         params["variant"] = "shown"
         params["labels"] = labels[:2]
+    elif kind == "readboth":
+        plate = "flowchart"
+        params["headline"] = "READ BOTH"
+        params["labels"] = ["Before", "Finish", "Stand"]
+        params["notes"] = ["Read it first", "Read it next", "Then stand"]
+    elif kind == "paper":
+        plate = "flowchart"
+        params["headline"] = "ON PAPER"
+        params["labels"] = ["Paper", "Pretend", "Notebook"]
+        params["notes"] = ["The page", "Not real money", "Write it here"]
+    elif kind == "path":
+        plate = "flowchart"
+        params["headline"] = "WRITE IT"
+        params["labels"] = ["Look", "Name", "Next"]
     elif kind in ("page", "check", "order", "secret", "row", "blank"):
         plate = "checklist"
         params["highlight"] = 0 if kind in ("order", "secret") else n % 3

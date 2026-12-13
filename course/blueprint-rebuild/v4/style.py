@@ -33,10 +33,12 @@ MX = 96
 SEC = 40
 FOOT_PX = 40
 SAFE = (MX, 54, W - MX, H - 48)
-STAGE = (MX, 140, W - MX, 820)
+# Right edge sits 2px inside the 96px margin so a 3px stroke still clears 96px.
+STAGE = (MX, 140, W - MX - 2, 820)
 CAPTION = (MX, 848, W - MX, 980)
 # Bottom of the footer ink box sits at least 45px above the frame edge.
-FOOT_Y = H - 45 - FOOT_PX
+# +8px above the 45px floor so a descender such as "y" still clears 46px.
+FOOT_Y = H - 45 - FOOT_PX - 8
 # The full title poster (coin logos, "Consistent returns", "Proven strategy",
 # an author name) is retired. Only this clean GRID BOT BUILDER crop may be loaded.
 WORDMARK = ROOT / "course/images/style-ref/gridbot-builder-wordmark.png"

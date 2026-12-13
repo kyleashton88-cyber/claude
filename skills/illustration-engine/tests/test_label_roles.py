@@ -47,6 +47,19 @@ class LabelRoleTests(unittest.TestCase):
         self.assertNotIn("Day", labels)
         self.assertLess(abs(_cy(labels["Daily Close"]) - canvas.guides["path"]), 80)
 
+    def test_stay_inside_puts_path_on_the_path_and_rail_on_a_rail(self):
+        for labels in (["Rail", "Path"], ["Path", "Rail"], ["Inside", "Rail", "Path"]):
+            canvas, marks = _plate("analogy_fence", {
+                "headline": "STAY INSIDE", "labels": labels,
+            })
+            self.assertIn("Path", marks)
+            self.assertIn("Rail", marks)
+            path_y = _cy(marks["Path"])
+            rail_y = _cy(marks["Rail"])
+            self.assertLess(abs(path_y - canvas.guides["path"]), abs(rail_y - canvas.guides["path"]))
+            self.assertLess(abs(rail_y - canvas.guides["rail_top"]), abs(path_y - canvas.guides["rail_top"]))
+            self.assertLess(rail_y, path_y)
+
     def test_gap_points_between_rungs(self):
         canvas, labels = _plate("analogy_ladder", {
             "headline": "THE GAP", "labels": ["Rung", "Gap", "Wait"], "highlight": 2,

@@ -194,8 +194,8 @@ HEROES = {
             ("kv", "24 Oct 2023 closing price", "33,902"), ("note", "Still outside: stop confirmed 24 Oct 2023"),
         ]),
         H("11-5", [r"Skipped on purpose"], "Skipped on purpose", [
-            ("head", "Skipped on purpose."), ("text", "The spot page stands."),
-        ], example=False),
+            ("text", "The spot page stands."),
+        ], example=True),
     ],
 }
 
