@@ -763,7 +763,7 @@ def lower_third(draw: ImageDraw.ImageDraw, shot: dict) -> None:
         return
     # Headline and the EXAMPLE pill only. The paragraph under it repeated the
     # caption and the card, so BP-01 no longer draws that third copy.
-    if shot.get("lesson_id") == "bp-01-introduction":
+    if shot.get("lesson_id") in {"bp-01-introduction", "bp-03-what-is-a-grid-bot"}:
         return
     draw.rectangle([MX, 828, RIGHT, 832], fill=CYAN)
     term = shot.get("term") or ""
@@ -2241,7 +2241,10 @@ def _paint_journal(base: Image.Image, shot: dict, local: float, note: str = "") 
     draw.rounded_rectangle(panel, 16, fill=GLASS, outline=CYAN, width=3)
     draw.text((panel[0] + 28, panel[1] + 12), "Journal", font=font(32), fill=CYAN)
     _example(draw, panel[2] - 220, panel[1] + 12)
-    keep_note = _spoken(shot, local, "five years") or _spoken(shot, local, "three months")
+    keep_note = any(
+        _spoken(shot, local, phrase)
+        for phrase in ("five years", "three months", "download", "tax records", "exception")
+    )
     columns = (
             ("date", "Date", "19 July 2023"),
         ("the pair", "Pair", "BTC/USD"),
@@ -2390,7 +2393,7 @@ def _paint_fee(base: Image.Image, stage: str, shot: dict | None = None, local: f
         rows.append(("Sell", "10 cents"))
     if stage in {"trip", "aud", "gap"}:
         rows.append(("Round trip", "20 cents, 0.2 percent"))
-        rows.append(("EXAMPLE", "A$100 × 0.1% = 10c, twice = 20c = 0.2%"))
+        rows.append(("Twice", "10c + 10c = 20c"))
     spoken_row = ""
     if shot is not None:
         heard = []
@@ -2425,8 +2428,9 @@ def _paint_fee(base: Image.Image, stage: str, shot: dict | None = None, local: f
         )
         ink = NAVY if latest else WHITE
         draw.text((box[0] + 44, y + 8), name, font=font(32 if latest else 28), fill=ink)
-        if not formula:
-            draw.text((box[0] + 420, y + 8), value, font=font(32 if latest else 28), fill=ink)
+        value_x = box[0] + 280
+        if value_x + 180 < row_right:
+            draw.text((value_x, y + 8), value, font=font(32 if latest else 28), fill=ink)
         y += height + 8
     if formula:
         panel = (box[2] - 540, box[1] + 72, box[2] - 28, box[3] - 24)
@@ -2912,8 +2916,221 @@ def _gloss_card(draw: ImageDraw.ImageDraw, shot: dict, local: float) -> None:
         draw.text((x0 + 16, yy + 12), label, font=font(28), fill=WHITE)
 
 
+def _paint_bp03(base: Image.Image, shot: dict, local: float) -> None:
+    """One fact card per spoken idea. The card changes with the voice, not on a timer."""
+    draw = ImageDraw.Draw(base)
+    cues = (
+        ("gridbot builder", "Lesson 3. How a grid bot works."),
+        ("education only", "Education only. Not financial advice."),
+        ("general information", "General information. Not personal advice."),
+        ("lose all", "Money put in can be lost."),
+        ("past performance", "Past performance is not a reliable indicator of future results."),
+        ("places orders", "Orders that wait inside a range."),
+        ("the range", "Range: the top and the bottom."),
+        ("limit order", "A limit order waits at a price you choose."),
+        ("market order", "A market order trades at the current price."),
+        ("by the end", "Walk one grid, order by order."),
+        ("touching a line", "A touch is not a result."),
+        ("an order is", "An order can wait for a price."),
+        ("a fill", "A fill is an order that trades."),
+        ("a rung", "A rung is one price line."),
+        ("a gap is", "A gap is the space between two levels."),
+        ("daily close", "A daily close is the last price of the day."),
+        ("utc day", "The close is the end of the UTC day."),
+        ("gap arithmetic", "EXAMPLE  30,331 − 24,930 = 5,401"),
+        ("divided by six", "EXAMPLE  5,401 ÷ 6 is about 900"),
+        ("seven levels", "Seven levels. Six gaps."),
+        ("27,630", "EXAMPLE middle  27,630"),
+        ("26,730", "EXAMPLE buy  26,730"),
+        ("25,830", "EXAMPLE buy  25,830"),
+        ("24,930", "EXAMPLE bottom  24,930"),
+        ("28,531", "EXAMPLE sell  28,531"),
+        ("29,431", "EXAMPLE sell  29,431"),
+        ("30,331", "EXAMPLE top  30,331"),
+        ("lesson 1", "Lesson 1 used the current price."),
+        ("middle line", "This page uses the middle line."),
+        ("a cross", "A cross means the price touched a rung."),
+        ("white square", "A white square means an order traded."),
+        ("26,050", "EXAMPLE close  26,050  ·  18 Aug 2023"),
+        ("buy side", "Below the middle is the buy side."),
+        ("19 july", "19 July 2023 to 16 October 2023"),
+        ("ten times", "Ten crosses of the middle. Not ten fills."),
+        ("one hundredth", "EXAMPLE coin size  0.01"),
+        ("times 0.01 is 9", "EXAMPLE  900 × 0.01 = 9 gross"),
+        ("267", "EXAMPLE  26,730 × 0.01 = 267.30"),
+        ("276", "EXAMPLE  27,630 × 0.01 = 276.30"),
+        ("8.46", "EXAMPLE net about 8.46, only if both fill"),
+        ("33,086", "EXAMPLE close  33,086  ·  23 Oct 2023"),
+        ("2,755", "EXAMPLE  33,086 − 30,331 = 2,755"),
+        ("525", "EXAMPLE two buys  267.30 + 258.30 = 525.60"),
+        ("inventory", "Inventory: coin held against cash."),
+        ("the program", "The program places what you wrote."),
+        ("stop", "The stop is your written rule."),
+        ("pretend money", "Paper or demo. Pretend money."),
+        ("what is a limit", "A limit order waits at your price."),
+        ("below the middle", "Buys wait below the middle."),
+        ("does not wait", "Market order: no wait"),
+        ("straight away", "Trades straight away"),
+        ("does not send", "This lesson sends nothing"),
+        ("differs from", "Different from lesson 1"),
+        ("marked example", "Every figure is Example"),
+        ("top line and", "Top line and bottom line"),
+        ("sydney time", "11am Sydney in daylight saving"),
+        ("10am otherwise", "10am Sydney otherwise"),
+        ("middle of the night", "Not a midnight price"),
+        ("touched a line", "When we say it touched"),
+        ("nine hundred", "About 900"),
+        ("count the gaps", "Count the gaps, not the lines"),
+        ("not seven gaps", "Seven lines are not seven gaps"),
+        ("not the same", "The two rules differ"),
+        ("would call it", "Lesson 1 would call it a sell"),
+        ("middle split", "This page uses the middle split"),
+        ("worked page", "Only for this worked page"),
+        ("opening orders", "Orders set from the middle"),
+        ("such as bitcoin", "Coin means the crypto"),
+        ("you can spend", "Cash is money you can spend"),
+        ("not a result", "The 9 is not a result"),
+        ("not in this", "Fees are not in this 9"),
+        ("later lesson", "A later lesson tests the fee"),
+        ("30 cents", "267.30 on the buy"),
+        ("coin size times the buy", "Coin size times the buy"),
+        ("sell level", "Sell level one gap higher"),
+        ("seventy-six", "276.30 on the sell"),
+        ("9 dollars", "Gross difference 9"),
+        ("same gross", "Same 9 as the gap sum"),
+        ("0.1 percent", "Example fee 0.1 percent"),
+        ("27 cents", "Buy fee about 27 cents"),
+        ("28 cents", "Sell fee about 28 cents"),
+        ("54 cents", "Fees together about 54 cents"),
+        ("8 dollars", "Net about 8.46"),
+        ("not money you made", "Not money you made"),
+        ("both orders", "Only if both orders fill"),
+        ("mark every", "Mark every figure Example"),
+        ("not this trade", "A cross is not this trade"),
+        ("does not promise", "No promise the sell arrives"),
+        ("tax office", "A swap can be like a sale"),
+        ("not tax advice", "Not tax advice"),
+        ("less cash", "More coin, less cash"),
+        ("one pair", "One buy and one sell"),
+        ("both have filled", "A pair needs both fills"),
+        ("not a finished", "Waiting is not a finished pair"),
+        ("not a forecast", "A count, not a forecast"),
+        ("do not make", "We do not make that promise"),
+        ("how many gaps", "Settings: top, bottom, gaps"),
+        ("finish rule", "Size waits for the finish rule"),
+        ("you wrote", "The program places what you wrote"),
+        ("api secret", "An API secret can place trades"),
+        ("withdrawal", "Leave withdrawal off"),
+        ("switch off", "Leave that switch off"),
+        ("sends nothing", "This lesson sends nothing"),
+        ("still outside", "Stop: two closes outside"),
+        ("above the top", "Close above the top line"),
+        ("not by looking", "Not by looking back later"),
+        ("sit in cash", "Sells can leave the page in cash"),
+        ("holding coin", "A fall can leave you in coin"),
+        ("before you start", "Write the stop before you start"),
+        ("still on paper", "Still on paper"),
+        ("two buy levels", "Two buy levels"),
+        ("258", "258.30 on the second buy"),
+        ("525", "525.60 for 0.02 coin"),
+        ("one gap above", "A sell one gap above each buy"),
+        ("sell waiting", "The higher sell is still waiting"),
+        ("9 dollars gross", "9 gross on that one pair"),
+        ("still held", "The other coin is still held"),
+        ("second pair", "Waiting is not a second pair"),
+        ("money you made", "Do not call the 9 money made"),
+        ("higher sell", "The higher sell may never fill"),
+        ("more coin", "More coin, less cash"),
+        ("one rung higher", "A sell one rung higher"),
+        ("less coin", "Less coin, more cash"),
+        ("one rung lower", "A buy one rung lower"),
+        ("both orders traded", "Both orders must have traded"),
+        ("three times", "Three completed pairs"),
+        ("25,830 with", "Then 25,830 with 26,730"),
+        ("again", "Then 26,730 with 27,630 again"),
+        ("zero buys", "No buy left waiting"),
+        ("not a promise", "Three is a count, not a promise"),
+        ("not the page", "This lesson does not teach that page"),
+        ("the answer is", "Check: say the answer"),
+        ("six gaps", "Six gaps between seven levels"),
+        ("three buy", "Three buys below the middle"),
+        ("three sell", "Three sells above the middle"),
+        ("one stop", "Write one stop sentence"),
+        ("do not send", "Do not send an order"),
+        ("limit orders waiting", "Limit orders waiting in the range"),
+        ("current price", "Lesson 1 used the current price"),
+        ("market regimes", "Next: market regimes"),
+        ("sideways", "Sideways, trend, and break"),
+        ("high and the low", "High and low of the window"),
+        ("daily close finishes", "Inside or outside uses the close"),
+        ("orders sit", "Waiting orders sit on the page"),
+        ("order by order", "One grid, order by order"),
+        ("buys and sells", "Where the page places buys and sells"),
+        ("they are not orders", "Levels are not live orders"),
+        ("does not write", "This lesson writes no live order"),
+        ("change from lesson", "A change from lesson 1"),
+        ("teaching chart", "A ring can mean a touch"),
+        ("sell levels wait", "Sell levels wait above the middle"),
+        ("does not by itself", "The date does not decide"),
+        ("price goes next", "The later price still matters"),
+        ("back and forth", "Not a promise about the price"),
+        ("would be a promise", "That sentence would be a promise"),
+        ("move money", "A key can move money"),
+        ("two thousand seven", "2,755 above the top"),
+        ("add them", "Add the two buys"),
+        ("sixty-seven", "267.30 plus 258.30"),
+        ("public window", "A count of that public window"),
+        ("ten touches", "Ten touches, not ten fills"),
+        ("practice sketch", "A practice sketch is not a plan"),
+        ("nobody can", "Write Example on the page"),
+        ("because it is below", "Below the middle, so it is a buy"),
+        ("rungs above", "Rungs above the middle are sells"),
+        ("swaps cash", "A fill only swaps cash and coin"),
+        ("finished window", "A count on this finished window"),
+        ("little more coin", "A little more coin after the buy"),
+        ("permissions off", "Withdrawal permissions stay off"),
+        ("send money out", "The switch that sends money out"),
+        ("one-step cycle", "A one-step cycle finished three times"),
+        ("july to october", "July to October 2023"),
+        ("next window", "Not a promise for the next window"),
+        ("buys above the middle", "This page does not buy above the middle"),
+        ("already offering", "At the prices already offered"),
+        ("where buy levels", "Buy levels wait below the middle"),
+        ("not money you made", "Not money you made"),
+        ("point at", "A count you can point at"),
+        ("still held", "The other coin is still held"),
+        ("finished only three", "Finished only three times"),
+        ("current price", "Lesson 1 followed the current price"),
+    )
+    shown = [label for phrase, label in cues if _spoken(shot, local, phrase)]
+    step = _beat(shot, local, every=10)
+    if not shown:
+        shown = ["Lesson 3"]
+    # Keep the newest facts, and repeat the latest one as its own tall row
+    # whenever another ten words pass with no new fact.
+    rows = list(shown[-4:])
+    box = (MX, 188, RIGHT, 700)
+    draw.rounded_rectangle(box, 18, fill=GLASS, outline=CYAN, width=3)
+    if any(label.startswith("EXAMPLE") for label in rows):
+        _example(draw, box[2] - 240, box[1] + 12)
+    y = box[1] + 64
+    for index, label in enumerate(rows):
+        latest = index == len(rows) - 1
+        row = (box[0] + 28, y, box[2] - 28, y + 84)
+        draw.rounded_rectangle(row, 10, outline=CYAN, width=3, fill=CYAN if latest else None)
+        ink = NAVY if latest else WHITE
+        yy = y + 18
+        for line in wrap(label, 40, row[2] - row[0] - 36)[:2]:
+            draw.text((row[0] + 18, yy), line, font=font(36), fill=ink)
+            yy += 40
+        y += 96
+
+
 def paint_stack(base: Image.Image, shot: dict, local: float) -> None:
     draw = ImageDraw.Draw(base)
+    if shot.get("lesson_id") == "bp-03-what-is-a-grid-bot":
+        _paint_bp03(base, shot, local)
+        return
     if shot.get("v2_cards") and shot.get("lesson_id") == "bp-02-what-you-need":
         paint_v2_cards(base, shot, local)
         _bp02_beat(base, local, str(shot.get("term") or shot.get("chapter") or ""))
