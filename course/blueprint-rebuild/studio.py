@@ -5275,7 +5275,21 @@ def render(
         if pack_srt is None:
             vtt_path.write_bytes((caption_dir / f"{sid}.vtt").read_bytes())
         else:
-            vtt_path.write_text("", encoding="utf-8")
+            # The burned captions are the saved cues. The gate reads this file.
+            def _vtt_stamp(seconds: float) -> str:
+                whole = int(round(float(seconds) * 1000))
+                hours, whole = divmod(whole, 3_600_000)
+                minutes, whole = divmod(whole, 60_000)
+                secs, millis = divmod(whole, 1000)
+                return f"{hours:02d}:{minutes:02d}:{secs:02d}.{millis:03d}"
+
+            vtt_lines = ["WEBVTT", ""]
+            for index, (start, end, text) in enumerate(pack_cues, start=1):
+                vtt_lines.append(str(index))
+                vtt_lines.append(f"{_vtt_stamp(start)} --> {_vtt_stamp(end)}")
+                vtt_lines.append(text)
+                vtt_lines.append("")
+            vtt_path.write_text("\n".join(vtt_lines) + "\n", encoding="utf-8")
     else:
         _write_lesson_captions(vtt_path, srt_path, timed, tidy=True)
         _cap_caption_speed(vtt_path)
