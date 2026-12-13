@@ -33,9 +33,13 @@ SAFE = (MX, 54, W - MX, H - 40)
 STAGE = (MX, 140, W - MX, 840)
 CAPTION = (MX, 868, W - MX, 1000)
 FOOT_Y = 1012
-COVER = ROOT / "course/images/style-ref/01M6MSHVNHX3WQH81XS8KQK1HT.png"
+# The full title poster (coin logos, "Consistent returns", "Proven strategy",
+# an author name) is retired. Only this clean GRID BOT BUILDER crop may be loaded.
+WORDMARK = ROOT / "course/images/style-ref/gridbot-builder-wordmark.png"
+RETIRED_COVER_NAME = "01M6MSHVNHX3WQH81XS8KQK1HT.png"
+CROP_SIZE = (500, 124)
+POSTER_SIZE = (1024, 1536)
 MASCOT = ROOT / "course/images/mascot/blueprint-mascot.png"
-WORD_BOX = (260, 52, 760, 176)
 FOOT = "Education only. Not financial advice."
 
 TERMS = {
@@ -156,14 +160,28 @@ def _knockout(im: Image.Image) -> Image.Image:
     return Image.fromarray(np.dstack([arr.astype(np.uint8), alpha]), "RGBA")
 
 
+def refuse_retired_cover(path: Path, im: Image.Image | None = None) -> None:
+    """The full title poster must not be opened, even if someone puts the file back."""
+    if path.name == RETIRED_COVER_NAME:
+        raise SystemExit(
+            "title cover is retired. It printed Consistent returns and Proven strategy. "
+            "Use the clean logo crop only."
+        )
+    if im is not None and im.size == POSTER_SIZE:
+        raise SystemExit("refusing a 1024x1536 title poster. Only the clean logo crop is allowed.")
+
+
 @lru_cache(maxsize=1)
 def wordmark() -> Image.Image:
-    """Only the GRID BOT BUILDER crop of the cover. The full cover is never shown."""
-    src = Image.open(COVER).convert("RGB")
-    crop = src.crop(WORD_BOX)
-    if crop.size[0] >= src.size[0]:
-        raise SystemExit("wordmark crop failed")
-    return _knockout(crop)
+    """The clean GRID BOT BUILDER crop. The full cover file is not on disk."""
+    retired = WORDMARK.with_name(RETIRED_COVER_NAME)
+    if retired.is_file():
+        raise SystemExit(f"retired title cover is still present: {retired.name}")
+    src = Image.open(WORDMARK).convert("RGB")
+    refuse_retired_cover(WORDMARK, src)
+    if src.size != CROP_SIZE:
+        raise SystemExit(f"wordmark must be the {CROP_SIZE[0]}x{CROP_SIZE[1]} logo crop, not a poster")
+    return _knockout(src)
 
 
 @lru_cache(maxsize=1)

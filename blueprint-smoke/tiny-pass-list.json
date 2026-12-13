@@ -1,9 +1,13 @@
 {
-  "images": [
-    {
-      "path": "course/images/style-ref/01M6MSHVNHX3WQH81XS8KQK1HT.png",
-      "lesson": "bp-01-introduction",
-      "pass": true
-    }
-  ]
+ "images": [
+  {
+   "path": "course/images/style-ref/gridbot-builder-wordmark.png",
+   "lesson": "bp-01-introduction",
+   "pass": true,
+   "source": "clean logo crop only; full title cover retired",
+   "notes": "Full title cover retired. This file is only the GRID BOT BUILDER crop (500x124, the old WORD_BOX). The poster that printed Consistent returns and Proven strategy is deleted and refused by name and by 1024x1536 size.",
+   "scored_file": "course/images/style-ref/gridbot-builder-wordmark.png",
+   "scored_blob": "2e4f64f68519994abf113b527b10c9b847da6c7d"
+  }
+ ]
 }

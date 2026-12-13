@@ -38,7 +38,7 @@ def main() -> None:
     tiny = OUT / "tiny-pass-list.json"
     tiny.write_text(json.dumps({
         "images": [{
-            "path": "course/images/style-ref/01M6MSHVNHX3WQH81XS8KQK1HT.png",
+            "path": "course/images/style-ref/gridbot-builder-wordmark.png",
             "lesson": "bp-01-introduction",
             "pass": True,
         }]

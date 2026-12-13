@@ -19,7 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_LIST = ROOT / "blueprint-image-qa" / "BP01-03_PASS_LIST.json"
 
-COVER = "course/images/style-ref/01M6MSHVNHX3WQH81XS8KQK1HT.png"
+COVER = "course/images/style-ref/gridbot-builder-wordmark.png"
+RETIRED_COVER = "course/images/style-ref/01M6MSHVNHX3WQH81XS8KQK1HT.png"
 MASCOT = "course/images/mascot/blueprint-mascot.png"
 OLD_MASCOT = "course/images/fallback/el-06-circuit-breakers/28.png"
 BRAND = [
@@ -156,6 +157,9 @@ def problems_for(sid: str, pass_list: Path) -> list[str]:
         path = item["path"]
         if path == OLD_MASCOT or path.endswith("el-06-circuit-breakers/28.png"):
             problems.append(f"old mascot is not allowed: {path}")
+            continue
+        if path == RETIRED_COVER or path.endswith("01M6MSHVNHX3WQH81XS8KQK1HT.png"):
+            problems.append(f"retired title cover is not allowed: {path}")
             continue
         if path == COVER and item["kind"] != "title-art":
             problems.append(f"title art may only be the wordmark crop: {path}")

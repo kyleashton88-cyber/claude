@@ -66,10 +66,14 @@ DISCLAIMER_LINES = (
 )
 DISCLAIMER = " ".join(DISCLAIMER_LINES)
 FOOT = "Education only. Not financial advice."
-COVER = ROOT / "course/images/style-ref/01M6MSHVNHX3WQH81XS8KQK1HT.png"
+# Retired poster filename. The file is gone. Loading this name, or any
+# 1024x1536 poster, is refused. The only logo asset is the clean crop.
+RETIRED_COVER_NAME = "01M6MSHVNHX3WQH81XS8KQK1HT.png"
+WORDMARK = ROOT / "course/images/style-ref/gridbot-builder-wordmark.png"
+CROP_SIZE = (500, 124)
+POSTER_SIZE = (1024, 1536)
 # Drop-in sheet. No crop. Replace the file to change the character.
 MASCOT_SRC = ROOT / "course/images/mascot/blueprint-mascot.png"
-WORD_BOX = (260, 52, 760, 176)
 MAX_SHOT = 8.0
 STILLS = {
     "ladder": ROOT / "course/images/blueprint-analogies/analogy-ladder.png",
@@ -164,24 +168,28 @@ def knockout(im: Image.Image, thresh: float = 28) -> Image.Image:
 
 
 def load_picture(path: Path) -> Image.Image:
-    """Open a lesson picture. The title cover is never a full-frame image."""
-    resolved = path.resolve()
-    if resolved == COVER.resolve() or path.name == COVER.name:
+    """Open a lesson picture. The retired title poster cannot be drawn."""
+    if path.name == RETIRED_COVER_NAME:
         raise SystemExit(
-            "title art may only be used as the wordmark crop. "
-            "The full cover has coin logos, a profit claim, and a name."
+            "title cover is retired. It printed Consistent returns and Proven strategy. "
+            "Use the clean logo crop only."
         )
-    return Image.open(resolved)
+    im = Image.open(path)
+    if im.size == POSTER_SIZE:
+        raise SystemExit("refusing a 1024x1536 title poster. Only the clean logo crop is allowed.")
+    return im
 
 
 @lru_cache(maxsize=1)
 def wordmark() -> Image.Image:
-    """The only allowed use of the title cover: the GRID BOT BUILDER crop."""
-    src = Image.open(COVER).convert("RGB")
-    cropped = src.crop(WORD_BOX)
-    if cropped.size == src.size or cropped.size[0] >= src.size[0] or cropped.size[1] >= src.size[1]:
-        raise SystemExit("title art crop failed. Refusing to draw the full cover.")
-    return knockout(cropped)
+    """The clean GRID BOT BUILDER crop. Nothing here opens the retired poster."""
+    retired = WORDMARK.with_name(RETIRED_COVER_NAME)
+    if retired.is_file():
+        raise SystemExit(f"retired title cover is still present: {retired.name}")
+    src = Image.open(WORDMARK).convert("RGB")
+    if src.size == POSTER_SIZE or src.size != CROP_SIZE:
+        raise SystemExit("wordmark file must be the clean logo crop, not the full cover")
+    return knockout(src)
 
 
 @lru_cache(maxsize=1)

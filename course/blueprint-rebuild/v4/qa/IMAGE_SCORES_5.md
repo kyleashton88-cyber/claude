@@ -8,8 +8,8 @@ more and no hard fail. "-" means the category does not apply.
 
 | Image | Scores | Result | Notes |
 |---|---|---|---|
-| Title art, full cover (`course/images/style-ref/01M6MSHVNHX3WQH81XS8KQK1HT.png`) | 4 / 4 / 4 / 3 / 2 / 4 / 1 | **FAIL** (hard fail) | Prints "Consistent returns" and "Proven strategy", shows coin logos and an author name, and the feature-strip text is tiny. Never shown full frame. |
-| Title art, GRID BOT BUILDER wordmark crop only (the only use) | 5 / 5 / 4 / 5 / 4 / - / 5 | PASS | The letter-spaced "BUILDER" is logo art, not text; it reads at 150 px on the title card and is a logo mark in the 58 px header. |
+| Title art, full cover (retired, file deleted) | 4 / 4 / 4 / 3 / 2 / 4 / 1 | **FAIL** (hard fail) | Printed "Consistent returns" and "Proven strategy", coin logos and an author name. The file is deleted. Code refuses that filename and any 1024x1536 poster. |
+| Title art, GRID BOT BUILDER wordmark crop only (`course/images/style-ref/gridbot-builder-wordmark.png`) | 5 / 5 / 4 / 5 / 4 / - / 5 | PASS | The only logo file left. 500x124 crop. The letter-spaced "BUILDER" is logo art, not text; it reads at 150 px on the title card and is a logo mark in the 58 px header. |
 | Mascot (`course/images/mascot/blueprint-mascot.png`) | 5 / 5 / 5 / 5 / - / 5 / - | PASS | Dark background keyed out; never cropped. |
 
 ## Per lesson (code-drawn by the v4 renderer)

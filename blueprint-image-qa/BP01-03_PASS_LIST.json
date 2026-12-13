@@ -13,10 +13,10 @@
  },
  "images": [
   {
-   "path": "course/images/style-ref/01M6MSHVNHX3WQH81XS8KQK1HT.png",
+   "path": "course/images/style-ref/gridbot-builder-wordmark.png",
    "lesson": "bp-01-introduction",
    "kind": "title-art",
-   "source": "committed still (only the GRID BOT BUILDER wordmark crop WORD_BOX=(260,52,760,176) is used, via studio.py wordmark())",
+   "source": "clean logo crop only; full title cover retired",
    "scores": {
     "beginner_clarity": 5,
     "composition_hierarchy": 4,
@@ -30,9 +30,9 @@
    "status": "pass",
    "action": "passed_as_is",
    "remake_prompt": null,
-   "notes": "Scored the wordmark crop as used. Full cover must never be shown: it has coin logos, profit-style claims (\"Consistent returns\") and the author name. At the 48px title-bar size the letter-spaced BUILDER line is near-illegible; keep the mark at 84px or larger.",
-   "scored_file": "/workspace/blueprint-beginner/pr17/course/images/style-ref/01M6MSHVNHX3WQH81XS8KQK1HT.png",
-   "scored_blob": "af461f1aa5047253717306d1825659dbc6c9340f",
+   "notes": "Full title cover retired. This file is only the GRID BOT BUILDER crop (500x124, the old WORD_BOX). The poster that printed Consistent returns and Proven strategy is deleted and refused by name and by 1024x1536 size.",
+   "scored_file": "course/images/style-ref/gridbot-builder-wordmark.png",
+   "scored_blob": "2e4f64f68519994abf113b527b10c9b847da6c7d",
    "pass": true
   },
   {
@@ -686,10 +686,10 @@
    "rescore": "pending Creative Studio after the warm-pixel clean"
   },
   {
-   "path": "course/images/style-ref/01M6MSHVNHX3WQH81XS8KQK1HT.png",
+   "path": "course/images/style-ref/gridbot-builder-wordmark.png",
    "lesson": "bp-03-what-is-a-grid-bot",
    "kind": "title-art",
-   "source": "committed still (only the GRID BOT BUILDER wordmark crop WORD_BOX=(260,52,760,176) is used, via studio.py wordmark())",
+   "source": "clean logo crop only; full title cover retired",
    "scores": {
     "beginner_clarity": 5,
     "composition_hierarchy": 4,
@@ -703,9 +703,9 @@
    "status": "pass",
    "action": "passed_as_is",
    "remake_prompt": null,
-   "notes": "Scored the wordmark crop as used. Full cover must never be shown: it has coin logos, profit-style claims (\"Consistent returns\") and the author name. At the 48px title-bar size the letter-spaced BUILDER line is near-illegible; keep the mark at 84px or larger.",
-   "scored_file": "/workspace/blueprint-beginner/pr17/course/images/style-ref/01M6MSHVNHX3WQH81XS8KQK1HT.png",
-   "scored_blob": "af461f1aa5047253717306d1825659dbc6c9340f",
+   "notes": "Full title cover retired. This file is only the GRID BOT BUILDER crop (500x124, the old WORD_BOX). The poster that printed Consistent returns and Proven strategy is deleted and refused by name and by 1024x1536 size.",
+   "scored_file": "course/images/style-ref/gridbot-builder-wordmark.png",
+   "scored_blob": "2e4f64f68519994abf113b527b10c9b847da6c7d",
    "pass": true
   },
   {
@@ -1497,13 +1497,15 @@
    "committed": false
   },
   {
-   "path": "course/images/style-ref/01M6MSHVNHX3WQH81XS8KQK1HT.png",
+   "path": "course/images/style-ref/gridbot-builder-wordmark.png",
    "lesson": "bp-02-what-you-need",
    "kind": "title-art",
    "pass": true,
    "status": "pass",
-   "scored_blob": "af461f1aa5047253717306d1825659dbc6c9340f",
-   "notes": "Blob is the file on disk at a44b4eb. Creative Studio passed this still; the previous pass-list blob was stale."
+   "scored_blob": "2e4f64f68519994abf113b527b10c9b847da6c7d",
+   "notes": "Full title cover retired. This file is only the GRID BOT BUILDER crop (500x124, the old WORD_BOX). The poster that printed Consistent returns and Proven strategy is deleted and refused by name and by 1024x1536 size.",
+   "source": "clean logo crop only; full title cover retired",
+   "scored_file": "course/images/style-ref/gridbot-builder-wordmark.png"
   },
   {
    "path": "course/images/mascot/blueprint-mascot.png",
