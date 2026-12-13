@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -33,12 +34,20 @@ BANNED = re.compile(r"market\s*pros|stewart|\bkyle\b|\bcrown\b|\bABN\b|\bAFSL\b|
 
 
 def run(cmd: list[str]) -> str:
-    p = subprocess.run(cmd, capture_output=True, text=True)
+    # Keep the tmux library path off the child. It makes ffprobe warn on stderr,
+    # and a warning glued to a JSON report is not valid JSON.
+    env = os.environ.copy()
+    env.pop("LD_LIBRARY_PATH", None)
+    p = subprocess.run(cmd, capture_output=True, text=True, env=env)
     return p.stdout + p.stderr
 
 
 def probe(path: Path) -> dict:
-    out = json.loads(run(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", str(path)]))
+    txt = run(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", str(path)])
+    start, end = txt.find("{"), txt.rfind("}")
+    if start < 0 or end < start:
+        raise SystemExit(f"ffprobe returned no JSON for {path}")
+    out = json.loads(txt[start:end + 1])
     v = next(s for s in out["streams"] if s["codec_type"] == "video")
     a = next(s for s in out["streams"] if s["codec_type"] == "audio")
     num, den = v["r_frame_rate"].split("/")
