@@ -78,14 +78,26 @@ def b010() -> None:
     save(image, "010")
 
 
+def b003() -> None:
+    image = bv.background()
+    draw = ImageDraw.Draw(image)
+    draw.text((140, 160), "Money put in can be lost.", font=bv.font(64), fill=bv.WHITE)
+    line = "Past performance is not a reliable indicator of future results."
+    draw.text((140, 280), line, font=bv.font(36), fill=bv.CYAN)
+    draw.line([(420, 460), (620, 560), (820, 520), (1040, 680), (1260, 760), (1480, 860)], fill=bv.CYAN, width=6)
+    save(image, "003")
+
+
 def b012() -> None:
     image, draw = canvas()
     title(draw, "A price line is not a result")
-    draw.line([(200, 480), (900, 480)], fill=bv.CYAN, width=8)
-    words(draw, (200, 400), "EXAMPLE", bv.CYAN, 36)
-    words(draw, (200, 520), "A price line", bv.WHITE, 36)
-    draw.rounded_rectangle([1100, 380, 1700, 640], 16, outline=bv.WHITE, width=3)
-    words(draw, (1160, 460), "Not a result", bv.WHITE, 40)
+    draw.line([(220, 420), (980, 420)], fill=bv.CYAN, width=6)
+    draw.line([(220, 700), (980, 700)], fill=bv.CYAN, width=6)
+    words(draw, (240, 370), "EXAMPLE  30,331", bv.CYAN, 32)
+    words(draw, (240, 720), "EXAMPLE  24,930", bv.CYAN, 32)
+    words(draw, (240, 540), "The lesson range", bv.WHITE, 36)
+    draw.rounded_rectangle([1120, 400, 1720, 680], 16, outline=bv.WHITE, width=3)
+    words(draw, (1180, 500), "Not a result", bv.WHITE, 40)
     save(image, "012")
 
 
@@ -273,7 +285,7 @@ def b102() -> None:
 
 def main() -> None:
     for fn in (
-        b005, b006, b010, b012, b018, b022, b023, b042, b046, b047,
+        b003, b005, b006, b010, b012, b018, b022, b023, b042, b046, b047,
         b061, b068, b069, b082, b083, b088, b097, b102,
     ):
         fn()

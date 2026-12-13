@@ -1830,6 +1830,20 @@ def _word_at(shot: dict, *needles: str) -> float | None:
     return None
 
 
+def _last_phrase_at(shot: dict, phrase: str) -> float | None:
+    """Start time of the latest spoken match, so a repeated word can win."""
+    words = shot.get("word_times") or []
+    tokens = [part.lower() for part in phrase.split() if part]
+    if not words or not tokens:
+        return None
+    norm = [str(text).lower().strip(".,;:!?\"'") for text, _start, _end in words]
+    last = None
+    for index in range(len(norm) - len(tokens) + 1):
+        if norm[index:index + len(tokens)] == tokens:
+            last = float(words[index][1])
+    return last
+
+
 def _phrase_at(shot: dict, phrase: str, occurrence: int = 1) -> float | None:
     """Start time of the spoken phrase. occurrence counts matches in this shot."""
     words = shot.get("word_times") or []
@@ -2197,6 +2211,12 @@ def _paint_bp02_chart(base: Image.Image, stage: str, local: float = 0, shot: dic
         stop_y = min(plot[3] - 8, y_bot + 36)
         draw.text((plot[0] + 16, stop_y - 18), "Stop, below the bottom", font=font(28), fill=WHITE)
         draw.line([(plot[0] + 460, stop_y), (plot[2], stop_y)], fill=WHITE, width=4)
+    # A real path between the measured lines, not two empty rules.
+    knots = (0.15, 0.55, 0.35, 0.7, 0.4, 0.62, 0.48)
+    span_x = plot[2] - plot[0]
+    span_y = y_bot - y_top
+    path = [(plot[0] + span_x * i / (len(knots) - 1), y_top + span_y * k) for i, k in enumerate(knots)]
+    draw.line(path, fill=WHITE, width=4)
     draw.line([(plot[0], y_top), (plot[2], y_top)], fill=CYAN, width=4)
     draw.line([(plot[0], y_bot), (plot[2], y_bot)], fill=CYAN, width=4)
     draw.text((plot[0] - 130, y_top - 16), "30,331", font=font(28), fill=CYAN)
@@ -2265,10 +2285,25 @@ def _paint_journal(base: Image.Image, shot: dict, local: float, note: str = "") 
             y += 32
         return
     if not shown:
-        draw.text((panel[0] + 28, y + 20), "A dated record of the bot.", font=font(32), fill=WHITE)
-        draw.text((panel[0] + 28, y + 70), "Fill in after the trade.", font=font(28), fill=CYAN)
+        intro = [("A dated record of every bot.", True)]
+        if _spoken(shot, local, "the plan") or _spoken(shot, local, "the changes"):
+            intro.append(("The plan, the changes, the fills, the fees.", False))
+        if _spoken(shot, local, "review note"):
+            intro.append(("A review note of what happened.", False))
+        if _spoken(shot, local, "not money"):
+            intro.append(("That note is not money you made.", False))
+        if _spoken(shot, local, "stablecoin fill"):
+            intro.append(("A stablecoin fill goes in the journal.", False))
+        if _spoken(shot, local, "like a sale"):
+            intro.append(("A swap is treated like a sale.", False))
+        if _spoken(shot, local, "lesson 8"):
+            intro.append(("Open it again in lesson 8 and lesson 10.", False))
+        yy = y + 16
+        for line, first in intro:
+            draw.text((panel[0] + 28, yy), line, font=font(32), fill=CYAN if first else WHITE)
+            yy += 48
         if keep_note:
-            draw.text((panel[0] + 28, y + 120), "Download at least every three months. Keep for at least five years.", font=font(28), fill=WHITE)
+            draw.text((panel[0] + 28, yy + 12), "Download at least every three months. Keep for at least five years.", font=font(32), fill=WHITE)
         return
     # All 14 fields, two columns. The latest spoken field fills in with the voice.
     spoken_labels = {label for label, _value in by_voice}
@@ -2278,18 +2313,23 @@ def _paint_journal(base: Image.Image, shot: dict, local: float, note: str = "") 
         col = 0 if index < 7 else 1
         row = index if index < 7 else index - 7
         x = panel[0] + 16 + col * col_w
-        yy = panel[1] + 64 + row * 52
+        yy = panel[1] + (108 if keep_note else 64) + row * 52
         on = label == hot and label in spoken_labels
         draw.rounded_rectangle([x, yy, x + col_w - 12, yy + 46], 8, fill=CYAN if on else GLASS, outline=CYAN, width=2)
         draw.text((x + 10, yy + 8), label, font=font(28), fill=NAVY if on else WHITE)
         if label in spoken_labels:
-            shown_value = value if str(value).upper().startswith("EXAMPLE") else "EXAMPLE  " + value
-            face = font(28)
-            label_w = int(face.getlength(label)) + 24
-            if label_w + face.getlength(shown_value) < col_w - 24:
-                draw.text((x + label_w, yy + 8), shown_value, font=face, fill=NAVY if on else CYAN)
+            if label.startswith("Yes or no"):
+                badge = "EXAMPLE"
+                face = font(28)
+                draw.text((x + col_w - int(face.getlength(badge)) - 28, yy + 8), badge, font=face, fill=NAVY if on else CYAN)
+            else:
+                shown_value = value if str(value).upper().startswith("EXAMPLE") else "EXAMPLE  " + value
+                face = font(28)
+                label_w = int(face.getlength(label)) + 24
+                if label_w + face.getlength(shown_value) < col_w - 24:
+                    draw.text((x + label_w, yy + 8), shown_value, font=face, fill=NAVY if on else CYAN)
     if keep_note:
-        draw.text((panel[0] + 28, panel[3] - 36), "Review note: what happened. Not money you made.", font=font(28), fill=WHITE)
+        draw.text((panel[0] + 28, panel[1] + 48), "Download at least every three months. Keep for at least five years.", font=font(28), fill=WHITE)
 
 
 def _paint_safety(base: Image.Image, step: int, note: str = "", mark: int = 0) -> None:
@@ -2362,23 +2402,45 @@ def _paint_fee(base: Image.Image, stage: str, shot: dict | None = None, local: f
             ("the sell", "Sell"),
             ("100 australian", "Buy A$100"),
         ):
-            at = _phrase_at(shot, phrase)
+            at = _last_phrase_at(shot, phrase)
             if at is not None and local >= at:
                 heard.append((at, name))
         if heard:
             spoken_row = max(heard)[1]
+    formula = False
+    if shot is not None and (
+        _spoken(shot, local, "dividing") or _spoken(shot, local, "900") or _spoken(shot, local, "3.3")
+    ):
+        formula = True
+    row_right = box[2] - 560 if formula else box[2] - 28
     y = box[1] + 72
     for index, (name, value) in enumerate(rows):
         latest = bool(spoken_row) and name.startswith(spoken_row.split()[0]) and name != "EXAMPLE"
-        height = 52
+        height = 48
+        if y + height > box[3] - 16:
+            break
         draw.rounded_rectangle(
-            [box[0] + 28, y, box[2] - 28, y + height], 10,
+            [box[0] + 28, y, row_right, y + height], 10,
             fill=CYAN if latest else GLASS, outline=CYAN, width=2,
         )
         ink = NAVY if latest else WHITE
-        draw.text((box[0] + 48, y + 8), name, font=font(32 if latest else 28), fill=ink)
-        draw.text((box[0] + 460, y + 8), value, font=font(32 if latest else 28), fill=ink)
+        draw.text((box[0] + 44, y + 8), name, font=font(32 if latest else 28), fill=ink)
+        if not formula:
+            draw.text((box[0] + 420, y + 8), value, font=font(32 if latest else 28), fill=ink)
         y += height + 8
+    if formula:
+        panel = (box[2] - 540, box[1] + 72, box[2] - 28, box[3] - 24)
+        draw.rounded_rectangle(panel, 12, outline=CYAN, width=3)
+        draw.text((panel[0] + 20, panel[1] + 16), "EXAMPLE", font=font(32), fill=CYAN)
+        yy = panel[1] + 64
+        if _spoken(shot, local, "dividing") or _spoken(shot, local, "900"):
+            draw.text((panel[0] + 20, yy), "900 ÷ 27,630", font=font(40), fill=WHITE)
+            yy += 56
+        if _spoken(shot, local, "3.3"):
+            draw.text((panel[0] + 20, yy), "about 3.3 percent", font=font(32), fill=WHITE)
+            yy += 48
+            draw.text((panel[0] + 20, yy), "27,630 =", font=font(28), fill=CYAN)
+            draw.text((panel[0] + 20, yy + 34), "24,930 + 900 × 3", font=font(28), fill=CYAN)
     if stage == "maker" and y + 44 < box[3] - 8:
         draw.text((box[0] + 28, y + 8), "Waiting order.", font=font(28), fill=WHITE)
     if stage == "aud":
@@ -2389,7 +2451,7 @@ def _paint_fee(base: Image.Image, stage: str, shot: dict | None = None, local: f
             draw.text((box[0] + 28, y + 4), line, font=font(28), fill=WHITE)
             y += 36
         y += 44
-    if stage == "gap":
+    if stage == "gap" and not formula:
         # Each comparison arrives with the words, as its own row.
         gap_rows = []
         if shot is not None and _spoken(shot, local, "dividing"):
@@ -2470,10 +2532,14 @@ def _paint_bp02_scene(base: Image.Image, scene: str, local: float = 0, shot: dic
         _example(draw, x0 + 28, y0 + 24)
         draw.rounded_rectangle([x0 + 48, y0 + 110, x1 - 48, y0 + 200], 12, outline=CYAN, width=3)
         draw.text((x0 + 72, y0 + 136), "Pair    BTC/USD", font=font(36), fill=WHITE)
-        draw.text((x0 + 72, y0 + 250), "Base: bitcoin", font=font(32), fill=CYAN)
-        draw.text((x0 + 480, y0 + 250), "Quote: US dollars", font=font(32), fill=CYAN)
+        draw.ellipse([x0 + 72, y0 + 240, x0 + 148, y0 + 316], outline=CYAN, width=4)
+        draw.text((x0 + 88, y0 + 262), "BTC", font=font(28), fill=WHITE)
+        draw.text((x0 + 168, y0 + 262), "Base: bitcoin", font=font(32), fill=CYAN)
+        draw.rounded_rectangle([x0 + 720, y0 + 240, x0 + 860, y0 + 316], 10, outline=WHITE, width=3)
+        draw.text((x0 + 744, y0 + 262), "USD", font=font(28), fill=WHITE)
+        draw.text((x0 + 880, y0 + 262), "Quote: US dollars", font=font(32), fill=CYAN)
         # A public-close trace grows every five seconds. The card is not a title.
-        plot = (x0 + 72, y0 + 300, x1 - 80, min(y0 + 430, box[3] - 20))
+        plot = (x0 + 72, y0 + 340, x1 - 80, min(y0 + 470, box[3] - 20))
         draw.rounded_rectangle(plot, 8, outline=CYAN, width=2)
         draw.text((plot[0] + 12, plot[1] + 8), "Public daily closing prices", font=font(28), fill=WHITE)
         heard_now = 0
@@ -3100,8 +3166,8 @@ def paint_analogy(base: Image.Image, shot: dict, local: float, dur: float) -> No
     kind = shot.get("analogy") or ""
     if kind == "list":
         # Seven lines on the left, six gaps on the right. No amber stop sign.
-        left = (MX, 200, MX + 900, 760)
-        right = (MX + 940, 200, RIGHT, 760)
+        left = (MX, 200, MX + 900, 700)
+        right = (MX + 940, 200, RIGHT, 700)
         draw.rounded_rectangle(left, 20, fill=GLASS, outline=CYAN, width=2)
         draw.rounded_rectangle(right, 20, fill=GLASS, outline=CYAN, width=2)
         draw.text((left[0] + 28, left[1] + 24), "Seven lines", font=font(36), fill=WHITE)
@@ -3237,7 +3303,7 @@ def paint_outro(base: Image.Image, shot: dict, local: float) -> None:
     secrets_line = None
     if shot.get("lesson_id") == "bp-01-introduction" and mode == "lines":
         secrets_line = "No seed phrase, private key, or API secret"
-    hero_box = (1120, 168, 1760, 760) if shot.get("lesson_id") == "bp-01-introduction" else (1120, 180, 1760, 720)
+    hero_box = (1120, 168, 1760, 700) if shot.get("lesson_id") == "bp-01-introduction" else (1120, 180, 1760, 700)
     _hero(
         base, hero_box, mode,
         chip_dx=-40 if mode == "orders" else 0,
@@ -5039,10 +5105,11 @@ def render(
         "bp-01-introduction": Path("/tmp/bp19/prev/bp-01-introduction.mp4"),
         "bp-02-what-you-need": Path("/tmp/bp19/prev/bp-02-what-you-need.mp4"),
     }.get(sid)
+    stamps = "108,168,327,379,466,516,583,611" if sid.startswith("bp-02") else "108,168,327,379,466,516,583,611,866"
     if reuse_audio is not None:
-        content_cmd.extend(["--previous", str(reuse_audio), "--stamps", "108,168,327,379,466,516,583,611,866"])
+        content_cmd.extend(["--previous", str(reuse_audio), "--stamps", stamps])
     elif previous is not None and previous.is_file():
-        content_cmd.extend(["--previous", str(previous), "--stamps", "108,168,327,379,466,516,583,611,866"])
+        content_cmd.extend(["--previous", str(previous), "--stamps", stamps])
     content_code = subprocess.call(content_cmd)
     if content_code != 0:
         print(f"content gate FAIL for {sid}. See {content_out / 'gate-report.md'}")
