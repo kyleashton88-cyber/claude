@@ -2905,7 +2905,12 @@ def _gloss_card(draw: ImageDraw.ImageDraw, shot: dict, local: float) -> None:
     frac = heard / max(1, len(words))
     dur = float(shot.get("duration") or 12)
     total = max(8, int(dur / 6) + 1)
-    labels = ["24,930 bottom", "26,730", "27,630", "28,531", "30,331 top", "Six gaps", "About 900"]
+    learner = "learner" in (shot.get("vo") or "").lower()
+    if learner:
+        _example(draw, box[2] - 220, box[1] + 16)
+        labels = ["1  Pretend money", "2  No live order", "3  Practise first"]
+    else:
+        labels = ["24,930 bottom", "26,730", "27,630", "28,531", "30,331 top", "Six gaps", "About 900"]
     shown = min(len(labels), 1 + heard // 6)
     x0, x1 = box[2] - 360, box[2] - 36
     for index, label in enumerate(labels[:shown]):

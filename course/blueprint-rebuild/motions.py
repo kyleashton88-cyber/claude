@@ -505,8 +505,9 @@ def _paint_stop_card(draw, shot: dict, local: float, ui) -> None:
     top_y, bot_y = y_of(30331), y_of(24930)
     draw.line([(plot[0] + 12, top_y), (plot[2] - 12, top_y)], fill=ui.CYAN, width=3)
     draw.line([(plot[0] + 12, bot_y), (plot[2] - 12, bot_y)], fill=ui.CYAN, width=3)
-    draw.text((plot[0] + 16, top_y - 36), "30,331", font=ui.font(28), fill=ui.CYAN)
-    draw.text((plot[0] + 16, bot_y + 8), "24,930", font=ui.font(28), fill=ui.CYAN)
+    # Price names sit above and below the lines, at the right, clear of the path.
+    draw.text((plot[2] - 130, top_y - 40), "30,331", font=ui.font(28), fill=ui.CYAN)
+    draw.text((plot[2] - 130, bot_y + 10), "24,930", font=ui.font(28), fill=ui.CYAN)
     ui._example(draw, plot[2] - 200, plot[1] + 8)
     # The path grows with the words, not on a clock. No playhead bar.
     words = shot.get("word_times") or []
@@ -529,11 +530,8 @@ def _paint_stop_card(draw, shot: dict, local: float, ui) -> None:
         if show_out:
             label = "23 Oct 33,086    24 Oct 33,902"
         face = ui.font(28)
-        pill_w = min(int(face.getlength(label)) + 28, plot[2] - plot[0] - 16)
-        px = plot[0] + 12
-        py = plot[1] + 8
-        draw.rounded_rectangle([px, py, px + pill_w, py + 36], 8, fill=ui.CYAN)
-        draw.text((px + 12, py + 6), label, font=face, fill=ui.NAVY)
+        # The date sits in the left column, not across the path.
+        draw.text((box[0] + 340, box[1] + 250), label, font=face, fill=ui.WHITE)
         if show_out and len(pts) >= 2:
             # Words sit to the right of the plot. No leader through the type.
             for index, (x, y) in enumerate(pts[-2:]):
