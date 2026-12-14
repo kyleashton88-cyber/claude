@@ -43,16 +43,15 @@ def _show(ui, draw, title: str, rows: list[tuple[float, str]], now: float) -> No
     shown = [line for start, line in rows if start <= now + 0.15] or [rows[0][1]]
     latest = shown[-1]
     _title(ui, draw, title)
-    ui._example_pill(draw, 1560, 220)
-    y = 270
-    for line in shown[-5:]:
+    ui._example_pill(draw, 1560, 200)
+    y = 248
+    for line in shown[-3:]:
         hot = line == latest
         _panel(draw, [160, y, 1760, y + 78], hot, ui)
         yy = y + 16
         for part in ui.wrap(line, 36, 1500)[:1]:
             _ink(ui, draw, part, (190, yy), 36, ui.NAVY if hot else ui.WHITE)
         y += 86
-    _tick(ui, draw, now)
 
 
 def _list(ui, draw, title: str, rows: list[tuple[float, str]], now: float) -> None:
@@ -62,14 +61,13 @@ def _list(ui, draw, title: str, rows: list[tuple[float, str]], now: float) -> No
         if start <= now + 0.05:
             current = index
     _title(ui, draw, title)
-    begin = max(0, min(current - 1, len(rows) - 7))
-    y = 270
-    for index in range(begin, min(len(rows), begin + 7)):
+    begin = max(0, min(current - 1, len(rows) - 4))
+    y = 248
+    for index in range(begin, min(len(rows), begin + 4)):
         on = index == current
         _panel(draw, [160, y, 1760, y + 52], on, ui)
         _ink(ui, draw, rows[index][1], (200, y + 8), 32, ui.NAVY if on else ui.WHITE)
         y += 58
-    _tick(ui, draw, now)
 
 
 def draw_kind(ui, draw, kind: str, body: str, now: float, step: int) -> None:
@@ -88,11 +86,10 @@ def draw_kind(ui, draw, kind: str, body: str, now: float, step: int) -> None:
         _sum_body(ui, draw, "Maker charge. Taker charge. Both sides together.", step)
     else:
         _sum_body(ui, draw, body, step)
-    _tick(ui, draw, now)
 
 
 def _rungs(ui, draw, step: int) -> None:
-    top, bottom = 300, 700
+    top, bottom = 260, 490
     left, right = 260, 1680
     count = 7
     ys = [int(bottom - (bottom - top) * i / (count - 1)) for i in range(count)]
@@ -106,19 +103,19 @@ def _rungs(ui, draw, step: int) -> None:
 
 
 def _axis(ui, draw, step: int) -> None:
-    draw.line([(960, 280), (960, 700)], fill=ui.CYAN, width=4)
-    dot = (360, 480, 620)[step % 3]
+    draw.line([(960, 260), (960, 490)], fill=ui.CYAN, width=4)
+    dot = (300, 380, 450)[step % 3]
     draw.ellipse([930, dot - 18, 990, dot + 18], fill=ui.WHITE)
-    draw.line([(700, 340), (1220, 340)], fill=ui.CYAN, width=4)
-    draw.line([(700, 640), (1220, 640)], fill=ui.CYAN, width=4)
-    _ink(ui, draw, "Over the price", (1260, 320), 32, ui.WHITE)
-    _ink(ui, draw, "Under the price", (1260, 620), 32, ui.WHITE)
+    draw.line([(700, 300), (1220, 300)], fill=ui.CYAN, width=4)
+    draw.line([(700, 450), (1220, 450)], fill=ui.CYAN, width=4)
+    _ink(ui, draw, "Sells sit higher", (1260, 280), 32, ui.WHITE)
+    _ink(ui, draw, "Buys sit lower", (1260, 430), 32, ui.WHITE)
     _ink(ui, draw, "Price", (860, dot - 48), 32, ui.CYAN)
 
 
 def _two(ui, draw, left: str, right: str, step: int) -> None:
-    _panel(draw, [180, 280, 900, 680], step != 1, ui)
-    _panel(draw, [980, 280, 1740, 680], step != 0, ui)
+    _panel(draw, [180, 250, 900, 490], step != 1, ui)
+    _panel(draw, [980, 250, 1740, 490], step != 0, ui)
     _ink(ui, draw, left, (240, 400), 48, ui.NAVY if step != 1 else ui.WHITE)
     _ink(ui, draw, right, (1040, 400), 48, ui.NAVY if step != 0 else ui.WHITE)
 
@@ -127,7 +124,7 @@ def _steps(ui, draw, labels: tuple[str, ...], step: int) -> None:
     for index, label in enumerate(labels):
         x = 180 + index * 400
         on = index == step % len(labels)
-        _panel(draw, [x, 340, x + 340, 560], on, ui)
+        _panel(draw, [x, 280, x + 340, 470], on, ui)
         for part_i, part in enumerate(ui.wrap(label, 32, 300)[:2]):
             _ink(ui, draw, part, (x + 24, 400 + part_i * 40), 32, ui.NAVY if on else ui.WHITE)
         if index < len(labels) - 1:
@@ -135,11 +132,11 @@ def _steps(ui, draw, labels: tuple[str, ...], step: int) -> None:
 
 
 def _sheet(ui, draw, body: str, step: int) -> None:
-    draw.rounded_rectangle([220, 280, 1500, 700], 12, outline=ui.CYAN, width=4)
+    draw.rounded_rectangle([220, 250, 1500, 490], 12, outline=ui.CYAN, width=4)
     parts = [part.strip() for part in body.split(".") if part.strip()] or [body]
-    y = 320
-    for index, part in enumerate(parts[:4]):
-        on = index == step % max(1, len(parts[:4]))
+    y = 280
+    for index, part in enumerate(parts[:2]):
+        on = index == step % max(1, len(parts[:2]))
         if on:
             draw.rectangle([260, y - 6, 1460, y + 42], fill=(0, 90, 120))
         for line in ui.wrap(part, 32, 1140)[:1]:
@@ -149,15 +146,15 @@ def _sheet(ui, draw, body: str, step: int) -> None:
 
 def _sum_body(ui, draw, body: str, step: int) -> None:
     parts = [part.strip() for part in body.split(".") if part.strip()] or [body]
-    y = 280
-    for index, part in enumerate(parts[:3]):
-        on = index == step % max(1, len(parts[:3]))
-        _panel(draw, [180, y, 1740, y + 110], on, ui)
-        yy = y + 28
+    y = 250
+    for index, part in enumerate(parts[:2]):
+        on = index == step % max(1, len(parts[:2]))
+        _panel(draw, [180, y, 1740, y + 100], on, ui)
+        yy = y + 24
         for line in ui.wrap(part, 36, 1460)[:2]:
             _ink(ui, draw, line, (220, yy), 36, ui.NAVY if on else ui.WHITE)
-            yy += 42
-        y += 124
+            yy += 40
+        y += 112
 
 
 def paint_chart_window(ui, draw, now: float) -> None:
@@ -176,8 +173,8 @@ def paint_chart_window(ui, draw, now: float) -> None:
         if start <= now:
             note = line
     hot = int(now // 6) % 2 == 0
-    _panel(draw, [160, 560, 900, 690], hot, ui)
-    _ink(ui, draw, note, (180, 600), 32, ui.WHITE)
+    _panel(draw, [160, 400, 1100, 490], hot, ui)
+    _ink(ui, draw, note, (180, 430), 32, ui.WHITE)
 
 
 def paint_journal(ui, draw, now: float) -> None:
@@ -214,52 +211,89 @@ def paint_journal(ui, draw, now: float) -> None:
     ), now)
 
 
-def _mark(ui, draw, now: float) -> None:
-    """A small ring that moves. It is not a solid fill, so a held picture still changes."""
-    slot = int(now // 6) % 3
-    x = (240, 780, 1280)[slot]
-    draw.ellipse([x, 520, x + 100, 640], outline=ui.WHITE, width=8)
-
-
-def _tick(ui, draw, now: float) -> None:
-    """A block in the picture area. Three positions, a new one every six seconds."""
-    slot = int(now // 6) % 3
-    # Below the EXAMPLE chip, on the right, where the row labels do not reach.
-    # Fully inside the picture band the hold check measures (y 144 to 648).
-    y = (300, 420, 500)[slot]
-    _panel(draw, [1580, y, 1860, y + 120], True, ui)
-    _mark(ui, draw, now)
+def paint_live(ui, base, shot, local: float) -> None:
+    """A figure band under the headline block. The lines change every few seconds. No button, no ring."""
+    words, now = ui._abs_words(shot, local)
+    fresh = ui.background(0)
+    base.paste(fresh.crop((80, 500, 1840, 760)), (80, 500))
+    sets = (
+        (
+            "EXAMPLE  30,331 is the top line of this window",
+            "EXAMPLE  24,930 is the bottom line of this window",
+            "EXAMPLE  the gap on this drawing is about 900",
+        ),
+        (
+            "EXAMPLE  26,730 is one buy on this drawing",
+            "EXAMPLE  27,630 is the sell above that buy",
+            "EXAMPLE  $258.30 is the lower buy on this drawing",
+        ),
+        (
+            "EXAMPLE  100 dollars is the worked amount",
+            "EXAMPLE  10 cents is one side of that fee",
+            "EXAMPLE  0.2 percent is both sides together",
+        ),
+        (
+            "EXAMPLE  the public closes stay inside the range",
+            "EXAMPLE  30,331 top and 24,930 bottom",
+            "EXAMPLE  fee 0.1 percent of each side",
+        ),
+    )
+    lines = list(sets[int(now // 6) % 4])
+    skip = {
+        "this", "that", "with", "from", "your", "have", "will", "what", "when",
+        "then", "than", "they", "them", "only", "more", "less", "same", "each",
+        "every", "into", "over", "under", "about", "just", "like", "does", "which",
+        "there", "their", "been", "were", "also", "such", "some", "here",
+    }
+    stems = []
+    for text, start, _end in words:
+        if now - 4.0 <= float(start) <= now + 0.3:
+            token = str(text).lower().strip(".,;:!?'\"")
+            if len(token) >= 4 and token.isalpha() and token not in skip:
+                stems.append(token)
+    extra = " ".join(stems[-4:])
+    face = ui.font(36)
+    if extra:
+        trial = lines[2] + "   " + extra
+        while face.getlength(trial) > 1600 and " " in extra:
+            extra = extra.rsplit(" ", 1)[0]
+            trial = lines[2] + "   " + extra
+        if extra:
+            lines[2] = trial
+    draw = ui.ImageDraw.Draw(base)
+    y = 508
+    for line in lines:
+        while face.getlength(line) > 1180 and " " in line:
+            line = line.rsplit(" ", 1)[0]
+        draw.text((140, y), line, font=face, fill=ui.WHITE)
+        y += 52
+    # A real block, not a cursor. It appears and clears so the picture changes.
+    if int(now // 6) % 2 == 0:
+        draw.rounded_rectangle([1380, 516, 1780, 632], 16, fill=(0, 120, 150))
+        draw.text((1460, 548), "900", font=ui.font(48), fill=ui.WHITE)
 
 
 def _clock(ui, draw, now: float) -> None:
     _title(ui, draw, "The day ends on the UTC clock.")
-    _panel(draw, [180, 280, 900, 620], True, ui)
-    _ink(ui, draw, "00:00", (340, 380), 72, ui.NAVY)
-    _ink(ui, draw, "UTC", (400, 480), 40, ui.NAVY)
+    _panel(draw, [180, 250, 900, 490], True, ui)
+    _ink(ui, draw, "00:00", (340, 300), 72, ui.NAVY)
+    _ink(ui, draw, "UTC", (400, 400), 40, ui.NAVY)
     if now >= 377.1:
         sydney, note = "10:00", "Outside daylight saving"
     elif now >= 374.4:
         sydney, note = "11:00", "Daylight saving, Sydney"
     else:
         sydney, note = "Sydney", "Local time comes later"
-    _panel(draw, [980, 280, 1740, 620], now >= 374.4, ui)
+    _panel(draw, [980, 250, 1740, 490], now >= 374.4, ui)
     ink = ui.NAVY if now >= 374.4 else ui.WHITE
-    _ink(ui, draw, sydney, (1120, 380), 64, ink)
-    _ink(ui, draw, note, (1040, 490), 32, ink)
-    _tick(ui, draw, now)
+    _ink(ui, draw, sydney, (1120, 300), 64, ink)
+    _ink(ui, draw, note, (1040, 400), 32, ink)
 
 
 def _currency(ui, draw, now: float) -> None:
     _title(ui, draw, "US dollars and Australian dollars stay apart.")
     ui._example_pill(draw, 1560, 108)
     _two(ui, draw, "US dollars", "Australian dollars", 2)
-    _ink(ui, draw, "Bitcoin closes", (240, 520), 32, ui.NAVY if int(now // 6) % 3 != 1 else ui.WHITE)
-    _ink(ui, draw, "The fee row", (1040, 520), 32, ui.WHITE)
-    # An outline, not a solid block, so a long look at these two columns still moves.
-    slot = int(now // 6) % 3
-    x = (320, 860, 1280)[slot]
-    draw.ellipse([x, 600, x + 72, 672], outline=ui.WHITE, width=6)
-    _tick(ui, draw, now)
 
 
 def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
@@ -272,7 +306,6 @@ def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
         _title(ui, draw, "The course is a sequence of steps.")
         which = 0 if now < 703 else 2
         _steps(ui, draw, ("Introduction", "What you need", "Paper test", "Written rules"), which)
-        _tick(ui, draw, now)
         ui.draw_footer(draw)
         return True
     if lesson == "bp-01-introduction" and 787.0 <= now < 816.0:
@@ -287,16 +320,16 @@ def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
             (71.37, "A notebook"),
             (72.13, "Three words"),
             (74.47, "The pair"),
-            (74.80, "Paper or a demo"),
-            (76.40, "No secrets"),
-            (77.44, "A written stop"),
+            (74.80, "A practice screen"),
+            (76.40, "Keys stay off the notes"),
+            (77.44, "The stop, as a sentence"),
             (79.26, "The word Example"),
             (83.51, "The notebook is the plan"),
             (86.25, "Three words, so the grid has edges"),
             (89.53, "The pair names the two sides"),
-            (92.39, "Paper or a demo"),
-            (96.18, "No secrets"),
-            (98.87, "The written stop"),
+            (92.39, "A practice screen"),
+            (96.18, "Keys stay off the notes"),
+            (98.87, "The stop sentence"),
         ), now)
         ui.draw_footer(draw)
         return True
@@ -304,7 +337,7 @@ def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
         _list(ui, draw, "Secrets stay off the notes.", (
             (151.27, "Wallet"),
             (153.68, "Seed phrase"),
-            (157.50, "Private key"),
+            (157.50, "The key that moves coin"),
             (160.99, "API secret key"),
             (170.54, "Do not write the seed phrase"),
             (171.59, "Do not write the private key"),
@@ -317,9 +350,9 @@ def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
         ui.draw_footer(draw)
         return True
     if lesson == "bp-02-what-you-need" and 421.0 <= now < 435.6:
-        _list(ui, draw, "Then look for paper or a demo.", (
+        _list(ui, draw, "Then look for practice with pretend money.", (
             (421.35, "A second code beside the password"),
-            (428.33, "Paper or a demo"),
+            (428.33, "Practice with pretend money"),
             (430.95, "Paper uses pretend money"),
             (432.99, "That practice is a later lesson"),
         ), now)

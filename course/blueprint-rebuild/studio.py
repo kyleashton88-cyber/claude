@@ -4468,7 +4468,7 @@ def _example_pill(draw: ImageDraw.ImageDraw, x: int, y: int) -> None:
 def _draw_chart(draw: ImageDraw.ImageDraw, callout: str, show_cross: bool) -> None:
     if callout:
         _draw_headline(draw, callout, 120)
-    plot = (160, 490, 1480, 680)
+    plot = (160, 250, 1480, 470)
     draw.rounded_rectangle(plot, 12, outline=CYAN, width=3)
     rows = _closes()
     closes = [float(row["close"]) for row in rows]
@@ -4490,7 +4490,7 @@ def _draw_chart(draw: ImageDraw.ImageDraw, callout: str, show_cross: bool) -> No
         pts.append((x, y_of(float(row["close"]))))
     if len(pts) > 1:
         draw.line(pts, fill=WHITE, width=3)
-    _example_pill(draw, 160, 420)
+    _example_pill(draw, 160, 200)
     if show_cross:
         draw.text((160, 430), "28 crossings, not 28 results", font=font(40), fill=WHITE)
 
@@ -4499,7 +4499,7 @@ def _draw_candle(draw: ImageDraw.ImageDraw, callout: str, stage: int = 3) -> Non
     """Reveal high, then low, then the close, as those words are spoken."""
     _draw_headline(draw, callout)
     x = 420
-    top, bot = 300, 640
+    top, bot = 260, 470
     if stage >= 1:
         draw.line([(x, top), (x, bot if stage >= 2 else 470)], fill=WHITE, width=4)
         draw.text((x + 70, top - 10), "High", font=font(44), fill=WHITE)
@@ -4508,7 +4508,7 @@ def _draw_candle(draw: ImageDraw.ImageDraw, callout: str, stage: int = 3) -> Non
     if stage >= 3:
         draw.rounded_rectangle([x - 36, 400, x + 36, 540], 6, outline=CYAN, width=4)
         draw.text((x + 70, 450), "Close", font=font(44), fill=CYAN)
-        _example_pill(draw, 700, 470)
+        _example_pill(draw, 900, 280)
     if stage >= 4:
         draw.text((700, 360), "19 July 2023", font=font(48), fill=WHITE)
 
@@ -4615,7 +4615,7 @@ def _draw_figures(draw: ImageDraw.ImageDraw, lines: list[str], title: str) -> No
 
 def _draw_disclaimer_card(draw: ImageDraw.ImageDraw, spark: bool) -> None:
     """The official line, large enough to read. Not a thumbnail."""
-    draw.rounded_rectangle([140, 180, 1780, 700], 18, outline=CYAN, width=4)
+    draw.rounded_rectangle([140, 180, 1780, 490], 18, outline=CYAN, width=4)
     draw.text((180, 220), "Money put in can be lost.", font=font(52), fill=WHITE)
     draw.text((180, 310), "Past performance is not a reliable", font=font(40), fill=CYAN)
     draw.text((180, 370), "indicator of future results.", font=font(40), fill=CYAN)
@@ -4638,7 +4638,7 @@ def _draw_range_card(draw: ImageDraw.ImageDraw, title: str = "A price line is no
     """Full-frame range: the real path, both lines marked EXAMPLE."""
     if title:
         _draw_headline(draw, title, 108)
-    plot = (160, 250, 1500, 700)
+    plot = (160, 230, 1500, 490)
     draw.rounded_rectangle(plot, 12, outline=CYAN, width=3)
     rows = _closes()
     closes = [float(row["close"]) for row in rows]
@@ -4684,7 +4684,7 @@ def _draw_six_gaps(draw: ImageDraw.ImageDraw, step: int = 0) -> None:
     gap_no = step % 6
     _draw_headline(draw, f"Gap {gap_no + 1} of six, about 900", 150)
     levels = [24930, 25830, 26730, 27630, 28531, 29430, 30331]
-    top, bottom = 230, 680
+    top, bottom = 220, 480
     left, right = 220, 1280
     for index, price in enumerate(levels):
         y = int(bottom - (bottom - top) * index / (len(levels) - 1))
@@ -4706,11 +4706,11 @@ def _draw_fee_result(draw: ImageDraw.ImageDraw) -> None:
     _example_pill(draw, 160, 250)
     draw.text((160, 330), "900 ÷ 27,630", font=font(56), fill=WHITE)
     draw.text((160, 410), "≈ 3.3%", font=font(64), fill=CYAN)
-    draw.text((160, 510), "27,630 = 24,930 + 900 × 3", font=font(36), fill=WHITE)
-    draw.rounded_rectangle([1040, 250, 1760, 430], 16, outline=CYAN, width=4)
-    draw.text((1080, 300), "Above a 0.2 percent fee.", font=font(36), fill=WHITE)
-    draw.rounded_rectangle([1040, 460, 1760, 640], 16, outline=CYAN, width=4)
-    draw.text((1080, 520), "A later lesson tests the gap.", font=font(36), fill=CYAN)
+    draw.text((160, 460), "27,630 = 24,930 + 900 × 3", font=font(32), fill=WHITE)
+    draw.rounded_rectangle([1040, 250, 1760, 360], 16, outline=CYAN, width=4)
+    draw.text((1080, 280), "Above a 0.2 percent fee.", font=font(32), fill=WHITE)
+    draw.rounded_rectangle([1040, 380, 1760, 490], 16, outline=CYAN, width=4)
+    draw.text((1080, 410), "A later lesson tests the gap.", font=font(32), fill=CYAN)
 
 
 def _paint_synced(base: Image.Image, shot: dict, local: float) -> None:
@@ -4737,6 +4737,8 @@ def _paint_synced(base: Image.Image, shot: dict, local: float) -> None:
     draw.text((MX, 48), "GridBot Builder", font=font(48), fill=WHITE)
     import teach
     teach.paint(sys.modules[__name__], base, shot, local)
+    import figures
+    figures.paint_live(sys.modules[__name__], base, shot, local)
 
 
 def _paint_frame(shot: dict, local: float, progress: float) -> np.ndarray:

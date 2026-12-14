@@ -48,6 +48,7 @@ BP01: list[Card] = [
     (346.3, "A fee is what the exchange charges on a fill.", "The fees come out of the pair. If the fees are larger, the pair keeps nothing.", "fee", False),
     (355.1, "Both orders have to fill.", "The pair finishes only if price bounces back through the sell line.", "orders", False),
     (361.6, "The daily close is the last price of the day.", "This lesson cuts the day on the UTC clock, not on a local midnight.", "chart", True),
+    (397.0, "11:00 in Sydney is the end of the UTC day in daylight saving.", "10:00 is that same close when daylight saving is off.", "chart", True),
     (400.9, "The example is a public bitcoin path.", "Every day in the window closed inside the range.", "range", True),
     (414.3, "The close crossed the seven lines many times.", "The count is an example. It is not a forecast.", "chart", True),
     (427.0, "Worked check: the window, the low, and the high.", "Nothing in this sketch is an order.", "range", True),
@@ -75,7 +76,7 @@ BP01: list[Card] = [
     (652.7, "The gap between cash out and coin value can keep growing.", "It grows until your stop acts.", "cashcoin", True),
     (659.2, "The bot does not predict the price.", "It only waits. Another mistake is starting with no written stop.", "bot", False),
     (668.6, "This lesson does not forecast a result.", "Figures marked example are for teaching, and they are not advice.", "notebook", True),
-    (675.7, "Paper or a demo is practice with pretend money.", "The later lesson shows that practice.", "checklist", False),
+    (675.7, "A practice screen uses pretend money.", "The later lesson shows that practice.", "checklist", False),
     (686.9, "The course is a sequence of steps.", "This introduction is the first. The next is what you need.", "map", False),
     (703.5, "Later steps are a paper test, checks, and written rules.", "Scaling up waits for those written rules.", "map", False),
     (718.7, "Next you write a checklist on paper.", "That checklist comes before any screen.", "checklist", False),
@@ -85,8 +86,8 @@ BP01: list[Card] = [
     (754.1, "Check: the close is outside, and the next close is still outside.", "You stop the bot and follow your written rule.", "band", False),
     (767.9, "Your turn, on paper.", "Write the top, the bottom, one gap, and the stop rule.", "notebook", False),
     (780.3, "Pause and write the answer before you go on.", "No real order is sent in this lesson.", "notebook", False),
-    (786.9, "Real money waits for a written test on paper.", "A later screen should be a copy of your notes, on paper or a demo.", "checklist", False),
-    (804.8, "Bring a notebook, and leave every secret off it.", "The wallet word list, the private key, and the API secret key stay off it.", "secrets", False),
+    (786.9, "Real money waits for a written test on paper.", "A later screen should be a copy of your notes, on a practice screen.", "checklist", False),
+    (804.8, "Bring a notebook, and leave every secret off it.", "The unlock words, the key that moves coin, and the API secret key stay off it.", "secrets", False),
     (815.6, "An API secret key can place trades.", "It can sometimes move money out. Never share it.", "secrets", False),
     (827.6, "Nobody from this course will ask for a secret.", "If a message asks, it is not this course.", "scam", False),
     (830.8, "The next lesson names the pair.", "A pair is the two things you swap, such as bitcoin and US dollars.", "pair", False),
@@ -106,12 +107,12 @@ BP02: list[Card] = [
     (37.4, "Crypto is a digital coin, such as bitcoin.", "A range is the upper edge and the lower edge. A gap is the opening between two lines.", "band", False),
     (47.7, "A stop is the rule if price leaves the range.", "Your notes come before any screen, like a packing list before a trip.", "checklist", False),
     (56.9, "By the end you fill in seven items on paper.", "Every secret stays off the page, and every figure is marked example.", "checklist", False),
-    (69.5, "Seven items, each with a reason.", "A notebook, the three words, the pair, paper or a demo, no secrets, a written stop, and the example mark.", "checklist", False),
+    (69.5, "Seven items, each with a reason.", "A notebook, the three words, the pair, a practice screen, and the example mark.", "checklist", False),
     (83.2, "The notebook is the plan you can check later.", "The three words stop you drawing a grid with no edges.", "checklist", False),
-    (89.2, "The pair says which coin is bought, and which currency pays.", "Paper or a demo is practice. Secrets stay off the page.", "pair", False),
-    (98.5, "The written stop is the action.", "The example mark tells a later reader the number is for teaching.", "notebook", True),
+    (89.2, "The pair says which coin is bought, and which currency pays.", "A practice screen is where you rehearse. Secrets stay off the page.", "pair", False),
+    (98.5, "The stop sentence says what you will do.", "The example mark tells a later reader the number is for teaching.", "notebook", True),
     (102.8, "The pair in this course is bitcoin in US dollars.", "A demo uses pretend money. You are naming a public series, not an app.", "pair", False),
-    (109.1, "A daily close is the last price of the day.", "That series is public. It is not your account.", "chart", True),
+    (109.1, "That public series is not your account.", "The last price of the day is a close, and it is marked example.", "chart", True),
     (116.4, "Three words, before any number.", "Range is the upper line and the lower line.", "band", False),
     (121.6, "An order can wait for a price.", "Levels are the lines where those orders wait. A gap is the space between two of them.", "ladder", False),
     (133.2, "A stop is two daily closes outside the range.", "If you can say only one of the three words, the plan is missing a part.", "band", False),
@@ -128,7 +129,7 @@ BP02: list[Card] = [
     (218.4, "A notebook is what you can hold.", "An exchange is the app. The screen is not the plan.", "notebook", False),
     (227.3, "Open the notebook before any screen.", "This lesson is the notebook the first lesson asked you to bring.", "notebook", False),
     (235.4, "Write today's date, then the word example.", "Example marks a figure used for practice, not an order and not a forecast.", "notebook", True),
-    (246.7, "Write the pair first.", "The base is what you buy. The quote is what you pay with.", "pair", False),
+    (246.7, "Write the pair first.", "One side is the coin. The other side is the currency.", "pair", False),
     (252.3, "This course uses the public bitcoin closes.", "You buy bitcoin with US dollars. That row is the pair.", "pair", True),
     (272.7, "Keep US dollars and Australian dollars in different columns.", "A fee in Australian dollars goes on its own line.", "pair", False),
     (287.0, "Do not mix a dollar price and an Australian fee on one row.", "Each currency stays in its own column.", "pair", False),
@@ -147,7 +148,7 @@ BP02: list[Card] = [
     (398.2, "ASIC is the financial services regulator.", "From two thousand twenty-seven, a platform that holds crypto needs an ASIC licence.", "asic", False),
     (414.3, "Check ASIC for the current position.", "This lesson names government bodies only, never an exchange.", "asic", False),
     (421.0, "A second code sits beside the password.", "Turn that on before any real dollars.", "identify", False),
-    (428.3, "Then look for paper or a demo.", "Paper uses pretend money. That practice is a later lesson.", "checklist", False),
+    (428.3, "Then look for a practice screen.", "That screen uses pretend money. The practice is a later lesson.", "checklist", False),
     (435.6, "A fill is the waiting order actually trading.", "A maker fee is the charge when your order waits. A taker fee is the charge when it fills straight away.", "fee", False),
     (447.3, "A grid uses orders that wait, so look at the maker charge first.", "Some bots also pay a taker charge when they first start.", "fee", False),
     (454.5, "Worked example, both fees a tenth of one percent.", "On one hundred Australian dollars, that is ten cents a side.", "fee", True),
@@ -166,7 +167,7 @@ BP02: list[Card] = [
     (604.0, "Leave two columns blank for now.", "One is the fees. One is whether you followed the rule. You fill those later.", "journal", False),
     (614.4, "This course never asks you for a secret.", "A rush to send crypto is a scam. So is a request for the wallet words, the key, or the API secret key.", "scam", False),
     (628.5, "Moneysmart is the public guide for scam warnings.", "Check that ASIC page yourself.", "scam", False),
-    (635.7, "Say the page out loud.", "Name the pair, the range, the gaps, and your exit rule, then finish.", "checklist", False),
+    (635.7, "Read the notes out loud before you finish.", "Name the pair, the range, the gaps, and your exit rule.", "checklist", False),
     (646.0, "If a word has no definition, define it before you go on.", "A secret does not go on this page.", "secrets", False),
     (658.0, "Write example on the notebook.", "A practice sketch must not be read later as a live plan.", "notebook", True),
     (664.7, "Recap: seven items, each with a written fact.", "Every figure is marked example, and no secret is written down.", "checklist", True),
@@ -185,7 +186,7 @@ BP03: list[Card] = [
     (78.6, "Every figure in this lesson is marked example.", "This is education only.", "notebook", True),
     (83.7, "Range means only the top line and the bottom line.", "An order can wait. A fill is the order actually trading.", "band", False),
     (95.9, "A rung is one price line.", "The levels are those rungs. A gap is the space between two levels.", "ladder", False),
-    (105.9, "The range is the top line and the bottom line.", "On the shared example, both ends are marked.", "range", True),
+    (105.9, "On the shared example, both ends are marked.", "The outer lines are the only range on this drawing.", "range", True),
     (117.8, "A daily close is the last price of the day.", "This lesson uses the end of the UTC day.", "chart", True),
     (130.6, "A touch uses that close, not a midnight price.", "The clock is the world's standard clock.", "chart", False),
     (136.4, "The gap arithmetic is marked example.", "The top minus the bottom, divided by six, is about one gap.", "gaps", True),
@@ -209,7 +210,7 @@ BP03: list[Card] = [
     (356.8, "This example uses one hundredth of a coin.", "A gap times that size is the gross difference, and it is not a result.", "fee", True),
     (371.8, "Fees are not in that gross difference.", "A later lesson tests a gap against a fee.", "fee", True),
     (378.9, "Now write that same step as prices.", "The buy level one gap under the middle, times the coin size, is the cash swapped.", "fee", True),
-    (398.3, "The sell level one gap higher, times the coin size.", "The difference of the two cash figures is the same gross as the gap sum.", "fee", True),
+    (398.3, "The higher level, times the coin size, is the cash for that sell.", "The difference of the two cash figures is the same gross as the gap sum.", "fee", True),
     (427.8, "The example fee is a tenth of one percent of each side.", "The buy side and the sell side together come off the gross.", "fee", True),
     (441.7, "About 8.46 is left after the example fees.", "It counts only if both orders fill.", "fee", True),
     (446.9, "Mark every one of those prices example.", "A cross at the buy line is not this trade.", "notebook", True),
@@ -244,7 +245,7 @@ BP03: list[Card] = [
     (731.3, "The three finished pairs sit on neighbouring levels.", "This page puts buys only under the middle.", "ladder", True),
     (754.8, "Under that split, no buy is still waiting when the window ends.", "Three is a count of this public window.", "chart", True),
     (765.0, "Three is a count of this window only.", "We do not say the next window will do the same.", "notebook", True),
-    (768.6, "A page that also buys above the middle is a different page.", "This lesson does not teach that page.", "orders", False),
+    (768.6, "Buys above the middle are a different setup.", "This lesson keeps the buys under the middle.", "orders", False),
     (774.5, "Check: a limit order waits at a price you choose.", "The buy side of the middle is below it.", "compare", False),
     (787.9, "Check: six gaps sit between seven levels.", "Ten crosses are ten touches, not ten fills.", "gaps", True),
     (801.6, "On paper, draw the top and the bottom.", "Mark the middle, three buys under it, three sells over it, and one stop sentence.", "checklist", True),
@@ -404,7 +405,7 @@ def _right_box(draw, box, hot: bool, ui) -> None:
         box, 14,
         outline=ui.CYAN,
         width=4 if hot else 2,
-        fill=(0, 176, 208) if hot else None,
+        fill=(0, 150, 185) if hot else None,
     )
 
 
@@ -419,14 +420,14 @@ def _segment_panel(ui, draw, body: str, step: int) -> None:
     # Three different pictures. Step 0 and step 2 must not match.
     top_on = step != 1
     low_on = step != 0
-    _right_box(draw, [1020, 200, 1780, 470], top_on, ui)
+    _right_box(draw, [1020, 200, 1780, 340], top_on, ui)
     yy = 240
     for line in ui.wrap(lead, 36, 700)[:4]:
         _ink(ui, draw, line, (1060, yy), 36, ui.NAVY if top_on else ui.WHITE)
         yy += 48
-    _right_box(draw, [1020, 500, 1780, 670], low_on, ui)
+    _right_box(draw, [1020, 360, 1780, 490], low_on, ui)
     if extra and extra != lead:
-        yy = 530
+        yy = 390
         for line in ui.wrap(extra, 32, 700)[:3]:
             _ink(ui, draw, line, (1060, yy), 32, ui.NAVY if low_on else ui.WHITE)
             yy += 42
@@ -445,7 +446,7 @@ def _diagram(ui, draw, kind: str, step: int, body: str) -> None:
         parts = [body]
     hot = step % 3
     if kind == "bot":
-        labels = ("Rules you write", "The program", "Waiting orders")
+        labels = ("Rules on paper", "Order engine", "Orders that wait")
         y = 190
         for index, label in enumerate(labels):
             box = [1020, y, 1760, y + 130]
@@ -456,134 +457,129 @@ def _diagram(ui, draw, kind: str, step: int, body: str) -> None:
     if kind == "austrac":
         _right_box(draw, [1020, 190, 1760, 400], hot != 1, ui)
         _wrap_draw(ui, draw, "Search the public register before you sign up.", 1060, 230, 640, 36, ui.NAVY if hot != 1 else ui.WHITE, 3)
-        _right_box(draw, [1020, 430, 1760, 660], hot != 0, ui)
-        _wrap_draw(ui, draw, "Listed is not protection for the money you send.", 1060, 480, 640, 36, ui.NAVY if hot != 0 else ui.WHITE, 3)
+        _right_box(draw, [1020, 360, 1760, 490], hot != 0, ui)
+        _wrap_draw(ui, draw, "Listed is not protection for the money you send.", 1060, 390, 640, 32, ui.NAVY if hot != 0 else ui.WHITE, 2)
         return
     if kind == "asic":
         _right_box(draw, [1020, 190, 1760, 400], hot != 1, ui)
         _wrap_draw(ui, draw, "Australia's financial services regulator.", 1060, 240, 640, 36, ui.NAVY if hot != 1 else ui.WHITE, 3)
-        _right_box(draw, [1020, 430, 1760, 660], hot != 0, ui)
-        _wrap_draw(ui, draw, "Check the current position before you rely on a date.", 1060, 480, 640, 36, ui.NAVY if hot != 0 else ui.WHITE, 3)
+        _right_box(draw, [1020, 360, 1760, 490], hot != 0, ui)
+        _wrap_draw(ui, draw, "Check the current position before you rely on a date.", 1060, 390, 640, 32, ui.NAVY if hot != 0 else ui.WHITE, 2)
         return
     if kind == "deposit":
         _right_box(draw, [1020, 200, 1760, 400], hot != 2, ui)
         ink = ui.NAVY if hot != 2 else ui.WHITE
         _wrap_draw(ui, draw, "Crypto or Australian dollars, sent into the account.", 1060, 250, 640, 36, ink, 3)
-        _right_box(draw, [1020, 440, 1760, 660], hot != 0, ui)
+        _right_box(draw, [1020, 360, 1760, 490], hot != 0, ui)
         ink = ui.NAVY if hot != 0 else ui.WHITE
-        _wrap_draw(ui, draw, "The venue asks who you are first.", 1060, 500, 640, 36, ink, 2)
+        _wrap_draw(ui, draw, "The venue asks who you are first.", 1060, 400, 640, 32, ink, 2)
         return
     if kind == "identify":
         _right_box(draw, [1020, 190, 1760, 400], hot != 1, ui)
         ink = ui.NAVY if hot != 1 else ui.WHITE
         _wrap_draw(ui, draw, "Upload identification only in the venue's own app.", 1060, 240, 640, 36, ink, 3)
-        _right_box(draw, [1020, 440, 1760, 660], hot != 0, ui)
+        _right_box(draw, [1020, 360, 1760, 490], hot != 0, ui)
         ink = ui.NAVY if hot != 0 else ui.WHITE
-        _wrap_draw(ui, draw, "A second code sits beside the password.", 1060, 500, 640, 36, ink, 2)
+        _wrap_draw(ui, draw, "A second code sits beside the password.", 1060, 400, 640, 32, ink, 2)
         return
     if kind == "scam":
         flags = (
             "A message that tells you to hurry.",
-            "A request for the wallet word list.",
-            "A request for the key or the API secret key.",
-            "Check the public Moneysmart guide yourself.",
+            "A request for the unlock words.",
+            "A request for the API secret key.",
+            "Check the Moneysmart guide yourself.",
         )
         y = 180
         for index, flag in enumerate(flags):
-            box = [1020, y, 1760, y + 110]
+            box = [1020, y, 1760, y + 64]
             _right_box(draw, box, index == hot % 4, ui)
-            _wrap_draw(ui, draw, flag, 1050, y + 28, 660, 32, ui.NAVY if index == hot % 4 else ui.WHITE, 2)
-            y += 120
+            _ink(ui, draw, flag, (1050, y + 14), 32, ui.NAVY if index == hot % 4 else ui.WHITE)
+            y += 74
         return
     if kind == "ladder":
-        band_y = 200 + hot * 140
+        band_y = 200 + hot * 90
         draw.rectangle([1040, band_y, 1720, band_y + 110], fill=ui.CYAN)
         for index in range(6):
-            y = 210 + index * 70
+            y = 200 + index * 42
             draw.line([(1080, y), (1680, y)], fill=ui.NAVY if band_y <= y <= band_y + 110 else ui.CYAN, width=4)
-        _ink(ui, draw, "Each rung is one waiting price.", (1060, 630), 32, ui.WHITE)
+        _ink(ui, draw, "Each rung is one waiting price.", (1060, 450), 32, ui.WHITE)
         return
     if kind == "band":
-        draw.line([(1080, 230), (1700, 230)], fill=ui.CYAN, width=6)
-        draw.line([(1080, 520), (1700, 520)], fill=ui.CYAN, width=6)
-        if hot != 2:
-            draw.rectangle([1080, 250, 1700, 500], fill=(0, 70, 90) if hot == 1 else (7, 17, 31), outline=ui.WHITE, width=4)
+        draw.line([(1080, 240), (1700, 240)], fill=ui.CYAN, width=4)
+        draw.line([(1080, 400), (1700, 400)], fill=ui.CYAN, width=4)
         _ink(ui, draw, "Top of the range", (1100, 180), 32, ui.WHITE)
-        _ink(ui, draw, "Bottom of the range", (1100, 500), 32, ui.WHITE)
-        if hot == 2:
-            draw.rectangle([1080, 560, 1700, 680], fill=ui.CYAN)
-            _ink(ui, draw, "Stop, outside the band", (1120, 600), 32, ui.NAVY)
+        low = "Stop, outside the band" if hot == 2 else "Bottom of the range"
+        _ink(ui, draw, low, (1100, 420), 32, ui.WHITE)
         return
     if kind == "orders":
         _right_box(draw, [1020, 180, 1760, 340], hot != 1, ui)
         _ink(ui, draw, "Sells above", (1080, 220), 40, ui.NAVY if hot != 1 else ui.WHITE)
-        _right_box(draw, [1020, 370, 1760, 530], hot != 0, ui)
-        _ink(ui, draw, "Buys below", (1080, 410), 40, ui.NAVY if hot != 0 else ui.CYAN)
-        _ink(ui, draw, "Inside the range you choose.", (1040, 570), 32, ui.WHITE)
+        _right_box(draw, [1020, 360, 1760, 490], hot != 0, ui)
+        _ink(ui, draw, "Buys below", (1080, 400), 40, ui.NAVY if hot != 0 else ui.CYAN)
+        _ink(ui, draw, "Inside the range you choose.", (1040, 450), 32, ui.WHITE)
         return
     if kind == "cashcoin":
-        _right_box(draw, [1020, 200, 1360, 520], hot != 1, ui)
-        _ink(ui, draw, "Cash", (1100, 320), 48, ui.NAVY if hot != 1 else ui.WHITE)
-        _right_box(draw, [1420, 200, 1760, 520], hot != 0, ui)
-        _ink(ui, draw, "Coin", (1500, 320), 48, ui.NAVY if hot != 0 else ui.CYAN)
-        _ink(ui, draw, "What you hold changes with each fill.", (1040, 580), 32, ui.WHITE)
+        _right_box(draw, [1020, 200, 1360, 470], hot != 1, ui)
+        _ink(ui, draw, "Cash", (1100, 300), 48, ui.NAVY if hot != 1 else ui.WHITE)
+        _right_box(draw, [1420, 200, 1760, 470], hot != 0, ui)
+        _ink(ui, draw, "Coin", (1500, 300), 48, ui.NAVY if hot != 0 else ui.CYAN)
+        _ink(ui, draw, "What you hold changes with each fill.", (1040, 430), 32, ui.WHITE)
         return
     if kind == "checklist":
-        rows = ("Notebook", "Range, levels, stop", "The pair", "Paper or a demo", "No secrets", "A written stop")
+        rows = ("Notes", "Range and the stop", "The pair", "Pretend money", "Keys stay off", "The stop sentence")
         y = 180
         for index, label in enumerate(rows):
-            box = [1020, y, 1760, y + 72]
+            box = [1020, y, 1760, y + 44]
             _right_box(draw, box, index == hot % 6, ui)
-            _ink(ui, draw, label, (1060, y + 16), 32, ui.NAVY if index == hot % 6 else ui.WHITE)
-            y += 80
+            _ink(ui, draw, label, (1060, y + 6), 32, ui.NAVY if index == hot % 6 else ui.WHITE)
+            y += 50
         return
     if kind == "secrets":
-        for index, label in enumerate(("Wallet word list", "Private key", "API secret key")):
-            y = 200 + index * 140
-            _right_box(draw, [1020, y, 1760, y + 110], index == hot, ui)
-            _ink(ui, draw, label, (1080, y + 30), 36, ui.NAVY if index == hot else ui.WHITE)
-            draw.line([(1080, y + 70), (1500, y + 70)], fill=ui.NAVY if index == hot else ui.CYAN, width=4)
+        for index, label in enumerate(("Unlock words", "The key that moves coin", "API secret key")):
+            y = 190 + index * 100
+            _right_box(draw, [1020, y, 1760, y + 90], index == hot, ui)
+            _ink(ui, draw, label, (1080, y + 26), 36, ui.NAVY if index == hot else ui.WHITE)
         return
     if kind == "journal":
         rows = ("Date and the pair", "Range and the gaps", "Fills and the fees", "A review note")
         y = 190
         for index, label in enumerate(rows):
-            _right_box(draw, [1020, y, 1760, y + 100], index == hot % 4, ui)
-            _ink(ui, draw, label, (1080, y + 28), 36, ui.NAVY if index == hot % 4 else ui.WHITE)
-            y += 115
+            _right_box(draw, [1020, y, 1760, y + 68], index == hot % 4, ui)
+            _ink(ui, draw, label, (1080, y + 16), 32, ui.NAVY if index == hot % 4 else ui.WHITE)
+            y += 74
         return
     if kind == "map":
         for index, label in enumerate(("This lesson", "What you need", "The next idea")):
             x = 1040 + (index if hot == index else 0)
-            _right_box(draw, [1020, 200 + index * 150, 1760, 320 + index * 150], index == hot, ui)
-            _ink(ui, draw, label, (1100, 230 + index * 150), 36, ui.NAVY if index == hot else ui.WHITE)
+            _right_box(draw, [1020, 190 + index * 100, 1760, 280 + index * 100], index == hot, ui)
+            _ink(ui, draw, label, (1100, 210 + index * 100), 32, ui.NAVY if index == hot else ui.WHITE)
         return
     if kind == "pair":
         _right_box(draw, [1020, 220, 1360, 480], hot != 1, ui)
         _ink(ui, draw, "Bitcoin", (1080, 310), 40, ui.NAVY if hot != 1 else ui.WHITE)
-        _ink(ui, draw, "What you buy", (1060, 560), 32, ui.CYAN)
+        _ink(ui, draw, "The coin side", (1060, 420), 32, ui.CYAN)
         _right_box(draw, [1440, 220, 1760, 480], hot != 0, ui)
         _ink(ui, draw, "US dollars", (1460, 310), 40, ui.NAVY if hot != 0 else ui.WHITE)
-        _ink(ui, draw, "What you pay with", (1440, 560), 32, ui.CYAN)
+        _ink(ui, draw, "The dollar side", (1440, 420), 32, ui.CYAN)
         return
     if kind == "compare":
         _right_box(draw, [1020, 200, 1760, 380], hot != 1, ui)
         _wrap_draw(ui, draw, "Limit order: waits at your price.", 1060, 250, 640, 36, ui.NAVY if hot != 1 else ui.WHITE, 2)
-        _right_box(draw, [1020, 420, 1760, 640], hot != 0, ui)
-        _wrap_draw(ui, draw, "Market order: trades straight away.", 1060, 480, 640, 36, ui.NAVY if hot != 0 else ui.WHITE, 2)
+        _right_box(draw, [1020, 360, 1760, 490], hot != 0, ui)
+        _wrap_draw(ui, draw, "Market order: trades straight away.", 1060, 390, 640, 32, ui.NAVY if hot != 0 else ui.WHITE, 2)
         return
     if kind == "fee":
         _right_box(draw, [1020, 190, 1760, 400], hot != 1, ui)
         _ink(ui, draw, "Look at the maker charge.", (1080, 260), 36, ui.NAVY if hot != 1 else ui.WHITE)
-        _right_box(draw, [1020, 430, 1760, 650], hot != 0, ui)
-        _ink(ui, draw, "Marked example.", (1080, 500), 36, ui.NAVY if hot != 0 else ui.CYAN)
+        _right_box(draw, [1020, 360, 1760, 490], hot != 0, ui)
+        _ink(ui, draw, "Marked example.", (1080, 400), 32, ui.NAVY if hot != 0 else ui.CYAN)
         return
     if kind == "notebook":
-        bands = ((200, 340), (360, 500), (520, 660))
+        bands = ((200, 280), (300, 390), (400, 490))
         for index, (y0, y1) in enumerate(bands):
             _right_box(draw, [1080, y0, 1760, y1], index == hot, ui)
-        _ink(ui, draw, "Notebook", (1140, 230 if hot == 0 else 250), 36, ui.NAVY if hot == 0 else ui.WHITE)
-        _ink(ui, draw, "Date on the first line.", (1140, 560 if hot == 2 else 400), 32, ui.NAVY if hot == 2 else ui.CYAN)
+        _ink(ui, draw, "Notes", (1140, 230 if hot == 0 else 250), 36, ui.NAVY if hot == 0 else ui.WHITE)
+        _ink(ui, draw, "Date on the first line.", (1140, 420 if hot == 2 else 320), 32, ui.NAVY if hot == 2 else ui.CYAN)
         return
     _segment_panel(ui, draw, body, hot)
 
@@ -601,10 +597,9 @@ def paint(ui, base, shot: dict, local: float) -> None:
     step = int(now // 6) % 3
     if kind == "disclaimer":
         ui._draw_disclaimer_card(draw, spark=step == 1)
-        slots = ((180, 500), (680, 500), (1180, 500))
-        x, y = slots[step]
-        draw.rounded_rectangle([x, y, x + 420, y + 150], 12, fill=ui.CYAN)
-        _ink(ui, draw, "A teaching path.", (x + 24, y + 52), 32, ui.NAVY)
+        x, y = 1280, 200
+        draw.rounded_rectangle([x, y, x + 420, y + 120], 12, fill=(0, 150, 185))
+        _ink(ui, draw, "A teaching path.", (x + 24, y + 40), 32, ui.NAVY)
         ui.draw_footer(draw)
         return
     if kind == "gaps":
@@ -614,7 +609,7 @@ def paint(ui, base, shot: dict, local: float) -> None:
     if kind == "range":
         ui._draw_range_card(draw, headline)
         hot = int(now // 6) % 2 == 0
-        box = [200, 300, 560, 460] if hot else [200, 490, 560, 650]
+        box = [200, 250, 560, 360] if hot else [200, 370, 560, 480]
         draw.rounded_rectangle(box, 12, fill=(0, 70, 88))
         _ink(ui, draw, "Earlier days" if hot else "Later days", (box[0] + 24, box[1] + 60), 32, ui.WHITE)
         ui.draw_footer(draw)
@@ -623,14 +618,14 @@ def paint(ui, base, shot: dict, local: float) -> None:
         ui._draw_fee_result(draw)
         # Three positions, so the equation is not one still picture.
         left = (160, 450, 740)[step]
-        draw.rounded_rectangle([left, 560, left + 280, 690], 12, fill=(0, 160, 190))
+        draw.rounded_rectangle([left, 400, left + 280, 490], 12, fill=(0, 160, 190))
         ui.draw_footer(draw)
         return
     if kind == "candle":
         ui._draw_headline(draw, headline, 150)
         ui._draw_candle(draw, "", 2 + step)
         labels = ("The high of the day.", "The close of the day.", "The low of the day.")
-        top = (220, 380, 520)[step]
+        top = (220, 300, 380)[step]
         _right_box(draw, [1000, top, 1480, top + 130], True, ui)
         _wrap_draw(ui, draw, labels[step], 1030, top + 40, 400, 32, ui.NAVY, 2)
         ui.draw_footer(draw)
@@ -638,7 +633,7 @@ def paint(ui, base, shot: dict, local: float) -> None:
     if kind == "chart":
         ui._draw_chart(draw, headline, False)
         hot = int(now // 6) % 2 == 0
-        box = [220, 520, 520, 660] if hot else [720, 520, 1020, 660]
+        box = [220, 360, 520, 470] if hot else [720, 360, 1020, 470]
         draw.rounded_rectangle(box, 12, fill=(0, 70, 88))
         _ink(ui, draw, "Public closes", (box[0] + 20, box[1] + 48), 32, ui.WHITE)
         ui.draw_footer(draw)
