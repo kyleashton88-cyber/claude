@@ -4504,10 +4504,12 @@ def _draw_candle(draw: ImageDraw.ImageDraw, callout: str, stage: int = 3) -> Non
         draw.line([(x, top), (x, bot if stage >= 2 else 400)], fill=WHITE, width=4)
         draw.text((x + 100, top - 16), "High", font=font(40), fill=WHITE)
     if stage >= 2:
-        draw.text((x + 100, bot - 12), "Low", font=font(40), fill=WHITE)
+        draw.line([(200, 680), (1100, 680)], fill=WHITE, width=4)
+        draw.text((1120, 560), "Low", font=font(40), fill=WHITE)
     if stage >= 3:
+        draw.line([(200, 620), (1100, 620)], fill=CYAN, width=4)
         draw.rounded_rectangle([x - 28, 360, x + 28, 440], 6, outline=CYAN, width=4)
-        draw.text((560, 380), "Close", font=font(40), fill=CYAN)
+        draw.text((1120, 500), "Close", font=font(40), fill=CYAN)
         _example_pill(draw, 1100, 200)
     if stage >= 4:
         draw.text((760, 300), "19 July 2023", font=font(40), fill=WHITE)
@@ -4680,13 +4682,15 @@ def _latest_key(shot: dict, local: float, keys: tuple[str, ...], back: float = 8
 
 
 def _draw_six_gaps(draw: ImageDraw.ImageDraw, step: int = 0) -> None:
-    """Seven grid lines and the six gaps between them. One gap is named at a time."""
-    gap_no = step % 6
-    _draw_headline(draw, f"Gap {gap_no + 1} of six, about 900", 150)
+    """Seven grid lines. Gap numbers appear and stay. The count does not loop."""
+    shown = min(6, max(1, step + 1))
+    _draw_headline(draw, "Six gaps sit between seven lines.", 150)
     levels = [24930, 25830, 26730, 27630, 28531, 29430, 30331]
     top, bottom = 220, 480
     left, right = 220, 1280
     for index, price in enumerate(levels):
+        if index > shown:
+            continue
         y = int(bottom - (bottom - top) * index / (len(levels) - 1))
         draw.line([(left, y), (right, y)], fill=CYAN, width=3)
         if index in {0, len(levels) - 1}:
@@ -4694,8 +4698,8 @@ def _draw_six_gaps(draw: ImageDraw.ImageDraw, step: int = 0) -> None:
         if index:
             prev = int(bottom - (bottom - top) * (index - 1) / (len(levels) - 1))
             mid = (y + prev) // 2
-            if index - 1 != gap_no:
-                draw.text((left + 24, mid - 18), "about 900", font=font(28), fill=CYAN)
+            if index <= shown:
+                draw.text((left + 24, mid - 18), str(index), font=font(28), fill=CYAN)
     draw.text((160, 520), "This gap", font=font(32), fill=WHITE)
     draw.text((360, 520), "EXAMPLE  30,331 - 24,930 = 5,401", font=font(32), fill=WHITE)
     draw.text((360, 568), "5,401 ÷ 6  ≈  900", font=font(32), fill=CYAN)

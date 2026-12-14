@@ -417,9 +417,8 @@ def _segment_panel(ui, draw, body: str, step: int) -> None:
     parts = [part.strip() for part in body.split(".") if part.strip()]
     lead = parts[0] if parts else body
     extra = parts[1] if len(parts) > 1 else ""
-    # Three different pictures. Step 0 and step 2 must not match.
-    top_on = step != 1
-    low_on = step != 0
+    top_on = True
+    low_on = True
     _right_box(draw, [1020, 200, 1780, 340], top_on, ui)
     yy = 240
     for line in ui.wrap(lead, 36, 700)[:4]:
@@ -433,18 +432,32 @@ def _segment_panel(ui, draw, body: str, step: int) -> None:
             yy += 42
     else:
         draw.line([(1080, 560), (1700, 560)], fill=ui.CYAN, width=4)
-        draw.line([(1080, 620), (1700, 620)], fill=ui.CYAN, width=3)
+        if step >= 1:
+            draw.line([(1080, 620), (1700, 620)], fill=ui.CYAN, width=3)
+
+
+def _card_age(lesson: str, now: float) -> float:
+    start = 0.0
+    for row in TABLES.get(lesson) or []:
+        if row[0] <= now:
+            start = row[0]
+    return max(0.0, now - start)
+
+
+def _phase(age: float) -> int:
+    """0, 1, 2, 3 as the card ages. It does not return to an earlier picture."""
+    return min(3, int(age / 5.5))
 
 
 def _diagram(ui, draw, kind: str, step: int, body: str) -> None:
-    """A real figure on the right. One large region changes every few seconds."""
+    """A real figure on the right. step only rises."""
     if kind in _STOCK:
         _segment_panel(ui, draw, body, step)
         return
     parts = [part.strip().rstrip(".") for part in body.split(".") if part.strip()]
     if not parts:
         parts = [body]
-    hot = step % 3
+    hot = min(3, step)
     if kind == "bot":
         labels = ("Rules on paper", "Order engine", "Orders that wait")
         y = 190
@@ -508,8 +521,12 @@ def _diagram(ui, draw, kind: str, step: int, body: str) -> None:
         draw.line([(1080, 240), (1700, 240)], fill=ui.CYAN, width=4)
         draw.line([(1080, 400), (1700, 400)], fill=ui.CYAN, width=4)
         _ink(ui, draw, "Top of the range", (1100, 180), 32, ui.WHITE)
-        low = "Stop, outside the band" if hot == 2 else "Bottom of the range"
-        _ink(ui, draw, low, (1100, 420), 32, ui.WHITE)
+        _ink(ui, draw, "Bottom of the range", (1100, 420), 32, ui.WHITE)
+        if hot >= 1:
+            draw.line([(1160, 360), (1320, 280), (1480, 350), (1640, 290)], fill=ui.WHITE, width=4)
+        if hot >= 2:
+            draw.line([(1080, 500), (1500, 500)], fill=ui.WHITE, width=4)
+            _ink(ui, draw, "Stop, outside the band", (1100, 520), 28, ui.CYAN)
         return
     if kind == "orders":
         _right_box(draw, [1020, 180, 1760, 340], hot != 1, ui)
@@ -609,19 +626,7 @@ def paint(ui, base, shot: dict, local: float) -> None:
     draw = ui.ImageDraw.Draw(base)
     lesson = str(shot.get("lesson_id") or "")
     words, now = ui._abs_words(shot, local)
-    import figures
-    import marks
-    real_footer = ui.draw_footer
-
-    def wrapped(image):
-        marks.paint(ui, image, lesson, now)
-        real_footer(image)
-
-    ui.draw_footer = wrapped
-    try:
-        _paint_card(ui, base, shot, draw, lesson, words, now)
-    finally:
-        ui.draw_footer = real_footer
+    _paint_card(ui, base, shot, draw, lesson, words, now)
 
 
 def _paint_card(ui, base, shot, draw, lesson, words, now) -> None:
@@ -631,48 +636,47 @@ def _paint_card(ui, base, shot, draw, lesson, words, now) -> None:
     headline, body, kind, example = lookup(lesson, now, words)
     _clean(headline)
     _clean(body)
-    step = int(now // 6) % 3
+    step = _phase(_card_age(lesson, now))
     if kind == "disclaimer":
-        ui._draw_disclaimer_card(draw, spark=step == 1)
+        ui._draw_disclaimer_card(draw, spark=False)
         x, y = 1280, 200
         draw.rounded_rectangle([x, y, x + 420, y + 120], 12, fill=(0, 150, 185))
         _ink(ui, draw, "A teaching path.", (x + 24, y + 40), 32, ui.NAVY)
         ui.draw_footer(draw)
         return
     if kind == "gaps":
-        ui._draw_six_gaps(draw, int(now // 5))
+        ui._draw_six_gaps(draw, step)
         ui.draw_footer(draw)
         return
     if kind == "range":
         ui._draw_range_card(draw, headline)
-        hot = int(now // 6) % 2 == 0
-        box = [200, 250, 560, 360] if hot else [200, 370, 560, 480]
-        draw.rounded_rectangle(box, 12, fill=(0, 70, 88))
-        _ink(ui, draw, "Earlier days" if hot else "Later days", (box[0] + 24, box[1] + 60), 32, ui.WHITE)
+        draw.rounded_rectangle([200, 520, 560, 610], 12, fill=(0, 70, 88))
+        _ink(ui, draw, "Earlier days", (224, 548), 32, ui.WHITE)
+        if step >= 1:
+            draw.rounded_rectangle([620, 520, 980, 610], 12, outline=ui.CYAN, width=4)
+            _ink(ui, draw, "Later days", (644, 548), 32, ui.WHITE)
+        if step >= 2:
+            draw.line([(200, 640), (980, 640)], fill=ui.CYAN, width=4)
         ui.draw_footer(draw)
         return
     if kind == "equation":
         ui._draw_fee_result(draw)
-        # Three positions, so the equation is not one still picture.
-        left = (160, 450, 740)[step]
-        draw.rounded_rectangle([left, 400, left + 280, 490], 12, fill=(0, 160, 190))
+        draw.rounded_rectangle([160, 520, 520, 600], 12, fill=(0, 160, 190))
+        if step >= 1:
+            draw.rounded_rectangle([560, 520, 920, 600], 12, outline=ui.CYAN, width=4)
         ui.draw_footer(draw)
         return
     if kind == "candle":
-        ui._draw_headline(draw, headline, 150)
-        ui._draw_candle(draw, "", 2 + step)
-        labels = ("The high of the day.", "The close of the day.", "The low of the day.")
-        top = (220, 300, 380)[step]
-        _right_box(draw, [1000, top, 1480, top + 130], True, ui)
-        _wrap_draw(ui, draw, labels[step], 1030, top + 40, 400, 32, ui.NAVY, 2)
+        ui._draw_headline(draw, headline, 120)
+        ui._draw_candle(draw, "", min(4, 1 + step))
         ui.draw_footer(draw)
         return
     if kind == "chart":
         ui._draw_chart(draw, headline, False)
-        hot = int(now // 6) % 2 == 0
-        box = [220, 360, 520, 470] if hot else [720, 360, 1020, 470]
-        draw.rounded_rectangle(box, 12, fill=(0, 70, 88))
-        _ink(ui, draw, "Public closes", (box[0] + 20, box[1] + 48), 32, ui.WHITE)
+        draw.rounded_rectangle([220, 520, 560, 610], 12, fill=(0, 70, 88))
+        _ink(ui, draw, "Public closes", (240, 548), 32, ui.WHITE)
+        if step >= 1:
+            draw.line([(600, 560), (1100, 560)], fill=ui.CYAN, width=4)
         ui.draw_footer(draw)
         return
     if kind in _STOCK:

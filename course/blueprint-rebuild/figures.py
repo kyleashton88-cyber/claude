@@ -114,10 +114,12 @@ def _axis(ui, draw, step: int) -> None:
 
 
 def _two(ui, draw, left: str, right: str, step: int) -> None:
-    _panel(draw, [180, 250, 900, 490], step != 1, ui)
-    _panel(draw, [980, 250, 1740, 490], step != 0, ui)
-    _ink(ui, draw, left, (240, 400), 48, ui.NAVY if step != 1 else ui.WHITE)
-    _ink(ui, draw, right, (1040, 400), 48, ui.NAVY if step != 0 else ui.WHITE)
+    """The left box is first. The right box is added and stays."""
+    _panel(draw, [180, 250, 900, 490], True, ui)
+    _ink(ui, draw, left, (240, 340), 48, ui.NAVY)
+    if step >= 1:
+        _panel(draw, [980, 250, 1740, 490], True, ui)
+        _ink(ui, draw, right, (1040, 340), 48, ui.NAVY)
 
 
 def _steps(ui, draw, labels: tuple[str, ...], step: int) -> None:
@@ -183,23 +185,24 @@ def _stall(ui, draw, now: float) -> None:
 
 
 def paint_chart_window(ui, draw, now: float) -> None:
-    title = "July to October closes, marked example."
-    _title(ui, draw, title)
+    """The public path, then the finished pairs as dots on two rungs."""
+    _title(ui, draw, "July to October closes, marked example.")
     ui._draw_range_card(draw, "")
-    notes = (
-        (306.0, "Price bouncing between the same top and bottom."),
-        (316.0, "A grid can do that inside the range."),
-        (326.0, "One buy and the later sell is one pair."),
-        (334.0, "Three finished pairs in the July to October window."),
-        (340.0, "The sell line is the higher of the two."),
-    )
-    note = notes[0][1]
-    for start, line in notes:
-        if start <= now:
-            note = line
-    hot = int(now // 6) % 2 == 0
-    _panel(draw, [160, 400, 1100, 490], hot, ui)
-    _ink(ui, draw, note, (180, 430), 32, ui.WHITE)
+    if now < 326.0:
+        return
+    # A buy on the lower rung, then the later sell one rung up.
+    draw.ellipse([420, 560, 470, 610], fill=ui.WHITE)
+    _ink(ui, draw, "Buy", (490, 568), 32, ui.WHITE)
+    if now >= 332.0:
+        draw.ellipse([620, 360, 670, 410], fill=ui.CYAN)
+        draw.line([(470, 580), (620, 390)], fill=ui.WHITE, width=4)
+        _ink(ui, draw, "Sell", (690, 368), 32, ui.CYAN)
+    if now >= 338.0:
+        draw.ellipse([860, 560, 910, 610], fill=ui.WHITE)
+        draw.ellipse([1060, 360, 1110, 410], fill=ui.CYAN)
+        draw.line([(910, 580), (1060, 390)], fill=ui.WHITE, width=4)
+    if now >= 344.0:
+        _ink(ui, draw, "One pair", (1200, 480), 36, ui.WHITE)
 
 
 def paint_journal(ui, draw, now: float) -> None:
@@ -228,13 +231,13 @@ def paint_journal(ui, draw, now: float) -> None:
         (582.87, "AUD", "267.30"),
         (585.36, "Review", "A note"),
         (586.06, "Rules", "Yes"),
-        (599.90, "Years", "Five years"),
+        (599.0, "Years", "Five years"),
     )
     # Spoken after the fields, so the page keeps teaching through the tax lines.
     focus_notes = (
         (588.24, "Column", "For tax records"),
         (593.59, "History", "Every three months"),
-        (600.82, "Scope", "General information"),
+        (601.6, "Scope", "General information"),
         (602.60, "Scope", "Not tax advice"),
         (604.00, "Blank", "Fees and the rule"),
         (606.21, "Fees", "Fill those later"),
@@ -310,7 +313,10 @@ def _cycle(ui, draw, lines: tuple[str, ...], now: float, y: int = 510) -> None:
 def _currency(ui, draw, now: float) -> None:
     _title(ui, draw, "US dollars and Australian dollars stay apart.")
     ui._example_pill(draw, 1560, 108)
-    _two(ui, draw, "US dollars", "Australian dollars", 2)
+    _two(ui, draw, "US dollars", "Australian dollars", 0 if now < 278.0 else 1)
+    if now >= 284.0:
+        draw.line([(180, 540), (900, 540)], fill=ui.CYAN, width=4)
+        _ink(ui, draw, "AUD column", (180, 560), 40, ui.WHITE)
 
 
 def _try_inner(ui, draw, lesson: str, now: float, words: list) -> bool:
@@ -369,7 +375,10 @@ def _try_inner(ui, draw, lesson: str, now: float, words: list) -> bool:
     if lesson == "bp-02-what-you-need" and 246.7 <= now < 272.7:
         _title(ui, draw, "The base is bitcoin. The quote is US dollars.")
         ui._example_pill(draw, 1500, 108)
-        _two(ui, draw, "Base  bitcoin", "Quote  US dollars", 2)
+        _two(ui, draw, "Base  bitcoin", "Quote  US dollars", 0 if now < 253 else 1)
+        if now >= 259.0:
+            draw.line([(180, 540), (1740, 540)], fill=ui.CYAN, width=4)
+            _ink(ui, draw, "BTC / USD", (180, 560), 40, ui.WHITE)
         _cycle(ui, draw, (
             "The base is the coin you buy.",
             "The quote is the currency you pay.",
@@ -417,7 +426,8 @@ def _try_inner(ui, draw, lesson: str, now: float, words: list) -> bool:
         ui.draw_footer(draw)
         return True
     if lesson == "bp-01-introduction" and 388.0 <= now < 406.0:
-        ui._draw_candle(draw, "The high, the low, and the close.", 4)
+        stage = 1 if now < 393 else 2 if now < 398 else 3 if now < 403 else 4
+        ui._draw_candle(draw, "The high, the low, and the close.", stage)
         ui.draw_footer(draw)
         return True
     if lesson == "bp-01-introduction" and 608.0 <= now < 645.0:
@@ -436,9 +446,10 @@ def _try_inner(ui, draw, lesson: str, now: float, words: list) -> bool:
         return True
     if lesson == "bp-01-introduction" and 645.0 <= now < 668.0:
         _show(ui, draw, "A little below the range, the coin is worth less.", (
-            (645.0, "720.00 - 801.90 = -81.90 before fees"),
-            (645.0, "Three buys together are 801.90"),
             (645.0, "At 24,000 the coin is worth 720.00"),
+            (651.0, "720.00 - 801.90 = -81.90 before fees"),
+            (657.0, "Three buys together are 801.90"),
+            (663.0, "The stop is what ends the fall"),
         ), now)
         _cycle(ui, draw, (
             "The loss can keep growing until the stop acts.",
@@ -523,11 +534,17 @@ def _try_inner(ui, draw, lesson: str, now: float, words: list) -> bool:
             (362.0, "900 × 0.01  =  9"),
             (371.8, "Fees are not inside that 9."),
             (381.1, "26,730 × 0.01  =  $267.30"),
-            (390.0, "That is the coin size times the buy price."),
+            (387.0, "Buy  267.30"),
+            (393.0, "Next rung  27,630"),
+            (399.0, "Sell side"),
             (403.3, "27,630 × 0.01  =  $276.30"),
-            (414.6, "The two prices differ by 9."),
-            (432.7, "Fees about 27 cents and 28 cents."),
-            (441.7, "About 8.46 left, only if both fill."),
+            (409.0, "Sell  276.30"),
+            (414.6, "276.30 - 267.30 = 9"),
+            (420.0, "0.1 percent each side"),
+            (426.0, "Buy fee  27 cents"),
+            (432.0, "Sell fee  28 cents"),
+            (438.0, "Fees together  54 cents"),
+            (444.0, "9 minus 54 cents"),
         ), now)
         ui.draw_footer(draw)
         return True
@@ -537,7 +554,7 @@ def _try_inner(ui, draw, lesson: str, now: float, words: list) -> bool:
         _show(ui, draw, "Two buys, still on paper.", (
             (616.1, "First buy  26,730 × 0.01  =  $267.30"),
             (reveal, "Second buy  25,830 × 0.01  =  $258.30"),
-            (632.7, "Added  $525.60 for 0.02 coin"),
+            (633.0, "267.30 + 258.30 = 525.60"),
             (643.8, "More coin now, and less cash."),
             (649.6, "A sell sits one gap above each buy."),
             (652.6, "25,830 can sell at 26,730"),
