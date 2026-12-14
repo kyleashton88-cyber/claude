@@ -600,7 +600,7 @@ def _clauses(text: str) -> list[str]:
 
 def _focus(text: str, now: float) -> str:
     parts = _clauses(text)
-    line = text.strip() if len(parts) < 2 else parts[int(now // 7) % len(parts)]
+    line = parts[0] if parts else text.strip()
     line = line.strip().rstrip(".")
     return line + "."
 

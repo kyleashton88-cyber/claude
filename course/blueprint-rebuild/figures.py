@@ -41,7 +41,7 @@ def _title(ui, draw, title: str, y: int = 108) -> int:
 def _show(ui, draw, title: str, rows: list[tuple[float, str]], now: float) -> None:
     """A sum. Each line is a row. The latest row is marked. No empty boxes."""
     shown = [line for start, line in rows if start <= now + 0.15] or [rows[0][1]]
-    latest = shown[int(now // 6) % len(shown)]
+    latest = shown[-1]
     _title(ui, draw, title)
     ui._example_pill(draw, 1560, 200)
     y = 248
@@ -83,14 +83,14 @@ def draw_kind(ui, draw, kind: str, body: str, now: float, step: int) -> None:
     elif kind == "notebook":
         _sheet(ui, draw, body, step)
     elif kind == "fee":
-        _sum_body(ui, draw, "Maker charge. Taker charge. Both sides together.", step)
+        _sum_body(ui, draw, body, 0)
     else:
         _sum_body(ui, draw, body, step)
 
 
 def _rungs(ui, draw, step: int) -> None:
-    top, bottom = 240, 460
-    left, right = 400, 1500
+    top, bottom = 250, 420
+    left, right = 520, 1500
     count = 7
     ys = [int(bottom - (bottom - top) * i / (count - 1)) for i in range(count)]
     hot = step % (count - 1)
@@ -98,8 +98,8 @@ def _rungs(ui, draw, step: int) -> None:
         draw.line([(left, y), (right, y)], fill=ui.CYAN, width=4)
         if index == hot and index + 1 < count:
             draw.rectangle([left, ys[index + 1], right, y], outline=ui.WHITE, width=6)
-    _ink(ui, draw, "Top", (120, ys[-1] - 40), 32, ui.WHITE)
-    _ink(ui, draw, "Bottom", (120, ys[0] + 16), 32, ui.WHITE)
+    _ink(ui, draw, "Top", (140, top - 8), 36, ui.WHITE)
+    _ink(ui, draw, "Bottom", (140, bottom + 16), 36, ui.WHITE)
 
 
 def _axis(ui, draw, step: int) -> None:
@@ -157,6 +157,31 @@ def _sum_body(ui, draw, body: str, step: int) -> None:
         y += 112
 
 
+def _stall(ui, draw, now: float) -> None:
+    """A stall: awning, crate, and two price tags. Then the fee, then the bounce."""
+    _title(ui, draw, "A market stall buys a little cheaper and sells a little dearer.")
+    if now >= 317.0:
+        draw.line([(240, 300), (1500, 300)], fill=ui.CYAN, width=4)
+        draw.line([(240, 520), (1500, 520)], fill=ui.CYAN, width=4)
+        draw.line([(320, 460), (560, 360), (860, 480), (1160, 340), (1400, 420)], fill=ui.WHITE, width=4)
+        _ink(ui, draw, "Inside the range.", (240, 560), 40, ui.WHITE)
+        return
+    if now >= 313.0:
+        draw.rectangle([240, 340, 1500, 500], outline=ui.CYAN, width=4)
+        draw.rectangle([240, 340, 380, 500], fill=ui.CYAN)
+        _ink(ui, draw, "Fee", (270, 390), 36, ui.NAVY)
+        _ink(ui, draw, "A small fee on the trade.", (460, 400), 40, ui.WHITE)
+        return
+    draw.polygon([(420, 460), (760, 280), (1100, 460)], outline=ui.CYAN)
+    draw.rectangle([360, 460, 1160, 540], outline=ui.CYAN, width=4)
+    draw.rectangle([480, 540, 700, 700], outline=ui.CYAN, width=4)
+    draw.rounded_rectangle([1180, 360, 1680, 480], 8, outline=ui.CYAN, width=3)
+    _ink(ui, draw, "Buys cheaper", (1220, 390), 32, ui.WHITE)
+    if now >= 309.5:
+        draw.rounded_rectangle([1180, 500, 1680, 620], 8, outline=ui.WHITE, width=3)
+        _ink(ui, draw, "Sells dearer", (1220, 530), 32, ui.WHITE)
+
+
 def paint_chart_window(ui, draw, now: float) -> None:
     title = "July to October closes, marked example."
     _title(ui, draw, title)
@@ -178,32 +203,52 @@ def paint_chart_window(ui, draw, now: float) -> None:
 
 
 def paint_journal(ui, draw, now: float) -> None:
-    """One EXAMPLE row. The latest four fields sit in the columns."""
+    """An empty row that fills as the fields are named. Nothing cycles."""
     _title(ui, draw, "A journal is a dated record of every trade.")
-    ui._example_pill(draw, 1500, 108)
-    headers = ("Date", "Amount", "AUD", "Fee", "Plan")
-    values = ("17 Aug 2023", "0.01 BTC", "267.30", "0.27", "Yes")
-    y = 260
-    x = 140
-    for label in headers:
-        _ink(ui, draw, label, (x, y), 32, ui.CYAN)
-        x += 340
-    hot = int(now // 6) % 5
-    y = 330
-    x = 140
-    for index, value in enumerate(values):
-        if index == hot:
-            draw.rounded_rectangle([x - 8, y - 8, x + 300, y + 52], 8, fill=(0, 150, 185))
-            _ink(ui, draw, value, (x, y), 36, ui.NAVY)
-        else:
-            _ink(ui, draw, value, (x, y), 36, ui.WHITE)
-        x += 340
-    _cycle(ui, draw, (
-        "Write the date, the amount, and the fee.",
-        "Write the venue and who the other side was.",
-        "The plan columns sit beside what happened.",
-        "Keep the records for five years.",
-    ), now, 460)
+    ui._example_pill(draw, 1500, 168)
+    cells = (
+        (534.0, "Date", "17 Aug 2023"),
+        (541.0, "Pair", "BTC / USD"),
+        (548.0, "Range", "24,930-30,331"),
+        (555.0, "Gaps", "6"),
+        (562.0, "Stop", "Two closes"),
+        (569.0, "Fills", "0.01 BTC"),
+        (576.0, "Fee", "0.27"),
+        (583.0, "AUD", "267.30"),
+        (590.0, "Review", "A note"),
+        (597.0, "Rules", "Yes"),
+        (604.0, "Done", "The rule was followed."),
+        (609.0, "Page", "Five years of records."),
+    )
+    shown = [(label, value) for start, label, value in cells if start <= now]
+    if shown:
+        label, value = shown[-1]
+        # A different drawing for the field just named. Previous values stay listed.
+        draw.rounded_rectangle([160, 240, 1100, 520], 16, outline=ui.CYAN, width=4)
+        _ink(ui, draw, label, (200, 270), 36, ui.CYAN)
+        _ink(ui, draw, value, (200, 360), 48, ui.WHITE)
+        if label == "Date":
+            draw.rectangle([860, 300, 1040, 480], outline=ui.WHITE, width=4)
+        elif label == "Pair":
+            draw.ellipse([820, 300, 980, 460], outline=ui.WHITE, width=4)
+            draw.ellipse([940, 300, 1100, 460], outline=ui.CYAN, width=4)
+        elif label == "Range":
+            draw.line([(780, 320), (1080, 320)], fill=ui.CYAN, width=4)
+            draw.line([(780, 460), (1080, 460)], fill=ui.WHITE, width=4)
+        elif label == "Stop":
+            draw.polygon([(900, 300), (900, 480), (1060, 390)], outline=ui.CYAN)
+        elif label == "Rules":
+            draw.line([(860, 400), (940, 470)], fill=ui.CYAN, width=8)
+            draw.line([(940, 470), (1080, 320)], fill=ui.CYAN, width=8)
+        elif label == "Done":
+            draw.ellipse([860, 300, 1080, 500], outline=ui.WHITE, width=6)
+        elif label == "Page":
+            draw.rectangle([860, 280, 1080, 500], outline=ui.CYAN, width=4)
+            draw.line([(860, 340), (1080, 340)], fill=ui.CYAN, width=3)
+    for index, (label, value) in enumerate(shown):
+        x = 180 if index < 6 else 980
+        y = 540 + (index % 6) * 30
+        _ink(ui, draw, f"{label}  {value}", (x, y), 28, ui.WHITE)
 
 
 def paint_live(ui, base, shot, local: float) -> None:
@@ -229,8 +274,8 @@ def _clock(ui, draw, now: float) -> None:
 
 
 def _cycle(ui, draw, lines: tuple[str, ...], now: float, y: int = 510) -> None:
-    """The next sentence of this figure. Only this figure's own lines."""
-    _ink(ui, draw, lines[int(now // 7) % len(lines)], (160, y), 32, ui.WHITE)
+    """No rotating line. The figure itself carries the sentence."""
+    return
 
 
 def _currency(ui, draw, now: float) -> None:
@@ -335,13 +380,7 @@ def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
         ui.draw_footer(draw)
         return True
     if lesson == "bp-01-introduction" and 305.0 <= now < 326.0:
-        _title(ui, draw, "A market stall buys a little cheaper and sells a little dearer.")
-        _two(ui, draw, "Buys a little cheaper", "Sells a little dearer", int(now // 7) % 2)
-        _cycle(ui, draw, (
-            "The stallholder buys stock a little cheaper.",
-            "The stallholder sells it a little dearer.",
-            "A grid can do that while price stays inside the range.",
-        ), now)
+        _stall(ui, draw, now)
         ui.draw_footer(draw)
         return True
     if lesson == "bp-01-introduction" and 326.0 <= now < 346.0:

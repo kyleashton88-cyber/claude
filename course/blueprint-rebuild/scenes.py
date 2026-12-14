@@ -40,71 +40,108 @@ def _phase(now: float, start: float, n: int = 2) -> int:
 
 
 def paint(ui, draw, lesson: str, now: float) -> bool:
+    if _bespoke(ui, draw, lesson, now):
+        return True
     for name, start, end, family, headline in WINDOWS:
         if name == lesson and start <= now < end:
             if _kept(lesson, now):
                 return False
             ui._draw_headline(draw, headline, 120)
-            _draw(ui, draw, family, now, start, headline)
+            _draw(ui, draw, family, now, start, headline, lesson)
             return True
     return False
 
 
-def _draw(ui, draw, family: str, now: float, start: float, headline: str) -> None:
-    phase = _phase(now, start, 3)
-    low = headline.lower()
-    if "daily close" in low or "public closes" in low:
-        family = "ladder"
-    if family == "warn" and (now - start) >= 4:
-        family = "ladder"
+def _draw(ui, draw, family: str, now: float, start: float, headline: str, lesson: str) -> None:
+    age = max(0.0, now - start)
     if family == "roadmap":
-        _roadmap(ui, draw, now, start)
+        _roadmap(ui, draw, now, lesson)
     elif family == "warn":
         _warn(ui, draw)
     elif family == "paper":
-        _paper(ui, draw, phase)
+        _paper(ui, draw, 0)
     elif family == "notebook":
-        _notebook(ui, draw, phase)
+        _notebook(ui, draw, 0)
     elif family == "idle":
-        _idle(ui, draw, phase)
+        _idle(ui, draw, 0)
     elif family == "balance":
-        _balance(ui, draw, phase)
+        _balance(ui, draw, 0)
     elif family == "shop":
-        _shop(ui, draw, phase)
+        _shop(ui, draw, 0)
     elif family == "chip":
-        _chip(ui, draw, phase)
+        _chip(ui, draw, 0)
     elif family == "engine":
-        _engine(ui, draw, phase)
+        _engine(ui, draw, 0)
     elif family == "stop":
-        _stop(ui, draw, phase)
+        _stop(ui, draw, 2 if age >= 7 else 0)
     elif family == "fee":
-        _fee(ui, draw, phase)
+        _fee(ui, draw, 0)
     elif family == "journal":
         _journal(ui, draw)
     elif family == "ladder":
-        _ladder(ui, draw, phase)
+        _ladder(ui, draw, 1 if age >= 7 else 0)
     elif family == "lock":
-        _lock(ui, draw, phase)
+        _lock(ui, draw, 0)
     else:
-        _chip(ui, draw, phase)
+        _plain(ui, draw, headline)
 
 
 def _text(ui, draw, text: str, xy, size: int, fill) -> None:
     draw.text(xy, text, font=ui.font(size), fill=fill)
 
 
-def _roadmap(ui, draw, now: float, start: float) -> None:
-    lit = int(max(0.0, now - start) // 2.5) % 11
+# Spoken step times in lesson one. The light follows the caption, and it does not loop.
+_ROAD_TIMES = (
+    (688.8, 0),
+    (691.2, 1),
+    (692.9, 2),
+    (696.8, 3),
+    (698.5, 4),
+    (700.3, 5),
+    (701.2, 6),
+    (705.6, 7),
+    (707.4, 8),
+    (709.2, 9),
+    (711.1, 10),
+)
+
+# Two short lines so a long name stays inside its own box.
+_ROAD_LINES = {
+    "Introduction": ("Introduction",),
+    "What you need": ("What you", "need"),
+    "A grid bot": ("A grid", "bot"),
+    "Market regimes": ("Market", "regimes"),
+    "Spacing": ("Spacing",),
+    "The range": ("The range",),
+    "Entry and exit": ("Entry and", "exit"),
+    "A paper test": ("A paper", "test"),
+    "Weekly checks": ("Weekly", "checks"),
+    "Common mistakes": ("Common", "mistakes"),
+    "Scaling up": ("Scaling", "up"),
+}
+
+
+def _roadmap(ui, draw, now: float, lesson: str) -> None:
+    lit = -1
+    if lesson == "bp-01-introduction" and now >= 687:
+        for mark, index in _ROAD_TIMES:
+            if now >= mark:
+                lit = index
+    elif lesson == "bp-01-introduction" and now < 30:
+        lit = 0
     for index, name in enumerate(STEPS):
         col = index if index < 6 else index - 6
         row = 0 if index < 6 else 1
-        x = 120 + col * 290
-        y = 280 + row * 160
+        x = 96 + col * 300
+        y = 250 + row * 200
         on = index == lit
-        draw.rounded_rectangle([x, y, x + 260, y + 120], 12, outline=ui.CYAN, width=4 if on else 2, fill=(0, 150, 185) if on else None)
+        draw.rounded_rectangle([x, y, x + 280, y + 170], 12, outline=ui.CYAN, width=4 if on else 2, fill=(0, 150, 185) if on else None)
         ink = ui.NAVY if on else ui.WHITE
-        _text(ui, draw, f"{index + 1}", (x + 16, y + 16), 32, ink)
-        _text(ui, draw, name, (x + 16, y + 58), 32, ink)
+        _text(ui, draw, f"{index + 1}", (x + 16, y + 16), 28, ink)
+        yy = y + 64
+        for line in _ROAD_LINES[name]:
+            _text(ui, draw, line, (x + 16, yy), 28, ink)
+            yy += 36
 
 
 def _warn(ui, draw) -> None:
@@ -230,8 +267,492 @@ def _ladder(ui, draw, phase: int) -> None:
 def _lock(ui, draw, phase: int) -> None:
     draw.rounded_rectangle([700, 280, 1100, 560], 20, outline=ui.CYAN, width=6)
     draw.arc([760, 180, 1040, 420], 200, 340, fill=ui.CYAN, width=6)
-    word = ("No seed phrase.", "No private key.", "No API secret key.")[phase]
-    _text(ui, draw, word, (560, 600), 40, ui.WHITE)
+    _text(ui, draw, "No seed phrase.", (560, 600), 40, ui.WHITE)
+
+
+def _plain(ui, draw, headline: str) -> None:
+    """A mark under the headline. The headline is not drawn a second time."""
+    draw.line([(240, 460), (1500, 460)], fill=ui.CYAN, width=4)
+    draw.ellipse([720, 420, 800, 500], outline=ui.WHITE, width=4)
+
+
+def _head(ui, draw, headline: str) -> None:
+    ui._draw_headline(draw, headline, 120)
+
+
+def _stage(now: float, marks: tuple[float, ...]) -> int:
+    """How many spoken marks have passed. The count only rises."""
+    found = 0
+    for mark in marks:
+        if now >= mark:
+            found += 1
+    return found
+
+
+def _bespoke(ui, draw, lesson: str, now: float) -> bool:
+    """Pictures for the lines a stock stamp was covering. No looping label."""
+    if _kept(lesson, now):
+        return False
+    if lesson == "bp-02-what-you-need" and 348.0 <= now < 436.0:
+        _venue(ui, draw, now)
+        return True
+    if lesson == "bp-02-what-you-need" and 7.0 <= now < 26.0:
+        _risk(ui, draw, now, 7.0 if now < 17.0 else 17.0, "lost" if now >= 17.0 else "education")
+        return True
+    if lesson == "bp-01-introduction" and 6.0 <= now < 32.0:
+        _risk(ui, draw, now, 6.4 if now < 17.0 else 17.0, "lost" if now >= 17.0 else "education")
+        return True
+    if lesson == "bp-03-what-is-a-grid-bot" and 8.0 <= now < 26.0:
+        _risk(ui, draw, now, 8.0 if now < 18.0 else 18.0, "lost" if now >= 18.0 else "education")
+        return True
+    if lesson == "bp-02-what-you-need" and 26.0 <= now < 34.0:
+        _head(ui, draw, "A daily close is the last price of that day.")
+        _one_close(ui, draw)
+        return True
+    if lesson == "bp-02-what-you-need" and 70.0 <= now < 83.0:
+        _head(ui, draw, "Seven items, each with a reason.")
+        _seven(ui, draw, now)
+        return True
+    if lesson == "bp-02-what-you-need" and 116.0 <= now < 133.0:
+        _head(ui, draw, "Range, levels, and the gap.")
+        _ladder(ui, draw, 1 if now >= 123.0 else 0)
+        return True
+    if lesson == "bp-02-what-you-need" and 142.0 <= now < 151.0:
+        _head(ui, draw, "The figures from the first lesson are marked example.")
+        _example_page(ui, draw)
+        return True
+    if lesson == "bp-02-what-you-need" and 151.0 <= now < 185.0:
+        _secrets(ui, draw, now)
+        return True
+    if lesson == "bp-02-what-you-need" and 313.0 <= now < 324.0:
+        _head(ui, draw, "Name the range before you copy either line onto the page.")
+        _gap_sum(ui, draw, now >= 318.0)
+        return True
+    if lesson == "bp-02-what-you-need" and 332.0 <= now < 348.0:
+        _head(ui, draw, "Two daily closes outside the range end the example.")
+        _outside(ui, draw, _stage(now, (332.0, 336.0, 340.0, 344.0)))
+        return True
+    if lesson == "bp-02-what-you-need" and 628.0 <= now < 646.0:
+        if now < 636.0:
+            _head(ui, draw, "Moneysmart is the public guide for scam warnings.")
+        else:
+            _head(ui, draw, "Read the notes out loud before you finish.")
+        _moneysmart(ui, draw, now >= 636.0)
+        return True
+    if lesson == "bp-02-what-you-need" and 646.0 <= now < 658.0:
+        _head(ui, draw, "If a word has no definition, define it before you go on.")
+        _glossary(ui, draw, now >= 652.0)
+        return True
+    if lesson == "bp-01-introduction" and 440.0 <= now < 463.0:
+        _head(ui, draw, "A crossing is not a finished pair." if now < 451.0 else "A pair needs the buy and the later sell.")
+        _pair(ui, draw, _stage(now, (440.0, 447.0, 451.0, 458.0)))
+        return True
+    if lesson == "bp-01-introduction" and 525.7 <= now < 567.2:
+        if now < 547.3:
+            _head(ui, draw, "The way down matters most." if now >= 540.3 else "Watch what you hold when price leaves and stays out.")
+            _holdings(ui, draw, now >= 533.0)
+        else:
+            _head(ui, draw, "The stop is two daily closes outside the range.")
+            _outside(ui, draw, _stage(now, (547.3, 554.0, 561.0)))
+        return True
+    if lesson == "bp-01-introduction" and 567.2 <= now < 584.0:
+        _head(ui, draw, "This course uses two daily closes.")
+        _outside(ui, draw, 3)
+        return True
+    if lesson == "bp-01-introduction" and 676.0 <= now < 723.0:
+        if now < 687.0:
+            _head(ui, draw, "A practice screen uses pretend money.")
+            _plates(ui, draw, now >= 682.0)
+        else:
+            _head(ui, draw, "The course is a sequence of steps.")
+            _roadmap(ui, draw, now, lesson)
+        return True
+    if lesson == "bp-01-introduction" and 754.0 <= now < 768.0:
+        _head(ui, draw, "Check: the close is outside, and the next close is still outside.")
+        _outside(ui, draw, 2 if now < 761.0 else 3)
+        return True
+    if lesson == "bp-01-introduction" and 787.0 <= now < 831.0:
+        _head(ui, draw, "Real money waits for a written test on paper.")
+        _notebook_lines(ui, draw, _stage(now, (787.0, 794.0, 801.0, 808.0, 815.0, 822.0)))
+        return True
+    if lesson == "bp-01-introduction" and 871.0 <= now < 888.0:
+        _head(ui, draw, "Next: what you are going to need.")
+        _bring(ui, draw, now >= 879.0)
+        return True
+    if lesson == "bp-03-what-is-a-grid-bot" and 66.0 <= now < 79.0:
+        _head(ui, draw, "By the end you walk one grid, order by order.")
+        _touch(ui, draw, now >= 72.0)
+        return True
+    if lesson == "bp-03-what-is-a-grid-bot" and 136.0 <= now < 171.0:
+        _head(ui, draw, "The gap arithmetic is marked example.")
+        _spoken_gap(ui, draw, now)
+        return True
+    if lesson == "bp-03-what-is-a-grid-bot" and 514.0 <= now < 523.0:
+        _head(ui, draw, "A bounce is not a result by itself.")
+        _bounce(ui, draw)
+        return True
+    if lesson == "bp-03-what-is-a-grid-bot" and 540.0 <= now < 566.0:
+        _head(ui, draw, "An API secret key can place trades.")
+        _switch_off(ui, draw, now >= 548.0)
+        return True
+    if lesson == "bp-03-what-is-a-grid-bot" and 566.0 <= now < 601.0:
+        _head(ui, draw, "This example ended past the upper line.")
+        _past_top(ui, draw, _stage(now, (566.0, 571.0, 575.5, 585.0)))
+        return True
+    if lesson == "bp-03-what-is-a-grid-bot" and 676.0 <= now < 702.0:
+        _head(ui, draw, "Gap times coin size is the gross on that one pair.")
+        _gross(ui, draw, now >= 678.0)
+        return True
+    if lesson == "bp-03-what-is-a-grid-bot" and 788.0 <= now < 802.0:
+        _head(ui, draw, "Check: six gaps sit between seven levels.")
+        _touches(ui, draw, now >= 795.0)
+        return True
+    if lesson == "bp-03-what-is-a-grid-bot" and 802.0 <= now < 821.0:
+        _head(ui, draw, "On paper, draw the top and the bottom.")
+        _three_each(ui, draw, _stage(now, (802.0, 808.0, 814.0)))
+        return True
+    if lesson == "bp-03-what-is-a-grid-bot" and 821.0 <= now < 831.0:
+        _head(ui, draw, "Do not send an order from this lesson.")
+        _no_order(ui, draw, now >= 826.0)
+        return True
+    return False
+
+
+def _risk(ui, draw, now: float, start: float, kind: str) -> None:
+    if kind == "education":
+        _head(ui, draw, "This lesson is education only.")
+    else:
+        _head(ui, draw, "Money you put in can be lost.")
+    if now - start < 4:
+        _warn(ui, draw)
+        return
+    if kind == "education":
+        draw.rounded_rectangle([280, 300, 1640, 640], 16, outline=ui.CYAN, width=4)
+        _text(ui, draw, "General information.", (360, 380), 48, ui.WHITE)
+        _text(ui, draw, "Not personal advice.", (360, 480), 48, ui.WHITE)
+    else:
+        draw.ellipse([760, 280, 1160, 520], outline=ui.CYAN, width=6)
+        _text(ui, draw, "Coin", (880, 360), 48, ui.WHITE)
+        draw.line([(960, 540), (960, 680)], fill=ui.CYAN, width=8)
+        draw.polygon([(920, 650), (1000, 650), (960, 710)], outline=ui.CYAN)
+        _text(ui, draw, "It can fall to nothing.", (620, 720), 36, ui.WHITE)
+
+
+def _one_close(ui, draw) -> None:
+    draw.line([(240, 560), (1500, 560)], fill=ui.CYAN, width=4)
+    for x, label in ((420, "Day 1"), (780, "Day 2"), (1140, "Day 3")):
+        draw.line([(x, 540), (x, 580)], fill=ui.CYAN, width=3)
+        _text(ui, draw, label, (x - 40, 600), 28, ui.WHITE)
+    draw.ellipse([760, 400, 820, 460], fill=ui.WHITE)
+    draw.line([(790, 460), (790, 560)], fill=ui.WHITE, width=3)
+    _text(ui, draw, "Close", (840, 400), 40, ui.CYAN)
+    _text(ui, draw, "The last price of that day.", (240, 280), 36, ui.WHITE)
+    ui._example_pill(draw, 240, 680)
+
+
+def _seven(ui, draw, now: float) -> None:
+    items = ("Notebook", "Three words", "The pair", "Practice screen", "Example mark", "The stop", "Secrets off the page")
+    shown = 4 if now < 76.0 else 7
+    y = 270
+    for item in items[:shown]:
+        draw.rounded_rectangle([200, y, 900, y + 52], 8, outline=ui.CYAN, width=3)
+        _text(ui, draw, item, (220, y + 8), 32, ui.WHITE)
+        y += 60
+
+
+def _example_page(ui, draw) -> None:
+    ui._example_pill(draw, 240, 300)
+    _text(ui, draw, "A past price, used for practice.", (240, 400), 40, ui.WHITE)
+    _text(ui, draw, "Not an order.", (240, 480), 40, ui.WHITE)
+
+
+def _secrets(ui, draw, now: float) -> None:
+    if now < 157.2:
+        _head(ui, draw, "A wallet is where the crypto is held.")
+        draw.rounded_rectangle([500, 300, 1300, 620], 20, outline=ui.CYAN, width=6)
+        _text(ui, draw, "Wallet", (780, 420), 48, ui.WHITE)
+    elif now < 169.1:
+        _head(ui, draw, "A private key can move your crypto.")
+        draw.rounded_rectangle([500, 300, 1300, 620], 20, outline=ui.CYAN, width=6)
+        draw.arc([760, 220, 1040, 460], 200, 340, fill=ui.CYAN, width=8)
+        _text(ui, draw, "Private key", (720, 460), 48, ui.WHITE)
+    elif now < 180.2:
+        _head(ui, draw, "Never type a secret onto this page.")
+        draw.rounded_rectangle([360, 300, 1560, 640], 16, outline=ui.CYAN, width=4)
+        _text(ui, draw, "This page stays blank.", (520, 420), 48, ui.WHITE)
+    else:
+        _head(ui, draw, "A form that asks for a secret is not this lesson.")
+        draw.rounded_rectangle([360, 300, 1560, 640], 16, outline=ui.CYAN, width=4)
+        draw.line([(500, 360), (1400, 580)], fill=ui.CYAN, width=8)
+        draw.line([(1400, 360), (500, 580)], fill=ui.CYAN, width=8)
+        _text(ui, draw, "Close that form.", (680, 660), 40, ui.WHITE)
+
+
+def _gap_sum(ui, draw, divided: bool) -> None:
+    ui._example_pill(draw, 240, 280)
+    _text(ui, draw, "30,331 - 24,930 = 5,401", (240, 380), 48, ui.WHITE)
+    if divided:
+        _text(ui, draw, "5,401 divided by 6 is about 900", (240, 480), 40, ui.CYAN)
+
+
+def _outside(ui, draw, stage: int) -> None:
+    draw.line([(240, 300), (1500, 300)], fill=ui.CYAN, width=4)
+    draw.line([(240, 460), (1500, 460)], fill=ui.WHITE, width=4)
+    _text(ui, draw, "Top of the range", (240, 250), 28, ui.CYAN)
+    _text(ui, draw, "Bottom", (1100, 250), 32, ui.WHITE)
+    _text(ui, draw, "24,930", (240, 620), 36, ui.WHITE)
+    if stage >= 1:
+        draw.line([(400, 340), (700, 520), (1000, 560)], fill=ui.WHITE, width=4)
+        draw.ellipse([680, 500, 740, 560], outline=ui.WHITE, width=4)
+        _text(ui, draw, "Close 1", (760, 520), 32, ui.WHITE)
+    if stage >= 2:
+        draw.ellipse([980, 540, 1040, 600], outline=ui.CYAN, width=4)
+        _text(ui, draw, "Close 2", (1060, 560), 32, ui.CYAN)
+    if stage >= 3:
+        draw.polygon([(1280, 300), (1280, 560), (1400, 430)], outline=ui.CYAN)
+        _text(ui, draw, "You stop", (1280, 580), 32, ui.CYAN)
+    ui._example_pill(draw, 1400, 240)
+
+
+def _venue(ui, draw, now: float) -> None:
+    if now < 358.2:
+        _head(ui, draw, "A deposit is money sent into the account.")
+        draw.rounded_rectangle([980, 320, 1500, 560], 16, outline=ui.CYAN, width=4)
+        _text(ui, draw, "Account", (1120, 400), 40, ui.WHITE)
+        draw.line([(360, 440), (960, 440)], fill=ui.CYAN, width=8)
+        draw.polygon([(900, 400), (900, 480), (980, 440)], outline=ui.CYAN)
+        _text(ui, draw, "Dollars", (400, 480), 40, ui.WHITE)
+        if now >= 354.0:
+            draw.ellipse([1040, 360, 1220, 540], outline=ui.WHITE, width=6)
+            _text(ui, draw, "In", (1100, 420), 40, ui.WHITE)
+    elif now < 373.5:
+        _head(ui, draw, "The exchange runs the identity check.")
+        draw.rounded_rectangle([560, 280, 1360, 640], 16, outline=ui.CYAN, width=4)
+        draw.ellipse([640, 340, 820, 520], outline=ui.CYAN, width=4)
+        _text(ui, draw, "Identity", (900, 380), 48, ui.WHITE)
+        if now >= 364.0:
+            draw.ellipse([1100, 300, 1320, 520], outline=ui.CYAN, width=6)
+            _text(ui, draw, "Tick", (1140, 370), 40, ui.CYAN)
+            draw.line([(880, 500), (940, 560)], fill=ui.CYAN, width=8)
+            draw.line([(940, 560), (1080, 420)], fill=ui.CYAN, width=8)
+        if now >= 369.6:
+            _text(ui, draw, "No balance on this page.", (560, 660), 36, ui.WHITE)
+    elif now < 398.2:
+        _head(ui, draw, "AUSTRAC keeps a public register.")
+        draw.rounded_rectangle([400, 300, 1520, 660], 12, outline=ui.CYAN, width=4)
+        _text(ui, draw, "Public register", (560, 360), 48, ui.WHITE)
+        if now >= 380.0:
+            draw.ellipse([1180, 340, 1420, 580], outline=ui.WHITE, width=6)
+            draw.line([(1380, 540), (1500, 660)], fill=ui.WHITE, width=6)
+            _text(ui, draw, "Search", (480, 460), 36, ui.WHITE)
+        if now >= 390.0:
+            _text(ui, draw, "Listed", (480, 540), 40, ui.CYAN)
+            draw.line([(700, 360), (1100, 640)], fill=ui.CYAN, width=8)
+            draw.line([(1100, 360), (700, 640)], fill=ui.CYAN, width=8)
+            _text(ui, draw, "Not protected.", (480, 620), 36, ui.WHITE)
+    elif now < 421.0:
+        _head(ui, draw, "Check ASIC for the current position." if now >= 414.3 else "ASIC is the financial services regulator.")
+        draw.rounded_rectangle([400, 300, 1520, 660], 12, outline=ui.CYAN, width=4)
+        _text(ui, draw, "ASIC", (560, 380), 56, ui.WHITE)
+        if now >= 406.0:
+            draw.rounded_rectangle([1100, 340, 1480, 560], 12, outline=ui.WHITE, width=4)
+            _text(ui, draw, "Holds crypto.", (1120, 420), 32, ui.WHITE)
+        if now >= 414.3:
+            _text(ui, draw, "Check the current position.", (480, 560), 36, ui.CYAN)
+    elif now < 428.3:
+        _head(ui, draw, "A second code sits beside the password.")
+        draw.rounded_rectangle([480, 320, 1440, 640], 16, outline=ui.CYAN, width=4)
+        _text(ui, draw, "Password", (600, 400), 40, ui.WHITE)
+        _text(ui, draw, "Second code", (980, 400), 40, ui.CYAN)
+    else:
+        _head(ui, draw, "Then look for a practice screen.")
+        draw.rounded_rectangle([480, 300, 1440, 660], 16, outline=ui.CYAN, width=6)
+        _text(ui, draw, "Practice screen", (620, 400), 48, ui.WHITE)
+        _text(ui, draw, "Pretend money.", (620, 500), 40, ui.CYAN)
+
+
+def _moneysmart(ui, draw, later: bool) -> None:
+    draw.rounded_rectangle([360, 280, 1560, 640], 16, outline=ui.CYAN, width=4)
+    if later:
+        _text(ui, draw, "Name the pair.", (520, 340), 40, ui.WHITE)
+        _text(ui, draw, "Name the range.", (520, 420), 40, ui.WHITE)
+        _text(ui, draw, "Name the gaps and the stop.", (520, 500), 40, ui.CYAN)
+        return
+    _text(ui, draw, "Moneysmart", (560, 360), 56, ui.WHITE)
+    _text(ui, draw, "Scam warnings.", (560, 480), 40, ui.CYAN)
+
+
+def _glossary(ui, draw, more: bool) -> None:
+    rows = (("Range", "The top line and the bottom line."), ("Close", "The last price of the day."))
+    if more:
+        rows = rows + (("Gap", "The space between two lines."), ("Stop", "What you do if price leaves."))
+    y = 280
+    for name, meaning in rows:
+        _text(ui, draw, name, (200, y), 36, ui.CYAN)
+        _text(ui, draw, meaning, (480, y), 32, ui.WHITE)
+        y += 80
+
+
+def _pair(ui, draw, stage: int) -> None:
+    draw.line([(240, 420), (1200, 420)], fill=ui.CYAN, width=4)
+    if stage >= 1:
+        draw.line([(500, 300), (700, 540)], fill=ui.WHITE, width=4)
+        _text(ui, draw, "A crossing.", (760, 300), 40, ui.WHITE)
+    if stage >= 2:
+        _text(ui, draw, "Not a finished pair.", (760, 380), 36, ui.CYAN)
+    if stage >= 3:
+        draw.ellipse([300, 500, 380, 580], outline=ui.WHITE, width=4)
+        _text(ui, draw, "Buy", (400, 520), 36, ui.WHITE)
+    if stage >= 4:
+        draw.ellipse([700, 500, 780, 580], outline=ui.CYAN, width=4)
+        _text(ui, draw, "Later sell", (800, 520), 36, ui.CYAN)
+
+
+def _holdings(ui, draw, below: bool) -> None:
+    draw.line([(240, 320), (1500, 320)], fill=ui.CYAN, width=4)
+    draw.line([(240, 520), (1500, 520)], fill=ui.WHITE, width=4)
+    _text(ui, draw, "Above the range: cash.", (240, 360), 40, ui.WHITE)
+    if below:
+        _text(ui, draw, "Below the range: coin.", (240, 560), 40, ui.CYAN)
+
+
+def _plates(ui, draw, wheels: bool) -> None:
+    draw.rounded_rectangle([240, 280, 1100, 680], 16, outline=ui.CYAN, width=6)
+    _text(ui, draw, "Practice screen", (320, 360), 40, ui.WHITE)
+    _text(ui, draw, "Pretend money", (320, 460), 48, ui.CYAN)
+    if wheels:
+        draw.rounded_rectangle([1200, 360, 1700, 560], 12, outline=ui.CYAN, width=4)
+        _text(ui, draw, "Learner", (1280, 400), 40, ui.WHITE)
+        _text(ui, draw, "plates", (1280, 460), 40, ui.WHITE)
+
+
+def _notebook_lines(ui, draw, stage: int) -> None:
+    lines = (
+        "Paper practice comes first.",
+        "A written test on paper.",
+        "Then a notebook.",
+        "Secrets stay off it.",
+        "Nobody from this course will ask.",
+        "A practice sketch is not a live plan.",
+    )
+    y = 240
+    for line in lines[: max(1, stage)]:
+        draw.rounded_rectangle([200, y, 1680, y + 72], 10, outline=ui.CYAN, width=3)
+        _text(ui, draw, line, (240, y + 16), 32, ui.WHITE)
+        y += 82
+
+
+def _bring(ui, draw, more: bool) -> None:
+    _text(ui, draw, "What you need", (240, 280), 56, ui.WHITE)
+    if more:
+        _text(ui, draw, "Bring the range.", (240, 400), 40, ui.CYAN)
+        _text(ui, draw, "Bring the gaps.", (240, 480), 40, ui.CYAN)
+        _text(ui, draw, "Bring the stop rule.", (240, 560), 40, ui.CYAN)
+
+
+def _touch(ui, draw, later: bool) -> None:
+    draw.line([(240, 460), (1500, 460)], fill=ui.CYAN, width=4)
+    draw.ellipse([700, 430, 760, 490], outline=ui.WHITE, width=4)
+    _text(ui, draw, "A touch.", (800, 360), 40, ui.WHITE)
+    if later:
+        _text(ui, draw, "A touch is not a result.", (240, 560), 40, ui.CYAN)
+
+
+def _spoken_gap(ui, draw, now: float) -> None:
+    ui._example_pill(draw, 240, 270)
+    y = 360
+    lines = ["30,331"]
+    if now >= 142.0:
+        lines.append("24,930")
+    if now >= 145.0:
+        lines.append("30,331  -  24,930  =  5,401")
+    if now >= 149.7:
+        lines.append("5,401 divided by 6")
+    if now >= 151.0:
+        lines.append("about 900")
+    if now >= 157.0:
+        lines.append("Six gaps, not seven lines.")
+    if now >= 162.3:
+        lines.append("Middle  27,630")
+    for line in lines[-4:]:
+        _text(ui, draw, line, (240, y), 44, ui.WHITE)
+        y += 64
+
+
+def _bounce(ui, draw) -> None:
+    draw.line([(240, 300), (1500, 300)], fill=ui.CYAN, width=4)
+    draw.line([(240, 560), (1500, 560)], fill=ui.CYAN, width=4)
+    draw.line([(300, 480), (600, 360), (900, 500), (1200, 380)], fill=ui.WHITE, width=4)
+    _text(ui, draw, "A bounce is not a result.", (300, 620), 40, ui.WHITE)
+
+
+def _switch_off(ui, draw, off: bool) -> None:
+    draw.rounded_rectangle([560, 360, 1360, 520], 40, outline=ui.CYAN, width=6)
+    knob = 620 if off else 1100
+    draw.ellipse([knob, 390, knob + 100, 490], outline=ui.WHITE, width=6)
+    _text(ui, draw, "Withdrawal", (700, 280), 48, ui.WHITE)
+    _text(ui, draw, "Off" if off else "The key can place trades.", (700, 560), 40, ui.CYAN)
+
+
+def _past_top(ui, draw, stage: int) -> None:
+    draw.line([(240, 420), (1500, 420)], fill=ui.CYAN, width=4)
+    _text(ui, draw, "Top of the range  30,331", (240, 360), 32, ui.CYAN)
+    if stage >= 2:
+        draw.ellipse([900, 280, 970, 350], fill=ui.WHITE)
+        _text(ui, draw, "Close  33,086", (1000, 280), 40, ui.WHITE)
+    if stage >= 3:
+        _text(ui, draw, "The next close was still above.", (240, 500), 36, ui.CYAN)
+        draw.polygon([(240, 560), (240, 680), (360, 620)], outline=ui.CYAN)
+        _text(ui, draw, "Stop confirmed", (400, 600), 32, ui.WHITE)
+    ui._example_pill(draw, 240, 680)
+
+
+def _gross(ui, draw, times: bool) -> None:
+    ui._example_pill(draw, 240, 280)
+    _text(ui, draw, "27,630 - 26,730 = 900", (240, 380), 48, ui.WHITE)
+    if times:
+        _text(ui, draw, "900 × 0.01 = 9", (240, 480), 48, ui.CYAN)
+        _text(ui, draw, "Gross on that one pair.", (240, 580), 36, ui.WHITE)
+
+
+def _touches(ui, draw, zero: bool) -> None:
+    draw.line([(300, 460), (1500, 460)], fill=ui.CYAN, width=4)
+    for index in range(10):
+        x = 360 + index * 100
+        draw.line([(x, 430), (x, 490)], fill=ui.WHITE, width=4)
+    _text(ui, draw, "Ten touches.", (300, 320), 40, ui.WHITE)
+    if zero:
+        _text(ui, draw, "0 fills.", (300, 540), 56, ui.CYAN)
+
+
+def _three_each(ui, draw, stage: int) -> None:
+    draw.line([(240, 460), (900, 460)], fill=ui.WHITE, width=4)
+    _text(ui, draw, "Middle  27,630", (960, 430), 32, ui.WHITE)
+    if stage >= 1:
+        for index, price in enumerate(("26,730", "25,830", "24,930")):
+            y = 500 + index * 50
+            draw.line([(240, y), (700, y)], fill=ui.CYAN, width=3)
+            _text(ui, draw, "Buy  " + price, (740, y - 16), 28, ui.CYAN)
+    if stage >= 2:
+        for index, price in enumerate(("28,531", "29,431", "30,331")):
+            y = 400 - index * 50
+            draw.line([(240, y), (700, y)], fill=ui.CYAN, width=3)
+            _text(ui, draw, "Sell  " + price, (740, y - 16), 28, ui.WHITE)
+    if stage >= 3:
+        _text(ui, draw, "One stop sentence.", (240, 680), 32, ui.CYAN)
+    ui._example_pill(draw, 1400, 280)
+
+
+def _no_order(ui, draw, example: bool) -> None:
+    draw.rounded_rectangle([480, 300, 1440, 620], 16, outline=ui.CYAN, width=4)
+    draw.line([(560, 360), (1360, 560)], fill=ui.CYAN, width=8)
+    draw.line([(1360, 360), (560, 560)], fill=ui.CYAN, width=8)
+    _text(ui, draw, "No order is sent.", (620, 640), 40, ui.WHITE)
+    if example:
+        ui._example_pill(draw, 240, 300)
+        _text(ui, draw, "Write it on the page.", (240, 380), 32, ui.CYAN)
+
+
 WINDOWS = (
     ("bp-01-introduction", 0, 6, "roadmap", "Lesson one is the introduction."),
     ("bp-01-introduction", 6, 17, "warn", "This lesson is education only."),
