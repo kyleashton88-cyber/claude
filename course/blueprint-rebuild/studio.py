@@ -5512,6 +5512,8 @@ def render(
         sys.path.insert(0, here)
     import image_gate
     image_gate.require(sid, pass_list)
+    import teach
+    teach.screen_lint()
     shots = plan(sid)
     if excerpt_seconds:
         shots = _excerpt(shots, excerpt_seconds)

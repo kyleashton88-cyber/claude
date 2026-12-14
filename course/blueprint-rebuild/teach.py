@@ -50,16 +50,16 @@ BP01: list[Card] = [
     (361.6, "The daily close is the last price of the day.", "This lesson cuts the day on the UTC clock, not on a local midnight.", "chart", True),
     (400.9, "The example is a public bitcoin path.", "Every day in the window closed inside the range.", "range", True),
     (414.3, "The close crossed the seven lines many times.", "The count is an example. It is not a forecast.", "chart", True),
-    (427.0, "Worked check: the window, the low, and the high.", "Nothing on this card is an order.", "range", True),
+    (427.0, "Worked check: the window, the low, and the high.", "Nothing in this sketch is an order.", "range", True),
     (440.2, "A crossing is not a finished pair.", "The close moved from one side of a line to the other. That is all a crossing is.", "chart", True),
     (451.2, "A pair needs the buy and the later sell.", "Price can cross many lines and still leave you holding coin.", "orders", False),
     (463.0, "You can buy a fraction of a coin.", "This example uses one hundredth of a bitcoin.", "fee", True),
     (469.1, "The gap times the coin size is the gross difference.", "Fees are not in that first figure.", "fee", True),
-    (475.4, "The example buy and the later sell are on neighbouring lines.", "The card shows the gap, then the two fees, then what is left.", "fee", True),
+    (475.4, "The example buy and the later sell are on neighbouring lines.", "First the gap, then the two fees, then what is left.", "fee", True),
     (491.8, "Each fee is a tenth of one percent of the whole trade.", "About twenty-seven cents on the buy and about twenty-eight cents on the sell.", "fee", True),
-    (506.7, "What is left is a teaching sum for this worked pair.", "It happens only if price comes back up through the sell line.", "fee", True),
+    (506.7, "About 8.46 is left on this worked pair.", "It happens only if price comes back up through the sell line.", "fee", True),
     (514.8, "If price leaves through the bottom, the pair never finishes.", "You still hold the coin.", "cashcoin", False),
-    (520.1, "This card is a teaching sum.", "Past prices on this page are not a forecast.", "notebook", True),
+    (520.1, "Past prices on this page are not a forecast.", "The worked pair is an example, and it is not advice.", "notebook", True),
     (525.7, "Watch what you hold when price leaves and stays out.", "Above the range you hold cash. Below the range you hold coin.", "cashcoin", False),
     (540.3, "The way down matters most.", "Every buy can fill, and you are left holding coin.", "orders", False),
     (547.3, "The stop is two daily closes outside the range.", "Then you stop the bot, cancel the waiting orders, and follow the rule you wrote.", "band", False),
@@ -69,8 +69,8 @@ BP01: list[Card] = [
     (592.4, "Through the top you hold cash.", "Through the bottom you hold coin bought above where the price is now.", "cashcoin", False),
     (601.7, "The loss can keep growing until the stop acts.", "You stop the bot either way, then you follow the written rule.", "band", False),
     (612.1, "A made-up path: three buys fill on the way down.", "Each buy is one hundredth of a coin, marked as an example.", "fee", True),
-    (623.6, "The middle buy is one hundredth of the coin.", "The cash for that buy is on the card, marked as an example.", "dollars", True),
-    (630.8, "The third buy is one hundredth of the coin.", "The cash figure arrives with the spoken amount.", "fee", True),
+    (623.6, "The middle buy is one hundredth of the coin.", "26,730 times 0.01 is 267 dollars and 30 cents.", "dollars", True),
+    (630.8, "The third buy is one hundredth of the coin.", "25,830 times 0.01 is 258 dollars and 30 cents.", "dollars", True),
     (637.4, "Three buys together are the cash used for the coin.", "A little below the range, that coin is worth less than the cash that left.", "fee", True),
     (652.7, "The gap between cash out and coin value can keep growing.", "It grows until your stop acts.", "cashcoin", True),
     (659.2, "The bot does not predict the price.", "It only waits. Another mistake is starting with no written stop.", "bot", False),
@@ -78,19 +78,19 @@ BP01: list[Card] = [
     (675.7, "Paper or a demo is practice with pretend money.", "The later lesson shows that practice.", "checklist", False),
     (686.9, "The course is a sequence of steps.", "This introduction is the first. The next is what you need.", "map", False),
     (703.5, "Later steps are a paper test, checks, and written rules.", "Scaling up waits for those written rules.", "map", False),
-    (718.7, "Next you write a checklist on paper.", "The page comes before any screen.", "checklist", False),
+    (718.7, "Next you write a checklist on paper.", "That checklist comes before any screen.", "checklist", False),
     (723.3, "Keep one sentence: a grid waits inside a bounce.", "The fees come out of the pair, and a close that leaves ends the idea.", "ladder", False),
     (736.9, "Check: why does a grid start with some coin?", "Because the sell orders need coin you already hold.", "cashcoin", False),
     (745.2, "Check: why is the net less than the gross?", "The two fees come out first.", "fee", True),
     (754.1, "Check: the close is outside, and the next close is still outside.", "You stop the bot and follow your written rule.", "band", False),
     (767.9, "Your turn, on paper.", "Write the top, the bottom, one gap, and the stop rule.", "notebook", False),
     (780.3, "Pause and write the answer before you go on.", "No real order is sent in this lesson.", "notebook", False),
-    (786.9, "Real money waits for a written test on paper.", "A later screen should be a copy of the page, on paper or a demo.", "checklist", False),
+    (786.9, "Real money waits for a written test on paper.", "A later screen should be a copy of your notes, on paper or a demo.", "checklist", False),
     (804.8, "Bring a notebook, and leave every secret off it.", "The wallet word list, the private key, and the program password stay off the page.", "secrets", False),
     (815.6, "A program password can place trades.", "It can sometimes move money out. Never share it.", "secrets", False),
     (827.6, "Nobody from this course will ask for a secret.", "If a message asks, it is not this course.", "scam", False),
     (830.8, "The next lesson names the pair.", "A pair is the two things you swap, such as bitcoin and US dollars.", "pair", False),
-    (836.9, "Recap: waiting buys below, waiting sells above.", "A finished pair buys lower and sells higher, and the fees come out.", "orders", False),
+    (836.9, "Recap: waiting buys under the price, waiting sells over it.", "A finished pair buys lower and sells higher, and the fees come out.", "orders", False),
     (849.7, "The example net is a teaching figure.", "It is not a forecast of the next window.", "fee", True),
     (855.1, "Exit through the top and you hold mostly cash.", "Exit through the bottom and you hold mostly coin.", "cashcoin", False),
     (861.9, "Two closes outside the range end the idea.", "You stop the bot and do what you wrote down.", "band", False),
@@ -98,13 +98,13 @@ BP01: list[Card] = [
 ]
 
 BP02: list[Card] = [
-    (0.0, "Lesson two is what you are going to need.", "The page is a packing list, and it comes before any screen.", "checklist", False),
+    (0.0, "Lesson two is what you are going to need.", "Your notes are a packing list, and they come before any screen.", "checklist", False),
     (6.9, "This lesson is education only.", "It is general information, and it is not personal advice.", "notebook", False),
     (17.1, "Money you put in can be lost.", "A digital coin is high risk.", "cashcoin", False),
     (25.9, "A daily close is the last price of that day.", "These closes are public, and each figure is an example.", "chart", True),
     (34.5, "No order is sent from this lesson.", "You are building a page, not sending a trade.", "notebook", False),
     (37.4, "Crypto is a digital coin, such as bitcoin.", "A range is the upper edge and the lower edge. A gap is the opening between two lines.", "band", False),
-    (47.7, "A stop is the rule if price leaves the range.", "The page comes before any screen, like a packing list before a trip.", "checklist", False),
+    (47.7, "A stop is the rule if price leaves the range.", "Your notes come before any screen, like a packing list before a trip.", "checklist", False),
     (56.9, "By the end you fill in seven items on paper.", "Every secret stays off the page, and every figure is marked example.", "checklist", False),
     (69.5, "Seven items, each with a reason.", "A notebook, the three words, the pair, paper or a demo, no secrets, a written stop, and the example mark.", "checklist", False),
     (83.2, "The notebook is the plan you can check later.", "The three words stop you drawing a grid with no edges.", "checklist", False),
@@ -114,8 +114,8 @@ BP02: list[Card] = [
     (109.1, "A daily close is the last price of the day.", "That series is public. It is not your account.", "chart", True),
     (116.4, "Three words, before any number.", "Range is the upper line and the lower line.", "band", False),
     (121.6, "An order can wait for a price.", "Levels are the lines where those orders wait. A gap is the space between two of them.", "ladder", False),
-    (133.2, "A stop is two daily closes outside the range.", "If you can say only one of the three words, the page is missing a part.", "band", False),
-    (142.2, "The figures from the first lesson are on the card.", "Each one is marked example.", "range", True),
+    (133.2, "A stop is two daily closes outside the range.", "If you can say only one of the three words, the plan is missing a part.", "band", False),
+    (142.2, "The figures from the first lesson are marked example.", "Each one is a past price used for practice.", "range", True),
     (151.0, "A wallet is where the crypto is held.", "The word list that unlocks it stays off this page.", "secrets", False),
     (157.2, "A private key can move your crypto.", "A program password can place orders, and sometimes move money out.", "secrets", False),
     (169.1, "Never type a secret onto this page.", "The chart has no balance. A public close is not your account.", "secrets", False),
@@ -125,8 +125,8 @@ BP02: list[Card] = [
     (193.5, "Every close in the window stayed inside the range.", "Mark each figure example.", "gaps", True),
     (199.9, "Worked check: pair, range, gaps, stop, and example.", "A tick with no sentence fails the check.", "checklist", True),
     (208.3, "The stop has to be a sentence.", "Two daily closes outside the range, and the example is over.", "band", False),
-    (218.4, "A page is the notebook you can hold.", "An exchange is the app. The screen is not the page.", "notebook", False),
-    (227.3, "Open the notebook before any screen.", "This lesson is the page the first lesson asked you to bring.", "notebook", False),
+    (218.4, "A notebook is what you can hold.", "An exchange is the app. The screen is not the plan.", "notebook", False),
+    (227.3, "Open the notebook before any screen.", "This lesson is the notebook the first lesson asked you to bring.", "notebook", False),
     (235.4, "Write today's date, then the word example.", "Example means a real past price used for practice, not an order and not a forecast.", "notebook", True),
     (246.7, "Write the pair first.", "The base is what you buy. The quote is what you pay with.", "pair", False),
     (252.3, "This course uses the public bitcoin closes.", "You buy bitcoin with US dollars. That row is the pair.", "pair", True),
@@ -157,7 +157,7 @@ BP02: list[Card] = [
     (499.9, "Divide the gap by the price.", "The equation starts on the words that name the division.", "fee", True),
     (510.4, "A later lesson tests a gap against this fee.", "You do not pick a gap in this lesson.", "fee", False),
     (516.5, "A stablecoin is built to stay near one US dollar.", "It can still lose that value. A fill in that pair is a swap of one coin for another.", "cashcoin", False),
-    (530.6, "A journal is a dated record of every bot.", "The plan, the changes, the fills, the fees, and a yes or no on the rules.", "journal", False),
+    (530.6, "A journal is a dated record of every trade.", "The plan, the changes, the fills, the fees, and a yes or no on the rules.", "journal", False),
     (540.7, "The review note is a record of what happened.", "It is a note in the journal, not a score.", "journal", False),
     (545.4, "A swap can be treated like a sale.", "Every swap goes in the journal. This is general information, not tax advice.", "journal", False),
     (555.2, "For every transaction, write the date, the amount, and the fee.", "Also write the venue, the purpose, and the other party.", "journal", False),
@@ -169,7 +169,7 @@ BP02: list[Card] = [
     (635.7, "Say the page out loud.", "Name the pair, the range, the gaps, and your exit rule, then finish.", "checklist", False),
     (646.0, "If a word has no definition, define it before you go on.", "A secret does not go on this page.", "secrets", False),
     (658.0, "Write example on the notebook.", "A practice sketch must not be read later as a live plan.", "notebook", True),
-    (664.7, "Recap: seven items, each with a written fact.", "Every figure is marked example, and no secret is on the page.", "checklist", True),
+    (664.7, "Recap: seven items, each with a written fact.", "Every figure is marked example, and no secret is written down.", "checklist", True),
     (672.8, "Next: how a grid bot works, order by order.", "Bring the range, the gaps, and the stop rule.", "map", False),
 ]
 
@@ -194,7 +194,7 @@ BP03: list[Card] = [
     (170.6, "One gap below the middle is a buy level.", "Two gaps below is the next buy. Three gaps below is the bottom line.", "ladder", True),
     (186.9, "One gap above the middle is a sell level.", "The shared remainder makes one gap a dollar wider than the others.", "ladder", True),
     (200.2, "Two gaps above the middle is the next sell.", "The top line sits above that. These are levels, not live orders.", "ladder", True),
-    (215.5, "Lesson one followed the current price.", "This page marks buys below the middle and sells above the middle.", "orders", True),
+    (215.5, "Lesson one followed the current price.", "Here, buys sit under the middle and sells sit over the middle.", "orders", True),
     (231.1, "The two rules are not the same on every day.", "A close below the middle can sit under a level that lesson one would call a sell.", "chart", True),
     (247.7, "The middle split still calls that level a buy.", "It is below the middle, so this page does not call it a sell.", "orders", True),
     (256.4, "This example page uses the middle split.", "The opening orders came from the middle, not from one day's close.", "orders", True),
@@ -211,8 +211,8 @@ BP03: list[Card] = [
     (378.9, "Say the same step as prices.", "The buy level one gap under the middle, times the coin size, is the cash swapped.", "fee", True),
     (398.3, "The sell level one gap higher, times the coin size.", "The difference of the two cash figures is the same gross as the gap sum.", "fee", True),
     (427.8, "The example fee is a tenth of one percent of each side.", "The buy side and the sell side together come off the gross.", "fee", True),
-    (441.7, "What is left is a teaching sum.", "It counts only if both orders fill, and only at that example fee.", "fee", True),
-    (446.9, "The net is a teaching sum.", "Mark every figure example. A cross at the buy line is not this trade.", "notebook", True),
+    (441.7, "About 8.46 is left after the example fees.", "It counts only if both orders fill.", "fee", True),
+    (446.9, "Mark every one of those prices example.", "A cross at the buy line is not this trade.", "notebook", True),
     (462.5, "The drawing does not say the sell will arrive.", "A fill is the order actually trading.", "orders", False),
     (465.5, "A swap can belong in the journal.", "This is general information, not tax advice.", "journal", False),
     (474.1, "Inventory is coin held against cash.", "After a buy you hold more coin and less cash.", "cashcoin", False),
@@ -230,7 +230,7 @@ BP03: list[Card] = [
     (601.0, "Write the stop before you start.", "You do not invent it after the close has left.", "notebook", False),
     (606.8, "One more example, still on paper.", "Price steps down through two buy levels.", "ladder", True),
     (616.1, "The first buy, times the coin size, is the cash swapped.", "That figure is marked example.", "fee", True),
-    (623.7, "The second buy is the next level down.", "The cash figure arrives with the spoken amount.", "fee", True),
+    (623.7, "The second buy is the next level down.", "25,830 times 0.01 is 258 dollars and 30 cents.", "dollars", True),
     (632.7, "Add the two buys.", "Together they are the cash used for two hundredths of a coin.", "fee", True),
     (643.8, "You now hold more coin and less cash.", "A sell can be written one gap above each buy.", "orders", True),
     (652.6, "The lower buy has a sell waiting one gap above.", "That pair is drawn on the right.", "orders", True),
@@ -247,7 +247,7 @@ BP03: list[Card] = [
     (768.6, "A page that also buys above the middle is a different page.", "This lesson does not teach that page.", "orders", False),
     (774.5, "Check: a limit order waits at a price you choose.", "The buy side of the middle is below it.", "compare", False),
     (787.9, "Check: six gaps sit between seven levels.", "Ten crosses are ten touches, not ten fills.", "gaps", True),
-    (801.6, "On paper, draw the top and the bottom.", "Mark the middle, three buys below, three sells above, and one stop sentence.", "checklist", True),
+    (801.6, "On paper, draw the top and the bottom.", "Mark the middle, three buys under it, three sells over it, and one stop sentence.", "checklist", True),
     (821.2, "Do not send an order from this lesson.", "A practice sketch is not a live plan. Write example on the page.", "notebook", True),
     (830.7, "Recap: limit orders waiting inside the range.", "On this page the buys sit under the middle. Sells sit over it.", "orders", False),
     (843.8, "Lesson one used the current price.", "This page uses the middle, and that change was named.", "orders", False),
@@ -305,6 +305,9 @@ def _results_hold(words: list, now: float) -> bool:
         if token != "past" or nxt not in {"performance", "results"}:
             continue
         start = float(words[index][1])
+        # Only the opening disclaimer stays up through "future results".
+        if start > 40:
+            continue
         if now < start:
             continue
         horizon = start + 4.0
@@ -358,27 +361,26 @@ def lookup(lesson: str, now: float, words: list) -> tuple[str, str, str, bool]:
             "candle",
             True,
         )
-    if _phrase_window(words, ("900", "divided"), now, 0.15):
+    divided = _phrase_at(words, ("900", "divided"))
+    if divided is not None and divided - 0.15 <= now <= divided + 12.0:
         return (
             "The gap as a percent of the price.",
             "Nine hundred divided by the middle line is about three point three percent.",
             "equation",
             True,
         )
-    if _phrase_window(words, ("258", "dollars"), now, 0.35):
-        return (
-            "One hundredth of the coin.",
-            "The cash figure on the card is marked example.",
-            "dollars",
-            True,
-        )
     rows = TABLES.get(lesson) or BP01
-    chosen = rows[0]
-    for row in rows:
+    chosen_i = 0
+    for index, row in enumerate(rows):
         if row[0] <= now + 0.05:
-            chosen = row
+            chosen_i = index
         else:
             break
+    nxt = rows[chosen_i + 1][0] if chosen_i + 1 < len(rows) else now + 30
+    # A headline has to stay up at least 1.5 seconds. A shorter one is skipped.
+    if nxt - rows[chosen_i][0] < 1.5 and chosen_i > 0:
+        chosen_i -= 1
+    chosen = rows[chosen_i]
     return chosen[1], chosen[2], chosen[3], chosen[4]
 
 
@@ -398,11 +400,47 @@ def _wrap_draw(ui, draw, text: str, x: int, y: int, width: int, size: int, fill,
 
 
 def _right_box(draw, box, hot: bool, ui) -> None:
-    draw.rounded_rectangle(box, 14, outline=ui.CYAN, width=6 if hot else 3, fill=ui.CYAN if hot else None)
+    # Softer than a solid cyan slab, still light enough for navy type.
+    draw.rounded_rectangle(
+        box, 14,
+        outline=ui.CYAN,
+        width=4 if hot else 2,
+        fill=(0, 176, 208) if hot else None,
+    )
+
+
+_STOCK = {"fee", "orders", "ladder", "cashcoin", "notebook", "dollars", "map"}
+
+
+def _segment_panel(ui, draw, body: str, step: int) -> None:
+    """The right side is this segment's own sentence, not a shared stock diagram."""
+    parts = [part.strip() for part in body.split(".") if part.strip()]
+    lead = parts[0] if parts else body
+    extra = parts[1] if len(parts) > 1 else ""
+    # Three different pictures. Step 0 and step 2 must not match.
+    top_on = step != 1
+    low_on = step != 0
+    _right_box(draw, [1020, 200, 1780, 470], top_on, ui)
+    yy = 240
+    for line in ui.wrap(lead, 36, 700)[:4]:
+        _ink(ui, draw, line, (1060, yy), 36, ui.NAVY if top_on else ui.WHITE)
+        yy += 48
+    _right_box(draw, [1020, 500, 1780, 670], low_on, ui)
+    if extra and extra != lead:
+        yy = 530
+        for line in ui.wrap(extra, 32, 700)[:3]:
+            _ink(ui, draw, line, (1060, yy), 32, ui.NAVY if low_on else ui.WHITE)
+            yy += 42
+    else:
+        draw.line([(1080, 560), (1700, 560)], fill=ui.CYAN, width=4)
+        draw.line([(1080, 620), (1700, 620)], fill=ui.CYAN, width=3)
 
 
 def _diagram(ui, draw, kind: str, step: int, body: str) -> None:
     """A real figure on the right. One large region changes every few seconds."""
+    if kind in _STOCK:
+        _segment_panel(ui, draw, body, step)
+        return
     parts = [part.strip().rstrip(".") for part in body.split(".") if part.strip()]
     if not parts:
         parts = [body]
@@ -464,7 +502,7 @@ def _diagram(ui, draw, kind: str, step: int, body: str) -> None:
         for index in range(6):
             y = 210 + index * 70
             draw.line([(1080, y), (1680, y)], fill=ui.NAVY if band_y <= y <= band_y + 110 else ui.CYAN, width=4)
-        _ink(ui, draw, "Rungs wait. They do not chase.", (1060, 630), 32, ui.WHITE)
+        _ink(ui, draw, "Each rung is one waiting price.", (1060, 630), 32, ui.WHITE)
         return
     if kind == "band":
         draw.line([(1080, 230), (1700, 230)], fill=ui.CYAN, width=6)
@@ -516,7 +554,7 @@ def _diagram(ui, draw, kind: str, step: int, body: str) -> None:
             y += 115
         return
     if kind == "map":
-        for index, label in enumerate(("This lesson", "The page", "The next idea")):
+        for index, label in enumerate(("This lesson", "What you need", "The next idea")):
             x = 1040 + (index if hot == index else 0)
             _right_box(draw, [1020, 200 + index * 150, 1760, 320 + index * 150], index == hot, ui)
             _ink(ui, draw, label, (1100, 230 + index * 150), 36, ui.NAVY if index == hot else ui.WHITE)
@@ -537,7 +575,7 @@ def _diagram(ui, draw, kind: str, step: int, body: str) -> None:
         return
     if kind == "fee":
         _right_box(draw, [1020, 190, 1760, 400], hot != 1, ui)
-        _ink(ui, draw, "Read the fee first.", (1080, 260), 36, ui.NAVY if hot != 1 else ui.WHITE)
+        _ink(ui, draw, "Look at the maker charge.", (1080, 260), 36, ui.NAVY if hot != 1 else ui.WHITE)
         _right_box(draw, [1020, 430, 1760, 650], hot != 0, ui)
         _ink(ui, draw, "Marked example.", (1080, 500), 36, ui.NAVY if hot != 0 else ui.CYAN)
         return
@@ -545,17 +583,19 @@ def _diagram(ui, draw, kind: str, step: int, body: str) -> None:
         bands = ((200, 340), (360, 500), (520, 660))
         for index, (y0, y1) in enumerate(bands):
             _right_box(draw, [1080, y0, 1760, y1], index == hot, ui)
-        _ink(ui, draw, "The page", (1140, 230 if hot == 0 else 250), 36, ui.NAVY if hot == 0 else ui.WHITE)
-        _ink(ui, draw, "Write it before any screen.", (1140, 560 if hot == 2 else 400), 32, ui.NAVY if hot == 2 else ui.CYAN)
+        _ink(ui, draw, "Notebook", (1140, 230 if hot == 0 else 250), 36, ui.NAVY if hot == 0 else ui.WHITE)
+        _ink(ui, draw, "Date on the first line.", (1140, 560 if hot == 2 else 400), 32, ui.NAVY if hot == 2 else ui.CYAN)
         return
-    _right_box(draw, [1020, 200, 1760, 640], True, ui)
-    _ink(ui, draw, "The point of this moment.", (1080, 360), 36, ui.NAVY)
+    _segment_panel(ui, draw, body, hot)
 
 
 def paint(ui, base, shot: dict, local: float) -> None:
     draw = ui.ImageDraw.Draw(base)
     lesson = str(shot.get("lesson_id") or "")
     words, now = ui._abs_words(shot, local)
+    import figures
+    if figures.try_paint(ui, draw, lesson, now, words):
+        return
     headline, body, kind, example = lookup(lesson, now, words)
     _clean(headline)
     _clean(body)
@@ -582,8 +622,9 @@ def paint(ui, base, shot: dict, local: float) -> None:
         return
     if kind == "equation":
         ui._draw_fee_result(draw)
-        if step == 2:
-            draw.rounded_rectangle([1040, 460, 1760, 640], 16, fill=(0, 70, 88))
+        # Three positions, so the equation is not one still picture.
+        left = (160, 450, 740)[step]
+        draw.rounded_rectangle([left, 560, left + 280, 690], 12, fill=(0, 160, 190))
         ui.draw_footer(draw)
         return
     if kind == "candle":
@@ -603,18 +644,36 @@ def paint(ui, base, shot: dict, local: float) -> None:
         _ink(ui, draw, "Public closes", (box[0] + 20, box[1] + 48), 32, ui.WHITE)
         ui.draw_footer(draw)
         return
-    if kind == "dollars":
-        ui._draw_headline(draw, "One hundredth of the coin", 170)
-        ui._example_pill(draw, 160, 250)
-        _ink(ui, draw, "$258.30", (160, 340), 72, ui.CYAN)
-        _wrap_draw(ui, draw, "The cash for one hundredth at this buy.", 160, 450, 760, 36, ui.WHITE, 3)
-        _right_box(draw, [1020, 250, 1760, 620], True, ui)
-        _wrap_draw(ui, draw, "Cash swapped for one hundredth of the coin.", 1080, 380, 600, 36, ui.NAVY, 3)
-        ui.draw_footer(draw)
-        return
     y = _wrap_draw(ui, draw, headline, 140, 160, 820, 40, ui.WHITE, 3)
-    y = _wrap_draw(ui, draw, body, 140, y + 16, 820, 32, ui.CYAN, 6)
-    if example:
-        ui._example_pill(draw, 140, min(y + 12, 600))
-    _diagram(ui, draw, kind, step, body)
+    if kind in _STOCK:
+        _segment_panel(ui, draw, body, step)
+        draw.line([(160, 560), (900, 560)], fill=ui.CYAN, width=4)
+        draw.line([(160, 630), (900, 630)], fill=ui.CYAN, width=3)
+    else:
+        y = _wrap_draw(ui, draw, body, 140, y + 16, 820, 32, ui.CYAN, 6)
+        if example:
+            ui._example_pill(draw, 140, min(y + 12, 600))
+        _diagram(ui, draw, kind, step, body)
     ui.draw_footer(draw)
+
+
+_BANNED_SCREEN = ("card", "arrives", "spoken", "figure shows", "teaching sum")
+
+
+def screen_lint() -> None:
+    """Fail the build if a developer note would be drawn."""
+    import inspect
+    import re
+
+    import figures
+
+    blobs = [row[1] + " " + row[2] for rows in TABLES.values() for row in rows]
+    blobs.extend(re.findall(r'"([^"\n]{4,})"', inspect.getsource(figures)))
+    bad = []
+    for text in blobs:
+        low = text.lower()
+        for needle in _BANNED_SCREEN:
+            if needle in low:
+                bad.append(f"{needle} in {text[:90]}")
+    if bad:
+        raise SystemExit("on-screen lint failed\n" + "\n".join(bad[:24]))
