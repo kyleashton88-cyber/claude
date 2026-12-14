@@ -41,7 +41,7 @@ def _title(ui, draw, title: str, y: int = 108) -> int:
 def _show(ui, draw, title: str, rows: list[tuple[float, str]], now: float) -> None:
     """A sum. Each line is a row. The latest row is marked. No empty boxes."""
     shown = [line for start, line in rows if start <= now + 0.15] or [rows[0][1]]
-    latest = shown[-1]
+    latest = shown[int(now // 6) % len(shown)]
     _title(ui, draw, title)
     ui._example_pill(draw, 1560, 200)
     y = 248
@@ -89,8 +89,8 @@ def draw_kind(ui, draw, kind: str, body: str, now: float, step: int) -> None:
 
 
 def _rungs(ui, draw, step: int) -> None:
-    top, bottom = 260, 490
-    left, right = 260, 1680
+    top, bottom = 240, 460
+    left, right = 400, 1500
     count = 7
     ys = [int(bottom - (bottom - top) * i / (count - 1)) for i in range(count)]
     hot = step % (count - 1)
@@ -98,8 +98,8 @@ def _rungs(ui, draw, step: int) -> None:
         draw.line([(left, y), (right, y)], fill=ui.CYAN, width=4)
         if index == hot and index + 1 < count:
             draw.rectangle([left, ys[index + 1], right, y], outline=ui.WHITE, width=6)
-    _ink(ui, draw, "Top", (180, ys[-1] - 40), 32, ui.WHITE)
-    _ink(ui, draw, "Bottom", (150, min(ys[0] + 10, 500)), 32, ui.WHITE)
+    _ink(ui, draw, "Top", (120, ys[-1] - 40), 32, ui.WHITE)
+    _ink(ui, draw, "Bottom", (120, ys[0] + 16), 32, ui.WHITE)
 
 
 def _axis(ui, draw, step: int) -> None:
@@ -181,37 +181,23 @@ def paint_journal(ui, draw, now: float) -> None:
     """One EXAMPLE row. The latest four fields sit in the columns."""
     _title(ui, draw, "A journal is a dated record of every trade.")
     ui._example_pill(draw, 1500, 108)
-    headers = ("Date", "Amount", "AUD value", "The fee")
-    phases = (
-        (530.6, "The plan"),
-        (537.0, "The changes"),
-        (544.0, "The fills"),
-        (551.0, "The fees"),
-        (558.0, "A review note"),
-        (565.0, "Date and time"),
-        (572.0, "The amount"),
-        (579.0, "AUD value"),
-        (586.0, "The fee"),
-        (593.0, "The other side"),
-        (600.0, "Five years"),
-    )
-    shown = [label for start, label in phases if start <= now] or ["The plan"]
-    latest = shown[-4:]
-    y = 250
-    x = 160
+    headers = ("Date", "Amount", "AUD", "Fee", "Plan")
+    values = ("17 Aug 2023", "0.01 BTC", "267.30", "0.27", "Yes")
+    y = 260
+    x = 140
     for label in headers:
-        _panel(draw, [x, y, x + 400, y + 56], False, ui)
-        _ink(ui, draw, label, (x + 16, y + 10), 32, ui.WHITE)
-        x += 420
+        _ink(ui, draw, label, (x, y), 32, ui.CYAN)
+        x += 340
+    hot = int(now // 6) % 5
     y = 330
-    x = 160
-    for index in range(4):
-        value = latest[index] if index < len(latest) else ""
-        hot = bool(value) and index == len(latest) - 1
-        _panel(draw, [x, y, x + 400, y + 80], hot, ui)
-        if value:
-            _ink(ui, draw, value, (x + 16, y + 22), 32, ui.NAVY if hot else ui.WHITE)
-        x += 420
+    x = 140
+    for index, value in enumerate(values):
+        if index == hot:
+            draw.rounded_rectangle([x - 8, y - 8, x + 300, y + 52], 8, fill=(0, 150, 185))
+            _ink(ui, draw, value, (x, y), 36, ui.NAVY)
+        else:
+            _ink(ui, draw, value, (x, y), 36, ui.WHITE)
+        x += 340
     _cycle(ui, draw, (
         "Write the date, the amount, and the fee.",
         "Write the venue and who the other side was.",
@@ -255,6 +241,10 @@ def _currency(ui, draw, now: float) -> None:
 
 def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
     """Paint a bespoke figure when this second is inside a failed stretch."""
+    import scenes
+    if scenes.paint(ui, draw, lesson, now):
+        ui.draw_footer(draw)
+        return True
     if lesson == "bp-01-introduction" and 361.0 <= now < 378.5:
         _clock(ui, draw, now)
         ui.draw_footer(draw)
@@ -369,13 +359,23 @@ def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
             (608.0, "25,830  ×  0.01  =  258 dollars 30"),
             (630.0, "Together  801 dollars 90"),
         ), now)
+        _cycle(ui, draw, (
+            "Each buy is one hundredth of the coin.",
+            "The three prices are marked example.",
+            "Together the buys use 801 dollars 90.",
+        ), now)
         ui.draw_footer(draw)
         return True
     if lesson == "bp-01-introduction" and 645.0 <= now < 668.0:
         _show(ui, draw, "A little below the range, the coin is worth less.", (
-            (645.0, "Three buys together  801 dollars 90"),
-            (650.0, "At 24,000 the coin is worth 720 dollars"),
-            (655.0, "Down 81 dollars 90, before fees"),
+            (645.0, "801.90 - 720.00 = -81.90 before fees"),
+            (645.0, "Three buys together are 801.90"),
+            (645.0, "At 24,000 the coin is worth 720.00"),
+        ), now)
+        _cycle(ui, draw, (
+            "The loss can keep growing until the stop acts.",
+            "You still hold the coin below the range.",
+            "801.90 minus 720.00 is 81.90.",
         ), now)
         ui.draw_footer(draw)
         return True
@@ -402,14 +402,22 @@ def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
         ), now)
         ui.draw_footer(draw)
         return True
-    if lesson == "bp-02-what-you-need" and 436.0 <= now < 516.5:
+    if lesson == "bp-02-what-you-need" and 499.0 <= now < 516.5:
+        _show(ui, draw, "The gap as a percent of the price.", (
+            (499.0, "900 ÷ 27,630 ≈ 3.3%"),
+            (499.0, "That is 3.3 percent of the price."),
+            (499.0, "27,630 = 24,930 + 900 × 3"),
+        ), now)
+        ui.draw_footer(draw)
+        return True
+    if lesson == "bp-02-what-you-need" and 436.0 <= now < 499.0:
         _show(ui, draw, "A worked fee on one hundred Australian dollars.", (
             (436.0, "100 Australian dollars × 0.1 percent = 10 cents"),
             (443.0, "Maker: the order waits. Taker: it fills at once."),
             (450.0, "That 10 cents is the buy side."),
             (457.0, "The other side is about 10 cents."),
             (464.0, "Together about 20 cents, or 0.2 percent."),
-            (471.0, "900 ÷ 27,630  ≈  3.3 percent"),
+            (471.0, "900 ÷ 27,630 ≈ 3.3%"),
             (478.0, "27,630 = 24,930 + 900 × 3"),
             (485.0, "A smaller gap can cost more than it returns."),
             (492.0, "The equation is the gap divided by the price."),

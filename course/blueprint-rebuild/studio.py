@@ -4694,11 +4694,12 @@ def _draw_six_gaps(draw: ImageDraw.ImageDraw, step: int = 0) -> None:
         if index:
             prev = int(bottom - (bottom - top) * (index - 1) / (len(levels) - 1))
             mid = (y + prev) // 2
-            if index - 1 == gap_no:
-                draw.text((right + 24, mid - 18), "This gap", font=font(32), fill=WHITE)
-            else:
-                draw.text((left + 24, mid - 18), "about 900", font=font(32), fill=CYAN)
-    _example_pill(draw, 1100, 148)
+            if index - 1 != gap_no:
+                draw.text((left + 24, mid - 18), "about 900", font=font(28), fill=CYAN)
+    draw.text((160, 520), "This gap", font=font(32), fill=WHITE)
+    draw.text((360, 520), "EXAMPLE  30,331 - 24,930 = 5,401", font=font(32), fill=WHITE)
+    draw.text((360, 568), "5,401 ÷ 6  ≈  900", font=font(32), fill=CYAN)
+    _example_pill(draw, 1500, 108)
 
 
 def _draw_fee_result(draw: ImageDraw.ImageDraw) -> None:
