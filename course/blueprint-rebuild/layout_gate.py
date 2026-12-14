@@ -71,6 +71,9 @@ class LayoutLog:
             if len(text.strip()) >= 3 and size < 28:
                 found.append(f"text under 28px: {text[:40]} at {size}px")
                 return found
+            if text and (box[2] > 1910 or box[0] < 20):
+                found.append(f"text past the frame: {text[:60]}")
+                return found
         for box, text, _size in self.texts:
             if text.upper() != "EXAMPLE":
                 continue

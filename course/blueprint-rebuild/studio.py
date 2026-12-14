@@ -4435,10 +4435,26 @@ def _closes() -> list[dict]:
     return json.loads(path.read_text())["range_2023"]
 
 
-def _draw_headline(draw: ImageDraw.ImageDraw, text: str, y: int = 188) -> None:
-    face = font(48)
-    shown = text if face.getlength(text) < 1500 else text[:42]
-    draw.text((140, y), shown, font=face, fill=WHITE)
+def _draw_headline(draw: ImageDraw.ImageDraw, text: str, y: int = 188) -> int:
+    """Wrap a headline. Never cut it off mid-word. Minimum 40px."""
+    if not text:
+        return y
+    width = 1640
+    size = 48
+    lines = wrap(text, size, width)
+    while size > 40 and len(lines) > 2:
+        size -= 2
+        lines = wrap(text, size, width)
+    size = max(size, 40)
+    lines = wrap(text, size, width)
+    face = font(size)
+    yy = y
+    for line in lines:
+        if face.getlength(line) > width + 2:
+            raise SystemExit(f"headline does not fit: {line}")
+        draw.text((140, yy), line, font=face, fill=WHITE)
+        yy += size + 8
+    return yy
 
 
 def _example_pill(draw: ImageDraw.ImageDraw, x: int, y: int) -> None:
@@ -4450,7 +4466,8 @@ def _example_pill(draw: ImageDraw.ImageDraw, x: int, y: int) -> None:
 
 
 def _draw_chart(draw: ImageDraw.ImageDraw, callout: str, show_cross: bool) -> None:
-    _draw_headline(draw, callout, 188)
+    if callout:
+        _draw_headline(draw, callout, 120)
     plot = (160, 490, 1480, 680)
     draw.rounded_rectangle(plot, 12, outline=CYAN, width=3)
     rows = _closes()
@@ -4464,8 +4481,8 @@ def _draw_chart(draw: ImageDraw.ImageDraw, callout: str, show_cross: bool) -> No
     top, bot = y_of(30331), y_of(24930)
     draw.line([(plot[0] + 24, top), (plot[2] - 150, top)], fill=CYAN, width=3)
     draw.line([(plot[0] + 24, bot), (plot[2] - 150, bot)], fill=CYAN, width=3)
-    draw.text((1500, top - 22), "30,331", font=font(40), fill=CYAN)
-    draw.text((1500, bot - 22), "24,930", font=font(40), fill=CYAN)
+    draw.text((1500, top + 8), "30,331", font=font(40), fill=CYAN)
+    draw.text((1500, bot + 8), "24,930", font=font(40), fill=CYAN)
     pts = []
     span = plot[2] - plot[0] - 190
     for index, row in enumerate(rows):
@@ -4473,8 +4490,7 @@ def _draw_chart(draw: ImageDraw.ImageDraw, callout: str, show_cross: bool) -> No
         pts.append((x, y_of(float(row["close"]))))
     if len(pts) > 1:
         draw.line(pts, fill=WHITE, width=3)
-    draw.text((1680, top - 24), "EXAMPLE", font=font(44), fill=CYAN)
-    draw.text((1680, bot - 24), "EXAMPLE", font=font(44), fill=CYAN)
+    _example_pill(draw, 160, 420)
     if show_cross:
         draw.text((160, 430), "28 crossings, not 28 results", font=font(40), fill=WHITE)
 
@@ -4621,7 +4637,7 @@ def _draw_disclaimer_card(draw: ImageDraw.ImageDraw, spark: bool) -> None:
 def _draw_range_card(draw: ImageDraw.ImageDraw, title: str = "A price line is not a result") -> None:
     """Full-frame range: the real path, both lines marked EXAMPLE."""
     if title:
-        draw.text((140, 155), title[:48], font=font(36), fill=WHITE)
+        _draw_headline(draw, title, 108)
     plot = (160, 250, 1500, 700)
     draw.rounded_rectangle(plot, 12, outline=CYAN, width=3)
     rows = _closes()
