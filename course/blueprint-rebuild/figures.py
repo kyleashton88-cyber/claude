@@ -207,20 +207,27 @@ def paint_journal(ui, draw, now: float) -> None:
     _title(ui, draw, "A journal is a dated record of every trade.")
     ui._example_pill(draw, 1500, 168)
     cells = (
-        (534.0, "Date", "17 Aug 2023"),
-        (541.0, "Pair", "BTC / USD"),
-        (548.0, "Range", "24,930-30,331"),
-        (555.0, "Gaps", "6"),
-        (562.0, "Stop", "Two closes"),
-        (569.0, "Fills", "0.01 BTC"),
-        (576.0, "Fee", "0.27"),
-        (583.0, "AUD", "267.30"),
-        (590.0, "Review", "A note"),
-        (597.0, "Rules", "Yes"),
-        (604.0, "Done", "The rule was followed."),
-        (609.0, "Page", "Five years of records."),
+        (532.50, "Record", "A dated page"),
+        (536.40, "Note", "What happened"),
+        (543.40, "Swap", "A fill goes in"),
+        (550.50, "Later", "Lesson 8 and 10"),
+        (555.30, "Each", "Buy, sell, swap"),
+        (574.14, "Plan", "The date"),
+        (575.25, "Date", "17 Aug 2023"),
+        (561.81, "Date", "17 Aug 2023"),
+        (562.90, "Amount", "0.01 BTC"),
+        (567.39, "Fee", "0.27"),
+        (575.81, "Pair", "BTC / USD"),
+        (576.37, "Range", "24,930-30,331"),
+        (576.93, "Gaps", "6"),
+        (578.96, "Stop", "Two closes"),
+        (581.32, "Fills", "0.01 BTC"),
+        (582.87, "AUD", "267.30"),
+        (585.36, "Review", "A note"),
+        (586.06, "Rules", "Yes"),
+        (599.93, "Years", "Five years"),
     )
-    shown = [(label, value) for start, label, value in cells if start <= now]
+    shown = [(label, value) for start, label, value in sorted(cells, key=lambda row: row[0]) if start <= now]
     if shown:
         label, value = shown[-1]
         # A different drawing for the field just named. Previous values stay listed.
@@ -242,12 +249,17 @@ def paint_journal(ui, draw, now: float) -> None:
             draw.line([(940, 470), (1080, 320)], fill=ui.CYAN, width=8)
         elif label == "Done":
             draw.ellipse([860, 300, 1080, 500], outline=ui.WHITE, width=6)
-        elif label == "Page":
+        elif label == "Page" or label == "Years":
             draw.rectangle([860, 280, 1080, 500], outline=ui.CYAN, width=4)
             draw.line([(860, 340), (1080, 340)], fill=ui.CYAN, width=3)
+        else:
+            shift = (ord(label[0]) % 5) * 36
+            draw.ellipse([820 + shift, 300, 1000 + shift, 480], outline=ui.WHITE, width=6)
     for index, (label, value) in enumerate(shown):
-        x = 180 if index < 6 else 980
-        y = 540 + (index % 6) * 30
+        col = index // 7
+        row = index % 7
+        x = 150 + col * 500
+        y = 540 + row * 28
         _ink(ui, draw, f"{label}  {value}", (x, y), 28, ui.WHITE)
 
 
@@ -425,6 +437,7 @@ def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
             (469.1, "900 × 0.01  =  9"),
             (475.4, "Buy 17 August 2023. Sell 29 August 2023."),
             (491.8, "Fee  0.1 percent of each trade."),
+            (492.5, "The two fees are about 54.4 cents."),
             (500.0, "About 27 cents and about 28 cents."),
             (506.7, "About 8.46 left, only if both fill."),
         ), now)

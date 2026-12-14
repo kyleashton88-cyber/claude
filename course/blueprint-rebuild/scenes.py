@@ -40,6 +40,9 @@ def _phase(now: float, start: float, n: int = 2) -> int:
 
 
 def paint(ui, draw, lesson: str, now: float) -> bool:
+    import holdbeats
+    if holdbeats.paint(ui, draw, lesson, now):
+        return True
     if _bespoke(ui, draw, lesson, now):
         return True
     for name, start, end, family, headline in WINDOWS:
@@ -359,6 +362,16 @@ def _bespoke(ui, draw, lesson: str, now: float) -> bool:
         _head(ui, draw, "This course uses two daily closes.")
         _outside(ui, draw, 3)
         return True
+    if lesson == "bp-01-introduction" and 669.0 <= now < 676.0:
+        _head(ui, draw, "This lesson does not forecast a result.")
+        draw.line([(300, 560), (520, 400), (760, 480), (1000, 320), (1240, 420)], fill=ui.WHITE, width=4)
+        draw.line([(980, 280), (1160, 460)], fill=ui.CYAN, width=6)
+        draw.line([(1160, 280), (980, 460)], fill=ui.CYAN, width=6)
+        return True
+    if lesson == "bp-03-what-is-a-grid-bot" and 731.0 <= now < 775.0:
+        _head(ui, draw, "Three finished pairs in this window.")
+        _three_pairs(ui, draw, _stage(now, (731.0, 740.0, 748.0)))
+        return True
     if lesson == "bp-01-introduction" and 676.0 <= now < 723.0:
         if now < 687.0:
             _head(ui, draw, "A practice screen uses pretend money.")
@@ -369,7 +382,7 @@ def _bespoke(ui, draw, lesson: str, now: float) -> bool:
         return True
     if lesson == "bp-01-introduction" and 754.0 <= now < 768.0:
         _head(ui, draw, "Check: the close is outside, and the next close is still outside.")
-        _outside(ui, draw, 2 if now < 761.0 else 3)
+        _outside(ui, draw, 2 if now < 761.0 else 3, up=True)
         return True
     if lesson == "bp-01-introduction" and 787.0 <= now < 831.0:
         _head(ui, draw, "Real money waits for a written test on paper.")
@@ -495,23 +508,32 @@ def _gap_sum(ui, draw, divided: bool) -> None:
         _text(ui, draw, "5,401 divided by 6 is about 900", (240, 480), 40, ui.CYAN)
 
 
-def _outside(ui, draw, stage: int) -> None:
+def _outside(ui, draw, stage: int, up: bool = False) -> None:
+    """Top line is 30,331. Bottom line is 24,930. The path does not cross a label."""
     draw.line([(240, 300), (1500, 300)], fill=ui.CYAN, width=4)
-    draw.line([(240, 460), (1500, 460)], fill=ui.WHITE, width=4)
-    _text(ui, draw, "Top of the range", (240, 250), 28, ui.CYAN)
-    _text(ui, draw, "Bottom", (1100, 250), 32, ui.WHITE)
-    _text(ui, draw, "24,930", (240, 620), 36, ui.WHITE)
-    if stage >= 1:
-        draw.line([(400, 340), (700, 520), (1000, 560)], fill=ui.WHITE, width=4)
-        draw.ellipse([680, 500, 740, 560], outline=ui.WHITE, width=4)
-        _text(ui, draw, "Close 1", (760, 520), 32, ui.WHITE)
-    if stage >= 2:
-        draw.ellipse([980, 540, 1040, 600], outline=ui.CYAN, width=4)
-        _text(ui, draw, "Close 2", (1060, 560), 32, ui.CYAN)
+    draw.line([(240, 480), (1500, 480)], fill=ui.WHITE, width=4)
+    _text(ui, draw, "Top of the range  30,331", (240, 248), 32, ui.CYAN)
+    _text(ui, draw, "Bottom of the range  24,930", (240, 500), 32, ui.WHITE)
+    if up:
+        if stage >= 1:
+            draw.line([(900, 620), (1080, 320)], fill=ui.WHITE, width=4)
+            draw.ellipse([1120, 280, 1180, 340], outline=ui.WHITE, width=4)
+            _text(ui, draw, "Close 1", (1200, 290), 32, ui.WHITE)
+        if stage >= 2:
+            draw.ellipse([1340, 270, 1400, 330], outline=ui.CYAN, width=4)
+            _text(ui, draw, "Close 2", (1420, 280), 32, ui.CYAN)
+    else:
+        if stage >= 1:
+            draw.line([(860, 360), (1040, 560)], fill=ui.WHITE, width=4)
+            draw.ellipse([1080, 560, 1140, 620], outline=ui.WHITE, width=4)
+            _text(ui, draw, "Close 1", (1160, 570), 32, ui.WHITE)
+        if stage >= 2:
+            draw.ellipse([1280, 560, 1340, 620], outline=ui.CYAN, width=4)
+            _text(ui, draw, "Close 2", (1360, 570), 32, ui.CYAN)
     if stage >= 3:
-        draw.polygon([(1280, 300), (1280, 560), (1400, 430)], outline=ui.CYAN)
-        _text(ui, draw, "You stop", (1280, 580), 32, ui.CYAN)
-    ui._example_pill(draw, 1400, 240)
+        draw.polygon([(1500, 320), (1500, 500), (1660, 410)], outline=ui.CYAN)
+        _text(ui, draw, "You stop", (1500, 520), 28, ui.CYAN)
+    ui._example_pill(draw, 160, 660)
 
 
 def _venue(ui, draw, now: float) -> None:
@@ -519,22 +541,22 @@ def _venue(ui, draw, now: float) -> None:
         _head(ui, draw, "A deposit is money sent into the account.")
         draw.rounded_rectangle([980, 320, 1500, 560], 16, outline=ui.CYAN, width=4)
         _text(ui, draw, "Account", (1120, 400), 40, ui.WHITE)
-        draw.line([(360, 440), (960, 440)], fill=ui.CYAN, width=8)
+        draw.line([(360, 440), (560, 440)], fill=ui.CYAN, width=8)
+        draw.line([(760, 440), (960, 440)], fill=ui.CYAN, width=8)
         draw.polygon([(900, 400), (900, 480), (980, 440)], outline=ui.CYAN)
-        _text(ui, draw, "Dollars", (400, 480), 40, ui.WHITE)
+        _text(ui, draw, "Dollars", (360, 500), 36, ui.WHITE)
         if now >= 354.0:
-            draw.ellipse([1040, 360, 1220, 540], outline=ui.WHITE, width=6)
-            _text(ui, draw, "In", (1100, 420), 40, ui.WHITE)
+            draw.ellipse([580, 370, 740, 530], outline=ui.WHITE, width=6)
+            _text(ui, draw, "In", (630, 420), 36, ui.WHITE)
     elif now < 373.5:
         _head(ui, draw, "The exchange runs the identity check.")
         draw.rounded_rectangle([560, 280, 1360, 640], 16, outline=ui.CYAN, width=4)
         draw.ellipse([640, 340, 820, 520], outline=ui.CYAN, width=4)
         _text(ui, draw, "Identity", (900, 380), 48, ui.WHITE)
         if now >= 364.0:
-            draw.ellipse([1100, 300, 1320, 520], outline=ui.CYAN, width=6)
-            _text(ui, draw, "Tick", (1140, 370), 40, ui.CYAN)
-            draw.line([(880, 500), (940, 560)], fill=ui.CYAN, width=8)
-            draw.line([(940, 560), (1080, 420)], fill=ui.CYAN, width=8)
+            draw.ellipse([1180, 340, 1340, 500], outline=ui.CYAN, width=4)
+            draw.line([(1210, 430), (1250, 470)], fill=ui.CYAN, width=6)
+            draw.line([(1250, 470), (1310, 380)], fill=ui.CYAN, width=6)
         if now >= 369.6:
             _text(ui, draw, "No balance on this page.", (560, 660), 36, ui.WHITE)
     elif now < 398.2:
@@ -554,6 +576,9 @@ def _venue(ui, draw, now: float) -> None:
         _head(ui, draw, "Check ASIC for the current position." if now >= 414.3 else "ASIC is the financial services regulator.")
         draw.rounded_rectangle([400, 300, 1520, 660], 12, outline=ui.CYAN, width=4)
         _text(ui, draw, "ASIC", (560, 380), 56, ui.WHITE)
+        draw.polygon([(200, 520), (280, 360), (360, 520)], outline=ui.CYAN)
+        for col in (230, 270, 310):
+            draw.line([(col, 430), (col, 520)], fill=ui.CYAN, width=4)
         if now >= 406.0:
             draw.rounded_rectangle([1100, 340, 1480, 560], 12, outline=ui.WHITE, width=4)
             _text(ui, draw, "Holds crypto.", (1120, 420), 32, ui.WHITE)
@@ -562,13 +587,18 @@ def _venue(ui, draw, now: float) -> None:
     elif now < 428.3:
         _head(ui, draw, "A second code sits beside the password.")
         draw.rounded_rectangle([480, 320, 1440, 640], 16, outline=ui.CYAN, width=4)
-        _text(ui, draw, "Password", (600, 400), 40, ui.WHITE)
-        _text(ui, draw, "Second code", (980, 400), 40, ui.CYAN)
+        _text(ui, draw, "Password", (600, 360), 40, ui.WHITE)
+        _text(ui, draw, "Second code", (980, 360), 40, ui.CYAN)
+        for index in range(6):
+            x = 620 + (index % 3) * 70
+            y = 460 + (index // 3) * 70
+            draw.ellipse([x, y, x + 40, y + 40], outline=ui.CYAN, width=4)
     else:
         _head(ui, draw, "Then look for a practice screen.")
         draw.rounded_rectangle([480, 300, 1440, 660], 16, outline=ui.CYAN, width=6)
-        _text(ui, draw, "Practice screen", (620, 400), 48, ui.WHITE)
-        _text(ui, draw, "Pretend money.", (620, 500), 40, ui.CYAN)
+        _text(ui, draw, "Practice screen", (560, 340), 40, ui.WHITE)
+        draw.line([(560, 560), (680, 480), (820, 520), (960, 440), (1100, 500), (1240, 420)], fill=ui.CYAN, width=4)
+        _text(ui, draw, "Pretend money.", (560, 600), 36, ui.WHITE)
 
 
 def _moneysmart(ui, draw, later: bool) -> None:
@@ -627,19 +657,17 @@ def _plates(ui, draw, wheels: bool) -> None:
 
 
 def _notebook_lines(ui, draw, stage: int) -> None:
-    lines = (
-        "Paper practice comes first.",
-        "A written test on paper.",
-        "Then a notebook.",
-        "Secrets stay off it.",
-        "Nobody from this course will ask.",
-        "A practice sketch is not a live plan.",
-    )
-    y = 240
-    for line in lines[: max(1, stage)]:
-        draw.rounded_rectangle([200, y, 1680, y + 72], 10, outline=ui.CYAN, width=3)
-        _text(ui, draw, line, (240, y + 16), 32, ui.WHITE)
-        y += 82
+    """A page, and a range sketch that grows as each line is spoken."""
+    draw.polygon([(280, 240), (900, 240), (940, 290), (940, 700), (280, 700)], outline=ui.CYAN)
+    points = [(360, 620), (480, 500), (600, 560), (720, 420), (840, 480)]
+    shown = points[: max(2, min(stage + 1, len(points)))]
+    if len(shown) >= 2:
+        draw.line(shown, fill=ui.WHITE, width=6)
+    # A large disc for this step, so the page is not the same picture.
+    cx = 1100 + (stage % 3) * 180
+    cy = 360 + (stage // 3) * 180
+    draw.ellipse([cx - 70, cy - 70, cx + 70, cy + 70], fill=ui.CYAN if stage % 2 == 0 else ui.WHITE)
+    _text(ui, draw, "On paper.", (1100, 620), 32, ui.WHITE)
 
 
 def _bring(ui, draw, more: bool) -> None:
@@ -648,6 +676,22 @@ def _bring(ui, draw, more: bool) -> None:
         _text(ui, draw, "Bring the range.", (240, 400), 40, ui.CYAN)
         _text(ui, draw, "Bring the gaps.", (240, 480), 40, ui.CYAN)
         _text(ui, draw, "Bring the stop rule.", (240, 560), 40, ui.CYAN)
+
+
+def _three_pairs(ui, draw, stage: int) -> None:
+    """Three buy-sell pairs on one ladder. Each pair appears as it is named."""
+    for index in range(7):
+        y = 560 - index * 40
+        draw.line([(240, y), (900, y)], fill=ui.CYAN, width=3)
+    pairs = ((520, "26,730", "27,630"), (400, "25,830", "26,730"), (640, "26,730", "27,630"))
+    for index, (x, buy, sell) in enumerate(pairs[: max(1, stage)]):
+        yb, ys = 480 - index * 40, 440 - index * 40
+        draw.ellipse([x - 16, yb - 16, x + 16, yb + 16], fill=ui.WHITE)
+        draw.ellipse([x + 80, ys - 16, x + 112, ys + 16], fill=ui.CYAN)
+        draw.line([(x + 16, yb), (x + 80, ys)], fill=ui.WHITE, width=4)
+        _text(ui, draw, buy, (1040, 500 - index * 50), 28, ui.WHITE)
+        _text(ui, draw, sell, (1280, 500 - index * 50), 28, ui.CYAN)
+    ui._example_pill(draw, 1500, 240)
 
 
 def _touch(ui, draw, later: bool) -> None:
