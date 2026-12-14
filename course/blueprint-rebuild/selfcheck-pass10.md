@@ -14,7 +14,7 @@ The figures follow the visual plan. The measurements are the main card only, fro
 | Audio outside windows | at least 60 dB | PASS, same soundtrack as Pass 9 | PASS | PASS |
 | Loudness and true peak | -14 plus or minus 0.5, peak at or under -1.0 | PASS -14.3 / -1.1 | PASS -14.4 / -1.0 | PASS -14.4 / -1.0 |
 
-The studio picture gate still finds a still stretch over 8 s on each film (26 s, 46 s and 26 s). A moving highlight did not clear every one.
+The studio picture gate, on these same masters, still finds still stretches over 8 s. The longest are 18 s on BP-01, 26 s at 04:07 on BP-02, and 19 s on BP-03. A moving highlight did not clear every one. Pronunciation misses are on the unchanged mix.
 
 ## Checked by OCR of the master
 
