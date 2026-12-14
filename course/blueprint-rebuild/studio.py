@@ -709,25 +709,23 @@ def estimate(shot: dict) -> float:
     return words * SECONDS_PER_WORD / max(SPEECH_RATE, 0.5)
 
 
+_BACKDROP: Image.Image | None = None
+
+
 def background(local: float) -> Image.Image:
-    """A slow glow so a held card is not a frozen frame. Text is drawn after this."""
-    yy = np.linspace(0, 1, H, dtype=np.float32)[:, None]
-    xx = np.linspace(0, 1, W, dtype=np.float32)[None, :]
-    cx = np.float32(0.32 + 0.22 * np.sin(local * 0.45))
-    cy = np.float32(0.42 + 0.16 * np.cos(local * 0.37))
-    glow = np.exp(-((xx - cx) ** 2 * 2.4 + (yy - cy) ** 2 * 3.0))
-    base = np.empty((H, W, 3), np.float32)
-    base[:] = NAVY
-    base += glow[..., None] * np.array([14, 28, 48], np.float32)
-    img = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8), "RGB")
-    draw = ImageDraw.Draw(img)
-    shift = int(local * 40) % 64
-    grid = (32, 64, 96)
-    for x in range(-64 + shift, W, 64):
-        draw.line([(x, 0), (x, H)], fill=grid, width=1)
-    for y in range(shift, H, 64):
-        draw.line([(0, y), (W, y)], fill=grid, width=1)
-    return img
+    """Navy field and a still grid. The card itself is what changes."""
+    del local
+    global _BACKDROP
+    if _BACKDROP is None:
+        img = Image.new("RGB", (W, H), NAVY)
+        draw = ImageDraw.Draw(img)
+        grid = (32, 64, 96)
+        for x in range(0, W, 64):
+            draw.line([(x, 0), (x, H)], fill=grid, width=1)
+        for y in range(0, H, 64):
+            draw.line([(0, y), (W, y)], fill=grid, width=1)
+        _BACKDROP = img
+    return _BACKDROP.copy()
 
 
 def draw_footer(draw: ImageDraw.ImageDraw) -> None:
@@ -4620,9 +4618,10 @@ def _draw_disclaimer_card(draw: ImageDraw.ImageDraw, spark: bool) -> None:
         draw.line(pts, fill=CYAN, width=4)
 
 
-def _draw_range_card(draw: ImageDraw.ImageDraw) -> None:
+def _draw_range_card(draw: ImageDraw.ImageDraw, title: str = "A price line is not a result") -> None:
     """Full-frame range: the real path, both lines marked EXAMPLE."""
-    draw.text((140, 160), "A price line is not a result", font=font(48), fill=WHITE)
+    if title:
+        draw.text((140, 155), title[:48], font=font(36), fill=WHITE)
     plot = (160, 250, 1500, 700)
     draw.rounded_rectangle(plot, 12, outline=CYAN, width=3)
     rows = _closes()
@@ -4664,86 +4663,6 @@ def _latest_key(shot: dict, local: float, keys: tuple[str, ...], back: float = 8
     return found
 
 
-_SKIP = {
-    "the", "and", "for", "that", "this", "with", "from", "your", "you", "are", "was",
-    "were", "has", "have", "had", "its", "into", "about", "than", "then", "just",
-    "only", "also", "can", "not", "but", "they", "them", "our", "will", "what",
-    "when", "where", "which", "who", "how", "one", "out", "all", "any", "each",
-    "before", "after", "here", "there", "does", "did", "been", "being", "their",
-    "because", "would", "could", "should", "every", "those", "these", "such",
-}
-
-
-def _content_words(shot: dict, local: float, back: float = 4.0) -> list[str]:
-    """Content words spoken in the last few seconds. The card is built from these."""
-    words, now = _abs_words(shot, local)
-    found: list[str] = []
-    for text, start, _end in words:
-        if not (now - back < float(start) <= now):
-            continue
-        token = str(text).strip(".,;:!?\"'")
-        if len(token) < 4 or token.lower() in _SKIP:
-            continue
-        if token not in found:
-            found.append(token)
-    return found
-
-
-def _side_plate(draw: ImageDraw.ImageDraw, lines: list[str], left: int = 980, hot: int = 0) -> None:
-    """A labelled plate on the right. One row is marked so the picture keeps moving."""
-    draw.rounded_rectangle([left, 200, left + 760, 680], 16, outline=CYAN, width=4)
-    shown = [line for line in lines if line][:4] or ["This page"]
-    y = 250
-    for index, line in enumerate(shown):
-        face = font(48 if index == hot % len(shown) else 40)
-        width = 6 if index == hot % len(shown) else 3
-        draw.rounded_rectangle([left + 36, y, left + 720, y + 86], 12, outline=WHITE if index == hot % len(shown) else CYAN, width=width)
-        draw.text((left + 56, y + 18), line[:22], font=face, fill=WHITE if index == hot % len(shown) else CYAN)
-        y += 104
-
-
-def _paired(draw: ImageDraw.ImageDraw, title: str, subtitle: str, plate: list[str], step: int) -> None:
-    """Teaching on the left, a plate of this moment on the right."""
-    draw.text((150, 200), title[:34], font=font(44), fill=WHITE)
-    draw.text((150, 270), subtitle[:36], font=font(36), fill=CYAN)
-    _side_plate(draw, plate, 980, step)
-
-
-def _narration_lines(shot: dict, local: float) -> tuple[str, str, list[str]]:
-    """A headline from the words just spoken, plus a right-hand plate of those words."""
-    recent = _window(shot, local, 2.4)
-    bits = _content_words(shot, local, 2.4)
-    # Specific ideas, only while those words are in the last few seconds.
-    specific = (
-        (("austrac", "asic"), "On the register", "The business is listed", ["ASIC", "AUSTRAC", "Listed"]),
-        (("anti-money", "laundering", "identification"), "A check before a deposit", "Upload it in their app", ["Who you are", "Their app", "Not this course"]),
-        (("deposit",), "A deposit is money sent in", "The exchange asks who you are", ["Send in", "A check", "Their app"]),
-        (("seed phrase", "private key"), "Never share a seed phrase", "It is the master password", ["Seed phrase", "Private key", "Off this page"]),
-        (("api secret",), "An API secret places trades", "Keep withdrawal turned off", ["API secret", "Withdrawal off"]),
-        (("two-factor", "second code"), "A second code as well", "Turn it on first", ["Password", "Second code"]),
-        (("market order",), "A market order does not wait", "It takes the price on offer", ["Takes the price", "Does not wait"]),
-        (("limit order", "does not chase"), "A limit order waits", "It does not chase the price", ["Names a price", "Does not chase"]),
-        (("only waiting", "rungs wait"), "The order is only waiting", "The rungs do not chase", ["Waiting", "A rung"]),
-        (("no order", "does not send"), "No order is sent", "This page is practice", ["No order", "Practice"]),
-        (("scam", "moneysmart"), "Check the scam warning", "ASIC's public guide", ["Moneysmart", "Check it"]),
-        (("stablecoin",), "A stablecoin stays near one", "About one US dollar", ["Stablecoin", "About one"]),
-        (("sideways", "bouncing"), "Price often moves sideways", "Between the same top and bottom", ["Top", "Bottom", "Bounces"]),
-        (("daylight", "sydney"), "The close is an end of day", "A fixed clock, not a local one", ["UTC day", "Sydney"]),
-        (("hundredth", "0.01"), "One hundredth of a coin", "A fee sits on that trade", ["0.01", "A fee"]),
-    )
-    for needles, title, subtitle, plate in specific:
-        if any(needle in recent for needle in needles):
-            return title, subtitle, plate
-    if not bits:
-        return "The page", "One fact at a time", ["A fact"]
-    title = " ".join(bits[:2])
-    subtitle = bits[2] if len(bits) > 2 else bits[0]
-    # The plate steps through the words so a slow sentence still changes.
-    step = int((_abs_words(shot, local)[1]) // 5)
-    rolled = bits[step % len(bits):] + bits[:step % len(bits)]
-    return title, subtitle, rolled[:3]
-
-
 def _draw_six_gaps(draw: ImageDraw.ImageDraw, step: int = 0) -> None:
     """Seven grid lines and the six gaps between them. One gap is named at a time."""
     gap_no = step % 6
@@ -4768,14 +4687,18 @@ def _draw_six_gaps(draw: ImageDraw.ImageDraw, step: int = 0) -> None:
 
 def _draw_fee_result(draw: ImageDraw.ImageDraw) -> None:
     _draw_headline(draw, "The gap as a percent", 180)
-    _example_pill(draw, 160, 260)
-    draw.text((160, 340), "27,630 = 24,930 + 900 × 3", font=font(40), fill=WHITE)
-    draw.text((160, 420), "≈ 3.3%", font=font(64), fill=CYAN)
-    _side_plate(draw, ["Above 0.2%", "Lesson 5 tests it"])
+    _example_pill(draw, 160, 250)
+    draw.text((160, 330), "900 ÷ 27,630", font=font(56), fill=WHITE)
+    draw.text((160, 410), "≈ 3.3%", font=font(64), fill=CYAN)
+    draw.text((160, 510), "27,630 = 24,930 + 900 × 3", font=font(36), fill=WHITE)
+    draw.rounded_rectangle([1040, 250, 1760, 430], 16, outline=CYAN, width=4)
+    draw.text((1080, 300), "Above a 0.2 percent fee.", font=font(36), fill=WHITE)
+    draw.rounded_rectangle([1040, 460, 1760, 640], 16, outline=CYAN, width=4)
+    draw.text((1080, 520), "A later lesson tests the gap.", font=font(36), fill=CYAN)
 
 
 def _paint_synced(base: Image.Image, shot: dict, local: float) -> None:
-    """A picture of what this moment is saying. The line changes with the words."""
+    """A hand-written teaching card for this moment. No caption words in boxes."""
     draw = ImageDraw.Draw(base)
     lesson = str(shot.get("lesson_id") or "")
     abs_t = float(shot.get("_abs_start") or 0) + float(local)
@@ -4787,8 +4710,6 @@ def _paint_synced(base: Image.Image, shot: dict, local: float) -> None:
         words = shot.get("word_times") or []
         last_word = max((float(end) for _t, _s, end in words), default=0.0)
         speech_end = float(shot.get("_abs_start") or 0) + last_word
-    recent = _window(shot, local, 3)
-    heard = _said(shot, local)
     # Lockup only after the last spoken word of the film, so a shot gap
     # never flashes the end card in the middle of the lesson.
     if film > 30 and speech_end > 30 and abs_t >= speech_end - 0.05:
@@ -4798,166 +4719,8 @@ def _paint_synced(base: Image.Image, shot: dict, local: float) -> None:
         _paint_next_card(base, lesson)
         return
     draw.text((MX, 48), "GridBot Builder", font=font(48), fill=WHITE)
-    # Diagram, then the same point in words. The switch is the hold break.
-    words_turn = int(abs_t // 6) % 2 == 1
-
-    def concept(title: str, subtitle: str, example: bool = False) -> None:
-        draw.rectangle([120, 180, 1800, 680], fill=(7, 17, 31))
-        draw.text((140, 220), title, font=font(64), fill=WHITE)
-        draw.text((140, 330), subtitle, font=font(48), fill=CYAN)
-        if example:
-            _example_pill(draw, 140, 420)
-        draw_footer(draw)
-
-    if "past performance" in recent:
-        _draw_disclaimer_card(draw, spark=not words_turn)
-        draw_footer(draw)
-        return
-    fresh = _window(shot, local, 5)
-    if "24,930" in fresh or "not a result" in fresh or "both figures" in fresh:
-        _draw_range_card(draw)
-        draw_footer(draw)
-        return
-    now_words = _window(shot, local, 8)
-    if (
-        ("six gaps" in now_words or ("gaps" in now_words and "900" in now_words))
-        and "dividing" not in _window(shot, local, 6)
-        and "3.3" not in _window(shot, local, 6)
-    ):
-        _draw_six_gaps(draw, int(abs_t // 5))
-        draw_footer(draw)
-        return
-    if "3.3" in _window(shot, local, 6):
-        _draw_fee_result(draw)
-        draw_footer(draw)
-        return
-    if lesson == "bp-02-what-you-need" and shot.get("chapter") == "Seven items" and abs_t < 105:
-        _draw_checklist(draw, heard)
-        if words_turn:
-            current = "Seven items"
-            for needle, label in (
-                ("written stop", "A written stop"),
-                ("secrets", "No secrets"),
-                ("paper", "Paper or a demo"),
-                ("pair", "The pair"),
-                ("range", "Range, levels, stop"),
-                ("three words", "Three words"),
-                ("notebook", "A notebook"),
-            ):
-                if needle in heard:
-                    current = label
-                    break
-            draw.rectangle([120, 170, 1800, 390], fill=(7, 17, 31))
-            draw.text((140, 200), current, font=font(64), fill=WHITE)
-            draw.text((140, 290), "On the checklist", font=font(44), fill=CYAN)
-        draw_footer(draw)
-        return
-    if "learner plates" in recent or (shot.get("chapter") == "L-plates" and "learner" in recent):
-        _draw_lplates(draw)
-        if words_turn:
-            draw.rectangle([120, 170, 1800, 400], fill=(7, 17, 31))
-            draw.text((140, 200), "Learner plates", font=font(64), fill=WHITE)
-            draw.text((140, 290), "Practise before a real order", font=font(44), fill=CYAN)
-        draw_footer(draw)
-        return
-    if any(word in recent for word in ("maker", "taker", "dividing", "round trip")) or (
-        "3.3" in recent or "0.2 percent" in recent
-    ):
-        show_sum = "900" in _window(shot, local, 5) or "dividing" in _window(shot, local, 5)
-        _paired(
-            draw,
-            "The fee on one pair",
-            "900 ÷ 27,630" if show_sum else "Ten cents a side",
-            ["Ten cents a side", "Round trip", "0.2 percent"],
-            int(abs_t // 5),
-        )
-        if show_sum:
-            _example_pill(draw, 150, 360)
-        draw_footer(draw)
-        return
-    if any(word in recent for word in ("journal", "five years", "three months", "review note", "the columns")):
-        _paired(
-            draw,
-            "The journal",
-            "Download every three months" if "download" in heard or "three months" in heard else "The fills and the fees",
-            ["Date and time", "The fills", "Keep five years"],
-            int(abs_t // 5),
-        )
-        draw_footer(draw)
-        return
-    figure = _latest_key(
-        shot, local, ("33,086", "26,050", "525", "258", "276", "267", "26,730"), back=3.2
-    )
-    if figure == "33,086":
-        _paired(draw, "Above the top line", "33,086 − 30,331 = 2,755", ["33,086", "30,331", "2,755"], int(abs_t // 5))
-        _example_pill(draw, 150, 360)
-        draw_footer(draw)
-        return
-    if figure == "26,050":
-        _paired(draw, "One day in the window", "Close  26,050", ["26,050", "Below the middle"], int(abs_t // 5))
-        _example_pill(draw, 150, 360)
-        draw_footer(draw)
-        return
-    if figure in {"525", "258", "276", "267"}:
-        if figure == "525":
-            lines = ["$525.60", "$267.30 + $258.30"]
-            title = "Cash used for the coin"
-        elif figure == "258":
-            lines = ["$258.30"]
-            title = "One hundredth of the coin"
-        elif figure == "276":
-            lines = ["$276.30", "$267.30"]
-            title = "One step, as prices"
-        else:
-            lines = ["$267.30"]
-            if "276" in heard:
-                lines.append("$276.30")
-            title = "One step, as prices"
-        _paired(draw, title, lines[0], lines, int(abs_t // 5))
-        _example_pill(draw, 150, 360)
-        draw_footer(draw)
-        return
-    if "higher buy" in recent or ("26,730" in recent and "sell waiting" in recent):
-        if words_turn:
-            concept("The higher buy", "EXAMPLE  26,730")
-            return
-        _draw_figures(draw, ["Higher buy  26,730", "Sell waiting  27,630"], "Two buys, still on paper")
-        draw_footer(draw)
-        return
-    if any(word in _window(shot, local, 5) for word in ("candle", "the high", "the low", "wick", "closing price")):
-        spoke = _window(shot, local, 12)
-        stage = 1
-        if "low" in spoke:
-            stage = 2
-        if "closing" in spoke or "close" in _window(shot, local, 5):
-            stage = 3
-        if "july" in spoke:
-            stage = 4
-        labels = ["High", "Low", "Close", "19 July 2023"][: max(1, stage)]
-        _draw_candle(draw, "High, low, and close", stage)
-        _side_plate(draw, labels, 980, int(abs_t // 5))
-        draw_footer(draw)
-        return
-    chartish = any(
-        word in _window(shot, local, 3)
-        for word in ("chart", "closing", "july", "october", "crossed", "crossings", "bitcoin")
-    )
-    if chartish:
-        bits = _content_words(shot, local, 4)
-        callout = " ".join(bits[:3]) if bits else "Daily closes"
-        _draw_chart(draw, callout, "28" in _window(shot, local, 8) and "cross" in _window(shot, local, 8))
-        if words_turn:
-            draw.rectangle([140, 155, 1760, 360], fill=(7, 17, 31))
-            draw.text((160, 190), callout[:40], font=font(48), fill=WHITE)
-            draw.text((160, 270), "The real daily closes", font=font(36), fill=CYAN)
-        step = int(abs_t // 6) % 6
-        mark_x = 220 + step * 150
-        draw.line([(mark_x, 500), (mark_x, 670)], fill=CYAN, width=6)
-        draw_footer(draw)
-        return
-    title, subtitle, plate = _narration_lines(shot, local)
-    _paired(draw, title, subtitle, plate, int(abs_t // 5))
-    draw_footer(draw)
+    import teach
+    teach.paint(sys.modules[__name__], base, shot, local)
 
 
 def _paint_frame(shot: dict, local: float, progress: float) -> np.ndarray:
@@ -5948,9 +5711,7 @@ def render(
         "bp-02-what-you-need": Path("/tmp/bp19/prev/bp-02-what-you-need.mp4"),
     }.get(sid)
     stamps = "108,168,327,379,466,516,583,611" if sid.startswith("bp-02") else "108,168,327,379,466,516,583,611,866"
-    if reuse_audio is not None:
-        content_cmd.extend(["--previous", str(reuse_audio), "--stamps", stamps])
-    elif previous is not None and previous.is_file():
+    if previous is not None and previous.is_file() and reuse_audio is None:
         content_cmd.extend(["--previous", str(previous), "--stamps", stamps])
     content_code = subprocess.call(content_cmd)
     if content_code != 0:
