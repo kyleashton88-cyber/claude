@@ -98,8 +98,8 @@ def _rungs(ui, draw, step: int) -> None:
         draw.line([(left, y), (right, y)], fill=ui.CYAN, width=4)
         if index == hot and index + 1 < count:
             draw.rectangle([left, ys[index + 1], right, y], outline=ui.WHITE, width=6)
-    _ink(ui, draw, "Top", (180, ys[-1] - 16), 32, ui.WHITE)
-    _ink(ui, draw, "Bottom", (150, ys[0] - 16), 32, ui.WHITE)
+    _ink(ui, draw, "Top", (180, ys[-1] - 40), 32, ui.WHITE)
+    _ink(ui, draw, "Bottom", (150, min(ys[0] + 10, 500)), 32, ui.WHITE)
 
 
 def _axis(ui, draw, step: int) -> None:
@@ -178,99 +178,51 @@ def paint_chart_window(ui, draw, now: float) -> None:
 
 
 def paint_journal(ui, draw, now: float) -> None:
-    """Each row starts at the word time from the narration alignment."""
-    _list(ui, draw, "A journal is a dated record of every trade.", (
-        (533.65, "The plan"),
-        (534.49, "The changes"),
-        (535.12, "The fills"),
-        (535.75, "The fees"),
-        (536.39, "A review note"),
-        (539.81, "Whether you followed the rules"),
-        (543.14, "A stablecoin fill"),
-        (546.77, "A swap goes in the journal"),
-        (553.38, "Opened again in a later lesson"),
-        (557.24, "Every transaction"),
-        (561.81, "Date and time"),
-        (562.90, "The amount"),
-        (564.37, "Value in Australian dollars"),
-        (567.39, "The fee"),
-        (567.95, "Which exchange or wallet"),
-        (570.73, "Who the other side was"),
-        (572.48, "The columns"),
-        (575.81, "The pair"),
-        (576.37, "The range"),
-        (576.93, "The gaps"),
-        (577.49, "The money in the bot"),
-        (578.96, "The stop rule"),
-        (581.32, "The fills, again"),
-        (586.06, "Yes or no on the rules"),
-        (592.57, "For tax records"),
-        (593.59, "Download every three months"),
-        (599.93, "Keep the records for five years"),
-        (604.00, "Two columns stay blank for now"),
-    ), now)
+    """One EXAMPLE row. The latest four fields sit in the columns."""
+    _title(ui, draw, "A journal is a dated record of every trade.")
+    ui._example_pill(draw, 1500, 108)
+    headers = ("Date", "Amount", "AUD value", "The fee")
+    phases = (
+        (530.6, "The plan"),
+        (537.0, "The changes"),
+        (544.0, "The fills"),
+        (551.0, "The fees"),
+        (558.0, "A review note"),
+        (565.0, "Date and time"),
+        (572.0, "The amount"),
+        (579.0, "AUD value"),
+        (586.0, "The fee"),
+        (593.0, "The other side"),
+        (600.0, "Five years"),
+    )
+    shown = [label for start, label in phases if start <= now] or ["The plan"]
+    latest = shown[-4:]
+    y = 250
+    x = 160
+    for label in headers:
+        _panel(draw, [x, y, x + 400, y + 56], False, ui)
+        _ink(ui, draw, label, (x + 16, y + 10), 32, ui.WHITE)
+        x += 420
+    y = 330
+    x = 160
+    for index in range(4):
+        value = latest[index] if index < len(latest) else ""
+        hot = bool(value) and index == len(latest) - 1
+        _panel(draw, [x, y, x + 400, y + 80], hot, ui)
+        if value:
+            _ink(ui, draw, value, (x + 16, y + 22), 32, ui.NAVY if hot else ui.WHITE)
+        x += 420
+    _cycle(ui, draw, (
+        "Write the date, the amount, and the fee.",
+        "Write the venue and who the other side was.",
+        "The plan columns sit beside what happened.",
+        "Keep the records for five years.",
+    ), now, 460)
 
 
 def paint_live(ui, base, shot, local: float) -> None:
-    """A figure band under the headline block. The lines change every few seconds. No button, no ring."""
-    words, now = ui._abs_words(shot, local)
-    fresh = ui.background(0)
-    base.paste(fresh.crop((80, 500, 1840, 760)), (80, 500))
-    sets = (
-        (
-            "EXAMPLE  30,331 is the top line of this window",
-            "EXAMPLE  24,930 is the bottom line of this window",
-            "EXAMPLE  the gap on this drawing is about 900",
-        ),
-        (
-            "EXAMPLE  26,730 is one buy on this drawing",
-            "EXAMPLE  27,630 is the sell above that buy",
-            "EXAMPLE  $258.30 is the lower buy on this drawing",
-        ),
-        (
-            "EXAMPLE  100 dollars is the worked amount",
-            "EXAMPLE  10 cents is one side of that fee",
-            "EXAMPLE  0.2 percent is both sides together",
-        ),
-        (
-            "EXAMPLE  the public closes stay inside the range",
-            "EXAMPLE  30,331 top and 24,930 bottom",
-            "EXAMPLE  fee 0.1 percent of each side",
-        ),
-    )
-    lines = list(sets[int(now // 6) % 4])
-    skip = {
-        "this", "that", "with", "from", "your", "have", "will", "what", "when",
-        "then", "than", "they", "them", "only", "more", "less", "same", "each",
-        "every", "into", "over", "under", "about", "just", "like", "does", "which",
-        "there", "their", "been", "were", "also", "such", "some", "here",
-    }
-    stems = []
-    for text, start, _end in words:
-        if now - 4.0 <= float(start) <= now + 0.3:
-            token = str(text).lower().strip(".,;:!?'\"")
-            if len(token) >= 4 and token.isalpha() and token not in skip:
-                stems.append(token)
-    extra = " ".join(stems[-4:])
-    face = ui.font(36)
-    if extra:
-        trial = lines[2] + "   " + extra
-        while face.getlength(trial) > 1600 and " " in extra:
-            extra = extra.rsplit(" ", 1)[0]
-            trial = lines[2] + "   " + extra
-        if extra:
-            lines[2] = trial
-    draw = ui.ImageDraw.Draw(base)
-    y = 508
-    for line in lines:
-        while face.getlength(line) > 1180 and " " in line:
-            line = line.rsplit(" ", 1)[0]
-        draw.text((140, y), line, font=face, fill=ui.WHITE)
-        y += 52
-    # A real block, not a cursor. It appears and clears so the picture changes.
-    if int(now // 6) % 2 == 0:
-        draw.rounded_rectangle([1380, 516, 1780, 632], 16, fill=(0, 120, 150))
-        draw.text((1460, 548), "900", font=ui.font(48), fill=ui.WHITE)
+    """Nothing extra is painted over the lesson figure."""
+    return
 
 
 def _clock(ui, draw, now: float) -> None:
@@ -288,6 +240,11 @@ def _clock(ui, draw, now: float) -> None:
     ink = ui.NAVY if now >= 374.4 else ui.WHITE
     _ink(ui, draw, sydney, (1120, 300), 64, ink)
     _ink(ui, draw, note, (1040, 400), 32, ink)
+
+
+def _cycle(ui, draw, lines: tuple[str, ...], now: float, y: int = 510) -> None:
+    """The next sentence of this figure. Only this figure's own lines."""
+    _ink(ui, draw, lines[int(now // 7) % len(lines)], (160, y), 32, ui.WHITE)
 
 
 def _currency(ui, draw, now: float) -> None:
@@ -345,8 +302,24 @@ def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
         ), now)
         ui.draw_footer(draw)
         return True
-    if lesson == "bp-02-what-you-need" and 247.0 <= now < 293.0:
+    if lesson == "bp-02-what-you-need" and 246.7 <= now < 272.7:
+        _title(ui, draw, "The base is bitcoin. The quote is US dollars.")
+        ui._example_pill(draw, 1500, 108)
+        _two(ui, draw, "Base  bitcoin", "Quote  US dollars", 2)
+        _cycle(ui, draw, (
+            "The base is the coin you buy.",
+            "The quote is the currency you pay.",
+            "Here the pair is bitcoin and US dollars.",
+        ), now)
+        ui.draw_footer(draw)
+        return True
+    if lesson == "bp-02-what-you-need" and 272.7 <= now < 293.0:
         _currency(ui, draw, now)
+        _cycle(ui, draw, (
+            "US dollars and Australian dollars stay in different columns.",
+            "A fee in Australian dollars goes on its own line.",
+            "Do not mix a dollar price and an Australian fee.",
+        ), now)
         ui.draw_footer(draw)
         return True
     if lesson == "bp-02-what-you-need" and 421.0 <= now < 435.6:
@@ -371,8 +344,39 @@ def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
         ), now)
         ui.draw_footer(draw)
         return True
-    if lesson == "bp-01-introduction" and 306.0 <= now < 346.0:
+    if lesson == "bp-01-introduction" and 305.0 <= now < 326.0:
+        _title(ui, draw, "A market stall buys a little cheaper and sells a little dearer.")
+        _two(ui, draw, "Buys a little cheaper", "Sells a little dearer", int(now // 7) % 2)
+        _cycle(ui, draw, (
+            "The stallholder buys stock a little cheaper.",
+            "The stallholder sells it a little dearer.",
+            "A grid can do that while price stays inside the range.",
+        ), now)
+        ui.draw_footer(draw)
+        return True
+    if lesson == "bp-01-introduction" and 326.0 <= now < 346.0:
         paint_chart_window(ui, draw, now)
+        ui.draw_footer(draw)
+        return True
+    if lesson == "bp-01-introduction" and 388.0 <= now < 406.0:
+        ui._draw_candle(draw, "The high, the low, and the close.", 4)
+        ui.draw_footer(draw)
+        return True
+    if lesson == "bp-01-introduction" and 608.0 <= now < 645.0:
+        _show(ui, draw, "Three buys on the way down, one hundredth each.", (
+            (608.0, "27,630  ×  0.01  =  276 dollars 30"),
+            (608.0, "26,730  ×  0.01  =  267 dollars 30"),
+            (608.0, "25,830  ×  0.01  =  258 dollars 30"),
+            (630.0, "Together  801 dollars 90"),
+        ), now)
+        ui.draw_footer(draw)
+        return True
+    if lesson == "bp-01-introduction" and 645.0 <= now < 668.0:
+        _show(ui, draw, "A little below the range, the coin is worth less.", (
+            (645.0, "Three buys together  801 dollars 90"),
+            (650.0, "At 24,000 the coin is worth 720 dollars"),
+            (655.0, "Down 81 dollars 90, before fees"),
+        ), now)
         ui.draw_footer(draw)
         return True
     if lesson == "bp-01-introduction" and 463.0 <= now < 520.0:
@@ -398,15 +402,19 @@ def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
         ), now)
         ui.draw_footer(draw)
         return True
-    if lesson == "bp-02-what-you-need" and 436.0 <= now < 502.6:
+    if lesson == "bp-02-what-you-need" and 436.0 <= now < 516.5:
         _show(ui, draw, "A worked fee on one hundred Australian dollars.", (
-            (436.0, "Maker: the order waits."),
-            (443.6, "Taker: the order fills at once."),
-            (454.5, "100 Australian dollars × 0.1 percent = 10 cents"),
-            (462.5, "That 10 cents is the buy side."),
-            (470.3, "The other side is about 10 cents."),
-            (474.1, "Together about 20 cents, or 0.2 percent."),
-            (487.3, "A smaller gap costs more than it returns."),
+            (436.0, "100 Australian dollars × 0.1 percent = 10 cents"),
+            (443.0, "Maker: the order waits. Taker: it fills at once."),
+            (450.0, "That 10 cents is the buy side."),
+            (457.0, "The other side is about 10 cents."),
+            (464.0, "Together about 20 cents, or 0.2 percent."),
+            (471.0, "900 ÷ 27,630  ≈  3.3 percent"),
+            (478.0, "27,630 = 24,930 + 900 × 3"),
+            (485.0, "A smaller gap can cost more than it returns."),
+            (492.0, "The equation is the gap divided by the price."),
+            (499.0, "A later lesson tests a gap against this fee."),
+            (506.0, "You do not pick a gap in this lesson."),
         ), now)
         ui.draw_footer(draw)
         return True

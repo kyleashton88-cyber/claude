@@ -4499,18 +4499,18 @@ def _draw_candle(draw: ImageDraw.ImageDraw, callout: str, stage: int = 3) -> Non
     """Reveal high, then low, then the close, as those words are spoken."""
     _draw_headline(draw, callout)
     x = 420
-    top, bot = 260, 470
+    top, bot = 280, 500
     if stage >= 1:
-        draw.line([(x, top), (x, bot if stage >= 2 else 470)], fill=WHITE, width=4)
-        draw.text((x + 70, top - 10), "High", font=font(44), fill=WHITE)
+        draw.line([(x, top), (x, bot if stage >= 2 else 400)], fill=WHITE, width=4)
+        draw.text((x + 100, top - 16), "High", font=font(40), fill=WHITE)
     if stage >= 2:
-        draw.text((x + 70, bot - 20), "Low", font=font(44), fill=WHITE)
+        draw.text((x + 100, bot - 12), "Low", font=font(40), fill=WHITE)
     if stage >= 3:
-        draw.rounded_rectangle([x - 36, 400, x + 36, 540], 6, outline=CYAN, width=4)
-        draw.text((x + 70, 450), "Close", font=font(44), fill=CYAN)
-        _example_pill(draw, 900, 280)
+        draw.rounded_rectangle([x - 28, 360, x + 28, 440], 6, outline=CYAN, width=4)
+        draw.text((560, 380), "Close", font=font(40), fill=CYAN)
+        _example_pill(draw, 1100, 200)
     if stage >= 4:
-        draw.text((700, 360), "19 July 2023", font=font(48), fill=WHITE)
+        draw.text((760, 300), "19 July 2023", font=font(40), fill=WHITE)
 
 
 def _draw_checklist(draw: ImageDraw.ImageDraw, heard: str) -> None:
@@ -4694,23 +4694,21 @@ def _draw_six_gaps(draw: ImageDraw.ImageDraw, step: int = 0) -> None:
         if index:
             prev = int(bottom - (bottom - top) * (index - 1) / (len(levels) - 1))
             mid = (y + prev) // 2
-            draw.text((left + 24, mid - 18), "about 900", font=font(32), fill=CYAN)
             if index - 1 == gap_no:
-                draw.rounded_rectangle([left - 8, y + 6, right - 8, prev - 6], outline=WHITE, width=4)
-                draw.text((left + 280, mid - 24), "This gap", font=font(44), fill=WHITE)
+                draw.text((right + 24, mid - 18), "This gap", font=font(32), fill=WHITE)
+            else:
+                draw.text((left + 24, mid - 18), "about 900", font=font(32), fill=CYAN)
     _example_pill(draw, 1100, 148)
 
 
 def _draw_fee_result(draw: ImageDraw.ImageDraw) -> None:
     _draw_headline(draw, "The gap as a percent", 180)
     _example_pill(draw, 160, 250)
-    draw.text((160, 330), "900 ÷ 27,630", font=font(56), fill=WHITE)
-    draw.text((160, 410), "≈ 3.3%", font=font(64), fill=CYAN)
-    draw.text((160, 460), "27,630 = 24,930 + 900 × 3", font=font(32), fill=WHITE)
-    draw.rounded_rectangle([1040, 250, 1760, 360], 16, outline=CYAN, width=4)
-    draw.text((1080, 280), "Above a 0.2 percent fee.", font=font(32), fill=WHITE)
-    draw.rounded_rectangle([1040, 380, 1760, 490], 16, outline=CYAN, width=4)
-    draw.text((1080, 410), "A later lesson tests the gap.", font=font(32), fill=CYAN)
+    draw.text((160, 280), "900 ÷ 27,630", font=font(56), fill=WHITE)
+    draw.text((160, 360), "≈ 3.3%", font=font(64), fill=CYAN)
+    draw.text((160, 460), "27,630 = 24,930 + 900 × 3", font=font(36), fill=WHITE)
+    draw.text((1040, 300), "Above a 0.2 percent fee.", font=font(32), fill=WHITE)
+    draw.text((1040, 420), "A later lesson tests the gap.", font=font(32), fill=CYAN)
 
 
 def _paint_synced(base: Image.Image, shot: dict, local: float) -> None:
@@ -4737,8 +4735,6 @@ def _paint_synced(base: Image.Image, shot: dict, local: float) -> None:
     draw.text((MX, 48), "GridBot Builder", font=font(48), fill=WHITE)
     import teach
     teach.paint(sys.modules[__name__], base, shot, local)
-    import figures
-    figures.paint_live(sys.modules[__name__], base, shot, local)
 
 
 def _paint_frame(shot: dict, local: float, progress: float) -> np.ndarray:

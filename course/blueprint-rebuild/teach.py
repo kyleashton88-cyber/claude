@@ -137,7 +137,7 @@ BP02: list[Card] = [
     (306.4, "Levels are the lines between the upper edge and the lower edge.", "Six gaps sit between them.", "gaps", True),
     (313.3, "Name the range before you copy either line onto the page.", "Then write one gap, and how you got it.", "band", True),
     (324.4, "The stop sentence has to say what you will do.", "The next picture is the program that places the orders.", "notebook", False),
-    (326.0, "The program puts waiting orders on, and takes them off.", "Rules go in. Orders come out. You still write the stop.", "bot", False),
+    (328.0, "The program puts waiting orders on, and takes them off.", "Rules go in. Orders come out. You still write the stop.", "bot", False),
     (332.2, "Two daily closes outside the range end the example.", "Rules go in. The program puts those orders on and takes them off.", "bot", False),
     (339.8, "Then you stop the bot and cancel the waiting orders.", "You do what you wrote. Write that stop in one sentence.", "bot", False),
     (348.2, "A deposit is money sent into the account.", "The exchange asks who you are before that transfer.", "deposit", False),
@@ -513,9 +513,9 @@ def _diagram(ui, draw, kind: str, step: int, body: str) -> None:
         return
     if kind == "orders":
         _right_box(draw, [1020, 180, 1760, 340], hot != 1, ui)
-        _ink(ui, draw, "Sells above", (1080, 220), 40, ui.NAVY if hot != 1 else ui.WHITE)
+        _ink(ui, draw, "Sells at higher prices", (1080, 220), 36, ui.NAVY if hot != 1 else ui.WHITE)
         _right_box(draw, [1020, 360, 1760, 490], hot != 0, ui)
-        _ink(ui, draw, "Buys below", (1080, 400), 40, ui.NAVY if hot != 0 else ui.CYAN)
+        _ink(ui, draw, "Buys at lower prices", (1080, 400), 36, ui.NAVY if hot != 0 else ui.CYAN)
         _ink(ui, draw, "Inside the range you choose.", (1040, 450), 32, ui.WHITE)
         return
     if kind == "cashcoin":
@@ -584,6 +584,27 @@ def _diagram(ui, draw, kind: str, step: int, body: str) -> None:
     _segment_panel(ui, draw, body, hot)
 
 
+def _clauses(text: str) -> list[str]:
+    parts: list[str] = []
+    for sent in text.split("."):
+        sent = sent.strip()
+        if not sent:
+            continue
+        bits = [bit.strip() for bit in sent.split(",") if len(bit.strip()) > 18]
+        if len(bits) >= 2:
+            parts.extend(bits)
+        elif len(sent) > 8:
+            parts.append(sent)
+    return parts or [text.strip()]
+
+
+def _focus(text: str, now: float) -> str:
+    parts = _clauses(text)
+    line = text.strip() if len(parts) < 2 else parts[int(now // 7) % len(parts)]
+    line = line.strip().rstrip(".")
+    return line + "."
+
+
 def paint(ui, base, shot: dict, local: float) -> None:
     draw = ui.ImageDraw.Draw(base)
     lesson = str(shot.get("lesson_id") or "")
@@ -642,6 +663,7 @@ def paint(ui, base, shot: dict, local: float) -> None:
         ui._draw_headline(draw, headline, 108)
         import figures
         figures.draw_kind(ui, draw, kind, body, now, step)
+        _wrap_draw(ui, draw, _focus(body, now), 160, 500, 1500, 32, ui.WHITE, 2)
     else:
         face = ui.font(40)
         yy = 150
@@ -650,9 +672,9 @@ def paint(ui, base, shot: dict, local: float) -> None:
                 raise SystemExit(f"headline does not fit: {line}")
             _ink(ui, draw, line, (140, yy), 40, ui.WHITE)
             yy += 48
-        y = _wrap_draw(ui, draw, body, 140, yy + 8, 860, 32, ui.CYAN, 4)
+        y = _wrap_draw(ui, draw, _focus(body, now), 140, yy + 8, 860, 32, ui.CYAN, 4)
         if example:
-            ui._example_pill(draw, 140, min(y + 8, 620))
+            ui._example_pill(draw, 1500, 120)
         _diagram(ui, draw, kind, step, body)
     ui.draw_footer(draw)
 
