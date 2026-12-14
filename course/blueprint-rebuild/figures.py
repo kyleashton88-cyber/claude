@@ -216,20 +216,36 @@ def paint_journal(ui, draw, now: float) -> None:
         (575.25, "Date", "17 Aug 2023"),
         (561.81, "Date", "17 Aug 2023"),
         (562.90, "Amount", "0.01 BTC"),
+        (564.37, "AUD", "267.30"),
         (567.39, "Fee", "0.27"),
         (575.81, "Pair", "BTC / USD"),
         (576.37, "Range", "24,930-30,331"),
         (576.93, "Gaps", "6"),
+        (577.77, "Money", "In the bot"),
         (578.96, "Stop", "Two closes"),
         (581.32, "Fills", "0.01 BTC"),
+        (582.08, "Fees", "0.27"),
         (582.87, "AUD", "267.30"),
         (585.36, "Review", "A note"),
         (586.06, "Rules", "Yes"),
-        (599.93, "Years", "Five years"),
+        (599.90, "Years", "Five years"),
+    )
+    # Spoken after the fields, so the page keeps teaching through the tax lines.
+    focus_notes = (
+        (588.24, "Column", "For tax records"),
+        (593.59, "History", "Every three months"),
+        (600.82, "Scope", "General information"),
+        (602.60, "Scope", "Not tax advice"),
+        (604.00, "Blank", "Fees and the rule"),
+        (606.21, "Fees", "Fill those later"),
+        (609.04, "Later", "Not a hope"),
     )
     shown = [(label, value) for start, label, value in sorted(cells, key=lambda row: row[0]) if start <= now]
-    if shown:
-        label, value = shown[-1]
+    focus = [(start, label, value) for start, label, value in cells if start <= now]
+    focus.extend((start, label, value) for start, label, value in focus_notes if start <= now)
+    focus.sort(key=lambda row: row[0])
+    if focus:
+        label, value = focus[-1][1], focus[-1][2]
         # A different drawing for the field just named. Previous values stay listed.
         draw.rounded_rectangle([160, 240, 1100, 520], 16, outline=ui.CYAN, width=4)
         _ink(ui, draw, label, (200, 270), 36, ui.CYAN)
@@ -237,8 +253,10 @@ def paint_journal(ui, draw, now: float) -> None:
         if label == "Date":
             draw.rectangle([860, 300, 1040, 480], outline=ui.WHITE, width=4)
         elif label == "Pair":
-            draw.ellipse([820, 300, 980, 460], outline=ui.WHITE, width=4)
-            draw.ellipse([940, 300, 1100, 460], outline=ui.CYAN, width=4)
+            draw.rounded_rectangle([800, 300, 930, 460], 8, outline=ui.WHITE, width=4)
+            draw.rounded_rectangle([950, 300, 1080, 460], 8, outline=ui.CYAN, width=4)
+            _ink(ui, draw, "BTC", (840, 360), 32, ui.WHITE)
+            _ink(ui, draw, "USD", (980, 360), 32, ui.CYAN)
         elif label == "Range":
             draw.line([(780, 320), (1080, 320)], fill=ui.CYAN, width=4)
             draw.line([(780, 460), (1080, 460)], fill=ui.WHITE, width=4)
@@ -253,8 +271,7 @@ def paint_journal(ui, draw, now: float) -> None:
             draw.rectangle([860, 280, 1080, 500], outline=ui.CYAN, width=4)
             draw.line([(860, 340), (1080, 340)], fill=ui.CYAN, width=3)
         else:
-            shift = (ord(label[0]) % 5) * 36
-            draw.ellipse([820 + shift, 300, 1000 + shift, 480], outline=ui.WHITE, width=6)
+            draw.line([(820, 460), (1080, 460)], fill=ui.CYAN, width=4)
     for index, (label, value) in enumerate(shown):
         col = index // 7
         row = index % 7
@@ -296,7 +313,7 @@ def _currency(ui, draw, now: float) -> None:
     _two(ui, draw, "US dollars", "Australian dollars", 2)
 
 
-def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
+def _try_inner(ui, draw, lesson: str, now: float, words: list) -> bool:
     """Paint a bespoke figure when this second is inside a failed stretch."""
     import scenes
     if scenes.paint(ui, draw, lesson, now):
@@ -406,9 +423,9 @@ def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
     if lesson == "bp-01-introduction" and 608.0 <= now < 645.0:
         _show(ui, draw, "Three buys on the way down, one hundredth each.", (
             (608.0, "27,630  ×  0.01  =  276 dollars 30"),
-            (608.0, "26,730  ×  0.01  =  267 dollars 30"),
-            (608.0, "25,830  ×  0.01  =  258 dollars 30"),
-            (630.0, "Together  801 dollars 90"),
+            (618.0, "26,730  ×  0.01  =  267 dollars 30"),
+            (630.0, "25,830  ×  0.01  =  258 dollars 30"),
+            (638.0, "Together  801 dollars 90"),
         ), now)
         _cycle(ui, draw, (
             "Each buy is one hundredth of the coin.",
@@ -419,7 +436,7 @@ def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
         return True
     if lesson == "bp-01-introduction" and 645.0 <= now < 668.0:
         _show(ui, draw, "A little below the range, the coin is worth less.", (
-            (645.0, "801.90 - 720.00 = -81.90 before fees"),
+            (645.0, "720.00 - 801.90 = -81.90 before fees"),
             (645.0, "Three buys together are 801.90"),
             (645.0, "At 24,000 the coin is worth 720.00"),
         ), now)
@@ -457,8 +474,9 @@ def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
     if lesson == "bp-02-what-you-need" and 499.0 <= now < 516.5:
         _show(ui, draw, "The gap as a percent of the price.", (
             (499.0, "900 ÷ 27,630 ≈ 3.3%"),
-            (499.0, "That is 3.3 percent of the price."),
-            (499.0, "27,630 = 24,930 + 900 × 3"),
+            (504.0, "That is well above 0.2 percent."),
+            (508.0, "Lesson 5 tests a gap against this fee."),
+            (512.0, "You do not pick a gap in this lesson."),
         ), now)
         ui.draw_footer(draw)
         return True
@@ -538,6 +556,10 @@ def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
         ui.draw_footer(draw)
         return True
     return False
+
+
+def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
+    return _try_inner(ui, draw, lesson, now, words)
 
 
 def _amount_at(words: list, tokens: tuple[str, ...]) -> float | None:

@@ -610,6 +610,22 @@ def paint(ui, base, shot: dict, local: float) -> None:
     lesson = str(shot.get("lesson_id") or "")
     words, now = ui._abs_words(shot, local)
     import figures
+    import marks
+    real_footer = ui.draw_footer
+
+    def wrapped(image):
+        marks.paint(ui, image, lesson, now)
+        real_footer(image)
+
+    ui.draw_footer = wrapped
+    try:
+        _paint_card(ui, base, shot, draw, lesson, words, now)
+    finally:
+        ui.draw_footer = real_footer
+
+
+def _paint_card(ui, base, shot, draw, lesson, words, now) -> None:
+    import figures
     if figures.try_paint(ui, draw, lesson, now, words):
         return
     headline, body, kind, example = lookup(lesson, now, words)
