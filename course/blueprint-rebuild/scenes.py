@@ -607,6 +607,9 @@ def _venue(ui, draw, now: float) -> None:
         draw.rounded_rectangle([560, 280, 1360, 640], 16, outline=ui.CYAN, width=4)
         draw.ellipse([640, 340, 820, 520], outline=ui.CYAN, width=4)
         _text(ui, draw, "Identity", (900, 380), 48, ui.WHITE)
+        # Two ruled lines on the card, clear of the portrait.
+        draw.line([(640, 560), (1240, 560)], fill=ui.CYAN, width=3)
+        draw.line([(640, 600), (1240, 600)], fill=ui.WHITE, width=3)
         if now >= 364.0:
             draw.ellipse([1180, 340, 1340, 500], outline=ui.CYAN, width=4)
             draw.line([(1210, 430), (1250, 470)], fill=ui.CYAN, width=6)
@@ -617,6 +620,8 @@ def _venue(ui, draw, now: float) -> None:
         _head(ui, draw, "AUSTRAC keeps a public register.")
         draw.rounded_rectangle([400, 300, 1520, 660], 12, outline=ui.CYAN, width=4)
         _text(ui, draw, "Public register", (560, 360), 48, ui.WHITE)
+        draw.line([(480, 500), (1080, 500)], fill=ui.CYAN, width=3)
+        draw.line([(480, 580), (1080, 580)], fill=ui.WHITE, width=3)
         if now >= 380.0:
             draw.ellipse([1180, 340, 1420, 580], outline=ui.WHITE, width=6)
             draw.line([(1380, 540), (1500, 660)], fill=ui.WHITE, width=6)
@@ -661,13 +666,16 @@ def _venue(ui, draw, now: float) -> None:
 
 def _moneysmart(ui, draw, later: bool) -> None:
     draw.rounded_rectangle([360, 280, 1560, 640], 16, outline=ui.CYAN, width=4)
+    # Ruled lines of the note, clear of the border and of the words.
+    draw.line([(520, 560), (1400, 560)], fill=ui.CYAN, width=3)
+    draw.line([(520, 600), (1400, 600)], fill=ui.WHITE, width=3)
     if later:
         _text(ui, draw, "Name the pair.", (520, 340), 40, ui.WHITE)
         _text(ui, draw, "Name the range.", (520, 420), 40, ui.WHITE)
         _text(ui, draw, "Name the gaps and the stop.", (520, 500), 40, ui.CYAN)
         return
     _text(ui, draw, "Moneysmart", (560, 360), 56, ui.WHITE)
-    _text(ui, draw, "Scam warnings.", (560, 480), 40, ui.CYAN)
+    _text(ui, draw, "Scam warnings.", (560, 460), 40, ui.CYAN)
 
 
 def _glossary(ui, draw, more: bool) -> None:
@@ -678,7 +686,8 @@ def _glossary(ui, draw, more: bool) -> None:
     for name, meaning in rows:
         _text(ui, draw, name, (200, y), 36, ui.CYAN)
         _text(ui, draw, meaning, (480, y), 32, ui.WHITE)
-        y += 80
+        draw.line([(200, y + 48), (1500, y + 48)], fill=ui.CYAN, width=3)
+        y += 90
 
 
 def _pair(ui, draw, stage: int) -> None:
@@ -742,11 +751,17 @@ def _notebook_lines(ui, draw, stage: int) -> None:
 
 
 def _bring(ui, draw, more: bool) -> None:
-    _text(ui, draw, "What you need", (240, 280), 56, ui.WHITE)
+    """A page with a line under each thing to bring."""
+    draw.rounded_rectangle([220, 240, 1000, 680], 16, outline=ui.CYAN, width=4)
+    _text(ui, draw, "What you need", (260, 270), 48, ui.WHITE)
+    # The lines to fill sit beside the page, clear of the words.
+    draw.line([(1100, 360), (1700, 360)], fill=ui.CYAN, width=3)
+    draw.line([(1100, 460), (1700, 460)], fill=ui.CYAN, width=3)
+    draw.line([(1100, 560), (1700, 560)], fill=ui.WHITE, width=3)
     if more:
-        _text(ui, draw, "Bring the range.", (240, 400), 40, ui.CYAN)
-        _text(ui, draw, "Bring the gaps.", (240, 480), 40, ui.CYAN)
-        _text(ui, draw, "Bring the stop rule.", (240, 560), 40, ui.CYAN)
+        _text(ui, draw, "Bring the range.", (280, 360), 36, ui.CYAN)
+        _text(ui, draw, "Bring the gaps.", (280, 450), 36, ui.CYAN)
+        _text(ui, draw, "Bring the stop rule.", (280, 540), 36, ui.CYAN)
 
 
 def _three_pairs(ui, draw, stage: int, hot: int = 0, above: bool = False, grey: bool = False) -> None:
@@ -823,6 +838,9 @@ def _switch_off(ui, draw, off: bool, now: float = 0) -> None:
         _text(ui, draw, "That switch can send money out.", (360, 600), 32, ui.CYAN)
     if now >= 555.2:
         _text(ui, draw, "This lesson sends nothing.", (980, 640), 32, ui.WHITE)
+    # Two rules under the control, clear of the caption band.
+    draw.line([(400, 690), (1200, 690)], fill=ui.CYAN, width=3)
+    draw.line([(400, 720), (1200, 720)], fill=ui.WHITE, width=3)
 
 
 def _past_top(ui, draw, stage: int, now: float = 0) -> None:

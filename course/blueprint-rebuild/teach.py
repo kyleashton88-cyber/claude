@@ -546,9 +546,12 @@ def _diagram(ui, draw, kind: str, step: int, body: str) -> None:
         rows = ("Notes", "Range and the stop", "The pair", "Pretend money", "Keys stay off", "The stop sentence")
         y = 180
         for index, label in enumerate(rows):
-            box = [1020, y, 1760, y + 44]
-            _right_box(draw, box, index == hot % 6, ui)
-            _ink(ui, draw, label, (1060, y + 6), 32, ui.NAVY if index == hot % 6 else ui.WHITE)
+            # Outline only. A filled row was read as a blob, and the list stopped at five boxes.
+            box = [1020, y, 1580, y + 44]
+            _right_box(draw, box, False, ui)
+            if index == hot % 6:
+                draw.rounded_rectangle(box, 14, outline=ui.CYAN, width=4)
+            _ink(ui, draw, label, (1060, y + 6), 32, ui.WHITE)
             y += 50
         return
     if kind == "secrets":
@@ -626,7 +629,18 @@ def paint(ui, base, shot: dict, local: float) -> None:
     draw = ui.ImageDraw.Draw(base)
     lesson = str(shot.get("lesson_id") or "")
     words, now = ui._abs_words(shot, local)
-    _paint_card(ui, base, shot, draw, lesson, words, now)
+    import steps
+    real_footer = ui.draw_footer
+
+    def wrapped(active):
+        steps.paint(ui, active, lesson, now)
+        real_footer(active)
+
+    ui.draw_footer = wrapped
+    try:
+        _paint_card(ui, base, shot, draw, lesson, words, now)
+    finally:
+        ui.draw_footer = real_footer
 
 
 def _paint_card(ui, base, shot, draw, lesson, words, now) -> None:
@@ -645,7 +659,8 @@ def _paint_card(ui, base, shot, draw, lesson, words, now) -> None:
         ui.draw_footer(draw)
         return
     if kind == "gaps":
-        ui._draw_six_gaps(draw, step)
+        # One new rung about every two seconds, until all seven lines are drawn.
+        ui._draw_six_gaps(draw, min(6, int(_card_age(lesson, now) / 2.0)))
         ui.draw_footer(draw)
         return
     if kind == "range":
