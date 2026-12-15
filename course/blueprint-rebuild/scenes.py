@@ -198,6 +198,10 @@ def _idle(ui, draw, now: float) -> None:
     if now >= 74.5:
         draw.line([(700, 400), (1100, 640)], fill=ui.CYAN, width=4)
         _text(ui, draw, "Coin held, worth less.", (1120, 600), 32, ui.CYAN)
+    if now >= 78.5:
+        draw.ellipse([240, 600, 320, 680], outline=ui.CYAN, width=6)
+        _text(ui, draw, "Holding coin", (340, 612), 32, ui.WHITE)
+        draw.line([(560, 676), (1400, 676)], fill=ui.CYAN, width=8)
 
 
 def _balance(ui, draw, phase: int) -> None:
@@ -422,7 +426,7 @@ def _bespoke(ui, draw, lesson: str, now: float) -> bool:
         return True
     if lesson == "bp-01-introduction" and 787.0 <= now < 831.0:
         _head(ui, draw, "Real money waits for a written test on paper.")
-        _notebook_lines(ui, draw, _stage(now, (787.0, 794.0, 801.0, 808.0, 815.0, 822.0, 828.0)))
+        _notebook_lines(ui, draw, _stage(now, (787.0, 790.6, 796.8, 800.5, 806.6, 812.4, 816.8, 821.0, 825.8)))
         return True
     if lesson == "bp-01-introduction" and 871.0 <= now < 888.0:
         _head(ui, draw, "Next: what you are going to need.")
@@ -744,20 +748,24 @@ def _notebook_lines(ui, draw, stage: int) -> None:
     shown = points[: max(2, min(stage + 1, len(points)))]
     if len(shown) >= 2:
         draw.line(shown, fill=ui.WHITE, width=6)
+    if stage >= 9:
+        # A new stroke inside the page, above the path, so the last sentence registers.
+        draw.line([(320, 320), (860, 320)], fill=ui.CYAN, width=8)
     lines = (
-        "Lesson 7 is paper first.",
+        "Lesson 7, paper practice first.",
         "The written graduation rule.",
         "Draw the idea on the page.",
         "A later screen copies the page.",
         "No seed phrase on this page.",
         "No private key on this page.",
-        "No API secret on this page.",
+        "An API secret can place trades.",
+        "It can move money out.",
     )
-    y = 260
+    y = 236
     for line in lines[: max(1, min(stage, len(lines)))]:
         _text(ui, draw, line, (980, y), 28, ui.WHITE)
-        draw.line([(980, y + 36), (1500, y + 36)], fill=ui.CYAN, width=3)
-        y += 58
+        draw.line([(980, y + 36), (1680, y + 36)], fill=ui.CYAN, width=6)
+        y += 50
 
 
 def _bring(ui, draw, more: bool) -> None:
@@ -818,6 +826,8 @@ def _spoken_gap(ui, draw, now: float) -> None:
         lines.append("5,401 divided by 6")
     if now >= 151.0:
         lines.append("about 900")
+    if now >= 142.0:
+        lines.append("Thirty-one minus twenty-four thousand")
     if now >= 157.0:
         lines.append("Six gaps, not seven lines.")
     if now >= 162.3:

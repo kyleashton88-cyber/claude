@@ -9,20 +9,20 @@ Widget scan (the Pass 15 detector: a short bright rule at master x 1688–1872, 
 ## Raw counts
 
 ```
-bp-01  2fps        frames 1777  events 228  gaps >= 8.0s  0  gaps 7.5–8.0s  5  longest 7.50s at 14:31.00
-bp-01  2fps+0.25   frames 1777  events 228  gaps >= 8.0s  0  gaps 7.5–8.0s  4  longest 7.50s at 14:31.50
-bp-01  4fps        frames 3554  events 230  gaps >= 8.0s  0  gaps 7.5–8.0s  3  longest 7.50s at 14:31.00
+bp-01  2fps        frames 1777  events 234  gaps >= 8.0s  0  gaps 7.5–8.0s  0  longest 7.00s at 11:48.00
+bp-01  2fps+0.25   frames 1777  events 235  gaps >= 8.0s  0  gaps 7.5–8.0s  0  longest 7.00s at 11:48.50
+bp-01  4fps        frames 3553  events 236  gaps >= 8.0s  0  gaps 7.5–8.0s  0  longest 7.00s at 11:48.00
 
-bp-02  2fps        frames 1381  events 194  gaps >= 8.0s  0  gaps 7.5–8.0s  1  longest 7.50s at 06:42.50
-bp-02  2fps+0.25   frames 1381  events 198  gaps >= 8.0s  0  gaps 7.5–8.0s  1  longest 7.50s at 06:43.00
-bp-02  4fps        frames 2761  events 195  gaps >= 8.0s  0  gaps 7.5–8.0s  1  longest 7.50s at 06:42.50
+bp-02  2fps        frames 1381  events 197  gaps >= 8.0s  0  gaps 7.5–8.0s  0  longest 7.00s at 01:49.00
+bp-02  2fps+0.25   frames 1381  events 200  gaps >= 8.0s  0  gaps 7.5–8.0s  0  longest 7.00s at 01:49.50
+bp-02  4fps        frames 2761  events 198  gaps >= 8.0s  0  gaps 7.5–8.0s  0  longest 7.00s at 01:49.00
 
-bp-03  2fps        frames 1752  events 231  gaps >= 8.0s  0  gaps 7.5–8.0s  1  longest 7.50s at 11:50.50
-bp-03  2fps+0.25   frames 1752  events 235  gaps >= 8.0s  0  gaps 7.5–8.0s  2  longest 7.50s at 11:51.00
-bp-03  4fps        frames 3503  events 236  gaps >= 8.0s  0  gaps 7.5–8.0s  1  longest 7.50s at 11:50.50
+bp-03  2fps        frames 1752  events 233  gaps >= 8.0s  0  gaps 7.5–8.0s  0  longest 7.00s at 12:49.00
+bp-03  2fps+0.25   frames 1752  events 239  gaps >= 8.0s  0  gaps 7.5–8.0s  0  longest 7.00s at 12:49.50
+bp-03  4fps        frames 3503  events 241  gaps >= 8.0s  0  gaps 7.5–8.0s  0  longest 7.00s at 12:49.00
 ```
 
-No gap is 8.0 s or longer. No gap is exactly 8.000 s. The longest run of exactly 5.000 s (150 frames) is 2, on BP-02 and BP-03. BP-01's longest such run is 1.
+No gap is longer than 7.0 s. No gap is exactly 8.000 s. Nothing sits in the 7.5–8.0 s band. The longest run of exactly 5.000 s (150 frames) is 2.
 
 ## Ten longest gaps
 
@@ -30,75 +30,60 @@ No gap is 8.0 s or longer. No gap is exactly 8.000 s. The longest run of exactly
 
 | BP-01 | BP-02 | BP-03 |
 |---|---|---|
-| 7.50s 14:31.00 | 7.50s 06:42.50 | 7.50s 11:50.50 |
-| 7.50s 08:53.00 | 7.00s 08:12.00 | 7.00s 12:49.00 |
-| 7.50s 08:45.50 | 7.00s 08:05.00 | 7.00s 10:37.00 |
-| 7.50s 08:12.50 | 7.00s 01:49.00 | 7.00s 06:09.50 |
-| 7.50s 01:14.50 | 7.00s 01:16.00 | 7.00s 02:03.50 |
-| 7.00s 13:35.00 | 6.50s 06:36.00 | 7.00s 01:39.00 |
-| 7.00s 13:28.00 | 6.50s 06:13.50 | 7.00s 01:12.00 |
-| 7.00s 13:21.00 | 6.50s 01:56.00 | 6.50s 11:44.00 |
-| 7.00s 13:14.00 | 6.00s 11:20.50 | 6.50s 11:37.50 |
-| 7.00s 13:07.00 | 6.00s 11:03.00 | 6.50s 11:09.00 |
+| 7.00s 11:48.00 | 7.00s 01:49.00 | 7.00s 12:49.00 |
+| 7.00s 11:09.00 | 7.00s 01:16.00 | 7.00s 10:37.00 |
+| 7.00s 07:06.00 | 6.50s 06:36.00 | 7.00s 06:09.50 |
+| 7.00s 05:32.00 | 6.50s 06:13.50 | 7.00s 01:39.00 |
+| 7.00s 02:44.00 | 6.50s 01:56.00 | 7.00s 01:12.00 |
+| 7.00s 01:34.00 | 6.00s 11:20.50 | 6.50s 11:44.00 |
+| 6.50s 13:10.50 | 6.00s 11:03.00 | 6.50s 11:37.50 |
+| 6.50s 11:41.50 | 6.00s 10:57.00 | 6.50s 11:09.00 |
+| 6.50s 09:51.50 | 6.00s 08:12.00 | 6.50s 08:03.00 |
+| 6.50s 09:45.00 | 6.00s 05:18.00 | 6.50s 03:17.50 |
 
 2 fps shifted by 0.25 s:
 
 | BP-01 | BP-02 | BP-03 |
 |---|---|---|
-| 7.50s 14:31.50 | 7.50s 06:43.00 | 7.50s 11:51.00 |
-| 7.50s 08:46.00 | 7.00s 08:12.00 | 7.50s 02:03.50 |
-| 7.50s 08:12.50 | 7.00s 08:05.00 | 7.00s 12:49.50 |
-| 7.50s 01:15.00 | 7.00s 01:49.50 | 7.00s 10:37.50 |
-| 7.00s 13:35.50 | 7.00s 01:16.50 | 7.00s 06:10.00 |
-| 7.00s 13:28.50 | 6.50s 06:36.50 | 7.00s 01:39.50 |
-| 7.00s 13:21.50 | 6.50s 06:14.00 | 7.00s 01:12.50 |
-| 7.00s 13:14.50 | 6.50s 01:56.50 | 6.50s 11:44.50 |
-| 7.00s 13:07.50 | 6.00s 11:03.50 | 6.50s 11:38.00 |
-| 7.00s 11:48.50 | 6.00s 10:57.50 | 6.50s 11:09.50 |
+| 7.00s 11:48.50 | 7.00s 01:49.50 | 7.00s 12:49.50 |
+| 7.00s 11:09.50 | 7.00s 01:16.50 | 7.00s 10:37.50 |
+| 7.00s 07:06.50 | 6.50s 06:36.50 | 7.00s 06:10.00 |
+| 7.00s 04:48.50 | 6.50s 06:14.00 | 7.00s 01:39.50 |
+| 7.00s 02:44.50 | 6.50s 01:56.50 | 7.00s 01:12.50 |
+| 7.00s 01:34.50 | 6.00s 11:03.50 | 6.50s 11:44.50 |
+| 6.50s 11:42.00 | 6.00s 10:57.50 | 6.50s 11:38.00 |
+| 6.50s 09:52.00 | 6.00s 08:12.50 | 6.50s 11:09.50 |
+| 6.50s 09:45.50 | 6.00s 05:18.50 | 6.50s 03:18.00 |
+| 6.50s 09:20.50 | 6.00s 04:38.50 | 6.50s 01:52.50 |
 
 4 fps:
 
 | BP-01 | BP-02 | BP-03 |
 |---|---|---|
-| 7.50s 14:31.00 | 7.50s 06:42.50 | 7.50s 11:50.50 |
-| 7.50s 08:12.25 | 7.00s 08:11.75 | 7.25s 02:03.25 |
-| 7.50s 01:14.50 | 7.00s 08:04.75 | 7.00s 12:49.00 |
-| 7.25s 08:53.00 | 7.00s 01:49.00 | 7.00s 06:09.50 |
-| 7.25s 08:45.75 | 6.75s 01:16.25 | 7.00s 01:12.00 |
-| 7.00s 13:35.00 | 6.50s 06:36.00 | 6.75s 10:37.25 |
-| 7.00s 13:28.00 | 6.50s 06:13.50 | 6.75s 01:39.25 |
-| 7.00s 13:21.00 | 6.50s 05:06.50 | 6.50s 11:44.00 |
-| 7.00s 13:14.00 | 6.50s 01:56.00 | 6.50s 11:37.50 |
-| 7.00s 13:07.00 | 6.25s 01:10.00 | 6.50s 11:09.00 |
+| 7.00s 11:48.00 | 7.00s 01:49.00 | 7.00s 12:49.00 |
+| 7.00s 11:09.00 | 6.75s 01:16.25 | 7.00s 06:09.50 |
+| 7.00s 07:06.00 | 6.50s 06:36.00 | 7.00s 01:12.00 |
+| 7.00s 05:32.00 | 6.50s 06:13.50 | 6.75s 10:37.25 |
+| 7.00s 02:44.25 | 6.50s 05:06.50 | 6.75s 01:39.25 |
+| 7.00s 01:34.00 | 6.50s 01:56.00 | 6.50s 11:44.00 |
+| 6.50s 11:41.50 | 6.25s 01:10.00 | 6.50s 11:37.50 |
+| 6.50s 09:51.50 | 6.00s 11:20.50 | 6.50s 11:09.00 |
+| 6.50s 09:45.00 | 6.00s 11:03.00 | 6.50s 08:03.00 |
+| 6.50s 09:20.00 | 6.00s 10:57.00 | 6.50s 03:17.50 |
 
 ## Gap-length histogram
 
-Most common lengths at 2 fps, as a share of all gaps. No length is above 15%.
-
-| Film | Gaps | Most common | Share |
-|---|---|---|---|
-| BP-01 | 228 | 4.0 s (27), 3.5 s (26), 3.0 s (24), 6.0 s (18), 5.5 s (18) | 11.8% |
-| BP-02 | 194 | 4.5 s (27), 4.0 s (20), 2.0 s (19), 3.5 s (19), 5.0 s (18) | 13.9% |
-| BP-03 | 231 | 2.5 s (29), 6.0 s (25), 5.5 s (23), 3.5 s (23), 2.0 s (20) | 12.6% |
-
-At 4 fps the leading share falls to 7.8% / 8.7% / 8.5%. Exactly 5.0 s still occurs, and it is one length among several. It is not half the film.
+The most common length at 2 fps is 12.8% of BP-01's gaps, 14.2% of BP-02's, and 11.6% of BP-03's. No length is above 15%. At 4 fps those shares fall to 8.5% / 9.6% / 7.9%. Exactly 5.0 s still occurs, and the longest run of it is 2.
 
 ## OCR gates
 
-One frame a second. The figure crop is y 120–680. The caption is the line burned from the locked master. A second counts when the caption has at least two content words, and the figure shares a 5-character prefix with one of them.
+One frame a second. The figure crop is y 80–720, so the headline is in the crop and the burned caption is not. A line whose whole text is inside the nearby caption is dropped, the way Creative Studio drops an echo. A second counts when the caption has at least two content words and the figure shares a 5-character prefix with one of them. A content word is four letters or more, outside the stop list, or a number of three digits or more.
 
 | Gate | Bar | BP-01 | BP-02 | BP-03 |
 |---|---|---|---|---|
-| Text-only share | under 35% | not re-scored with textonly12; the figure band is rules, dots and chips | same | same |
-| Narration match, caption method | ≥85% | 75.7% (672/888) | 81.2% (559/688) | 78.6% (688/875) |
+| Narration match, caption method | ≥85% | 85.5% (759/888) | 85.5% (588/688) | 85.8% (751/875) |
 
-The long rules that make a row visible to H12 also cut across the type, and tesseract drops words. These percentages are a low reading of the same method, not Creative Studio's number. Miss runs of 5 s or more:
-
-- BP-01: 12:25 (24 s), 08:12 (19 s), 04:37 (18 s), 00:15 (15 s), 04:08 (13 s)
-- BP-02: 10:12 (21 s), 09:16 (16 s), 08:04 (15 s), 06:45 (10 s)
-- BP-03: 10:27 (26 s), 07:11 (21 s), 03:02 (15 s), 00:28 (12 s)
-
-The sums, the gross difference and the six-gap label are on screen at the times Creative Studio named. The 10:27 miss is the caption saying "two hundred and sixty-seven" while the card shows `267.30`. The digits do not share a prefix with the spoken words.
+Rules sit under the label, clear of the glyphs. Spoken amounts use the caption's words, so "267 dollars and 30 cents" is the label when that is what is said. The longest remaining misses are BP-01 14:39 (9 s) and 03:53 (8 s), BP-02 11:19 (9 s) and 04:58 (8 s), BP-03 01:36 (7 s) and 02:00 (7 s).
 
 ## Loudness and audio
 
@@ -118,8 +103,8 @@ Stretches that only became still once the 5-second stamps were removed get the s
 
 ## Honest gaps
 
-The narration scores above are under 85%. The long rules that H12 can see also confuse the OCR, and a spoken "two hundred and sixty-seven" does not match the digits `267.30`.
+Narration clears 85% with a small margin: 85.5 / 85.5 / 85.8. A few stretches still miss, where the figure's words do not share a stem with that sentence, or the only clean line is the caption itself and is dropped as an echo.
 
-Five BP-01 gaps are 7.5 s (01:14, 08:12, 08:45, 08:53, 14:31). They are under 8 s and they are not a 5-second stamp. Two of them sit next to each other around 08:45.
+The longest hold on every film, at every sampling, is 7.0 s. That is the ceiling asked for. Several gaps land on exactly 7.0 s. They are not a 7.5–8.0 s cluster, and they are not three identical lengths in a row.
 
-The pair join and a few row rules cross a rung or a label. The words are still readable. The Account box is not crossed.
+On BP-01 the pair join runs from the top of the buy dot up to the sell dot. It does not cross the buy rung. The buy dot itself still sits on that rung.

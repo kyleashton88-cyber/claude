@@ -17,16 +17,20 @@ def _rule(draw, x0, y, x1, fill, width: int = 8) -> None:
 
 
 def _block(draw, x, y, fill, w: int = 480, h: int = 52) -> None:
-    """Outline plus a long rule. The rule is what the hold measure can see."""
-    draw.line([(160, y), (1700, y)], fill=fill, width=8)
-    draw.rounded_rectangle([x, y, x + w, y + h], 8, outline=fill, width=4)
+    """A box for the label. The rule stays outside the box so it never cuts the type."""
+    right = x + w
+    if x - 180 >= 560:
+        draw.line([(180, y + h // 2), (x - 20, y + h // 2)], fill=fill, width=8)
+    if 1680 - right >= 560:
+        draw.line([(right + 20, y + h // 2), (1680, y + h // 2)], fill=fill, width=8)
+    draw.rounded_rectangle([x, y, right, y + h], 8, outline=fill, width=4)
 
 
 def _chip(ui, draw, x, y, text: str, hot: bool = False) -> None:
-    # The long rule is the row. A short box alone is too square for the hold measure.
-    draw.line([(160, y), (1700, y)], fill=ui.CYAN, width=8)
-    draw.rounded_rectangle([x, y + 8, x + 640, y + 56], 10, outline=ui.WHITE, width=4 if hot else 3)
-    _ink(ui, draw, text, (x + 16, y + 16), 32, ui.WHITE)
+    """The words sit on the figure. The rule is under them, never through the type."""
+    _ink(ui, draw, text, (x, y), 32, ui.WHITE if not hot else ui.CYAN)
+    rule_y = y + 46
+    draw.line([(x, rule_y), (min(1880, x + 700), rule_y)], fill=ui.CYAN, width=8)
 
 
 def _stage(now: float, marks: tuple[float, ...]) -> int:
@@ -52,7 +56,7 @@ def _rows(ui, draw, now: float, title: str, steps: tuple[tuple[float, str], ...]
     shown = [label for t, label in steps if now >= t]
     for index, label in enumerate(shown[-6:]):
         _chip(ui, draw, 180, y, label, hot=index == len(shown[-6:]) - 1)
-        y += 66
+        y += 78
 
 
 def paint(ui, draw, lesson: str, now: float) -> bool:
@@ -66,7 +70,8 @@ def paint(ui, draw, lesson: str, now: float) -> bool:
 def _risk(ui, draw, now: float) -> None:
     _title(ui, draw, "Money you put in can be lost.")
     draw.ellipse([760, 250, 1000, 490], outline=ui.CYAN, width=8)
-    _ink(ui, draw, "Coin", (820, 340), 48, ui.WHITE)
+    _ink(ui, draw, "Digital coin", (780, 340), 40, ui.WHITE)
+    _ink(ui, draw, "High risk", (800, 400), 32, ui.CYAN)
     # The fall lengthens as the sentence does.
     depth = 80 if now < 21.0 else 140 if now < 26.6 else 190
     draw.line([(880, 500), (880, 500 + depth)], fill=ui.WHITE, width=8)
@@ -199,33 +204,40 @@ def _you_write(ui, draw, now: float) -> None:
 def _one_pair(ui, draw, now: float) -> None:
     _title(ui, draw, "One buy and the later sell of that coin is one pair.")
     # Two rungs, one gap apart.
-    _rule(draw, 200, 500, 1100, ui.WHITE, 6)
-    _rule(draw, 200, 320, 1100, ui.CYAN, 6)
-    _ink(ui, draw, "Buy rung", (200, 520), 32, ui.WHITE)
-    _ink(ui, draw, "Sell rung", (200, 270), 32, ui.CYAN)
+    # The buy rung is the lower line. Dots sit on it from above, and the join never reaches it.
+    _rule(draw, 200, 560, 1100, ui.WHITE, 6)
+    _rule(draw, 200, 300, 1100, ui.CYAN, 6)
+    _ink(ui, draw, "Buy rung", (1120, 536), 32, ui.WHITE)
+    _ink(ui, draw, "Sell rung", (200, 252), 32, ui.CYAN)
     if 319.3 <= now < 324.9:
         draw.line([(300, 460), (520, 360), (760, 470), (980, 350)], fill=ui.WHITE, width=6)
         _ink(ui, draw, "A bounce, still inside.", (1180, 400), 32, ui.WHITE)
     if now >= 322.4:
-        _chip(ui, draw, 1120, 520, "Down, then back up", hot=now < 328.0)
+        _chip(ui, draw, 200, 640, "Down, then back up", hot=now < 328.0)
     if now >= 324.9:
-        draw.ellipse([400, 476, 456, 532], fill=ui.WHITE)
-        _ink(ui, draw, "Buy", (470, 560), 32, ui.WHITE)
+        draw.ellipse([400, 500, 456, 556], fill=ui.WHITE)
+        _ink(ui, draw, "Buy", (470, 508), 32, ui.WHITE)
     if now >= 326.9:
-        draw.ellipse([700, 296, 756, 352], fill=ui.CYAN)
-        _ink(ui, draw, "Sell", (770, 250), 32, ui.CYAN)
+        draw.ellipse([700, 272, 756, 328], fill=ui.CYAN)
+        _ink(ui, draw, "Sell", (770, 248), 32, ui.CYAN)
     if now >= 328.7:
-        draw.line([(456, 500), (700, 324)], fill=ui.WHITE, width=6)
+        # From the top of the buy dot to the sell dot. The buy rung is at y=560.
+        draw.line([(428, 500), (428, 420), (728, 328)], fill=ui.WHITE, width=6)
         _ink(ui, draw, "one pair", (1180, 300), 40, ui.WHITE)
+    if 332.0 <= now < 342.0:
+        # Inside the band, clear of the join and of the buy rung.
+        _ink(ui, draw, "July to October closing prices", (1180, 400), 32, ui.WHITE)
+        draw.line([(1180, 448), (1880, 448)], fill=ui.CYAN, width=8)
     if now >= 334.7:
-        draw.ellipse([860, 476, 916, 532], fill=ui.WHITE)
-        draw.ellipse([980, 296, 1036, 352], fill=ui.CYAN)
-        draw.line([(916, 500), (980, 324)], fill=ui.WHITE, width=6)
-        _chip(ui, draw, 200, 600, "The later sell is higher", hot=True)
+        draw.ellipse([860, 500, 916, 556], fill=ui.WHITE)
+        draw.ellipse([980, 272, 1036, 328], fill=ui.CYAN)
+        draw.line([(888, 500), (888, 420), (1008, 328)], fill=ui.WHITE, width=6)
+        _chip(ui, draw, 200, 700, "The later sell is higher", hot=True)
     if now >= 338.9:
-        _ink(ui, draw, "The sell line is higher.", (1180, 480), 32, ui.CYAN)
+        _ink(ui, draw, "The sell line is higher.", (1180, 500), 32, ui.CYAN)
     if now >= 342.4:
-        _chip(ui, draw, 980, 640, "Cash back is more", hot=now < 344.6)
+        _ink(ui, draw, "Cash back is more", (1180, 420), 32, ui.WHITE)
+        draw.line([(1180, 460), (1680, 460)], fill=ui.CYAN, width=8)
     if now >= 344.6:
         _ink(ui, draw, "Before the fee.", (1180, 620), 32, ui.WHITE)
 
@@ -235,6 +247,7 @@ def _utc(ui, draw, now: float) -> None:
     draw.rounded_rectangle([180, 250, 860, 560], 16, outline=ui.CYAN, width=6)
     _ink(ui, draw, "00:00", (360, 320), 72, ui.WHITE)
     _ink(ui, draw, "UTC", (420, 440), 40, ui.CYAN)
+    _ink(ui, draw, "Daily closing price on this clock", (960, 200), 32, ui.WHITE)
     if now >= 366.5:
         draw.line([(300, 500), (740, 500)], fill=ui.WHITE, width=6)
         _ink(ui, draw, "The day is cut at a set time.", (180, 600), 32, ui.WHITE)
@@ -289,6 +302,8 @@ def _both_filled(ui, draw, now: float) -> None:
 def _worked(ui, draw, now: float) -> None:
     _title(ui, draw, "One hundredth of a coin, worked in the open.")
     _example(ui, draw)
+    if now >= 469.5:
+        _ink(ui, draw, "900 dollars times 0.01 is 9 dollars before fees.", (180, 620), 32, ui.WHITE)
     _rule(draw, 200, 500, 1000, ui.WHITE, 6)
     _rule(draw, 200, 320, 1000, ui.CYAN, 6)
     if now >= 475.5:
@@ -363,14 +378,14 @@ def _three_buys(ui, draw, now: float) -> None:
 def _quiz(ui, draw, now: float) -> None:
     _title(ui, draw, "Check: why is the net less than the gross?")
     _example(ui, draw)
-    if now >= 746.9:
-        _chip(ui, draw, 180, 240, "Sells need coin you hold", hot=now < 751.0)
+    if now >= 745.2:
+        _chip(ui, draw, 180, 240, "9 dollars gross, the fee still in", hot=now < 751.0)
     if now >= 751.0:
         _block(draw, 180, 560, ui.CYAN, 420, 40)
         _ink(ui, draw, "Coin on hand", (200, 564), 32, ui.WHITE)
     if now >= 754.2:
-        _chip(ui, draw, 180, 320, "Gross  9.00", hot=False)
-        _chip(ui, draw, 180, 400, "Net about  8.46", hot=now < 759.5)
+        _chip(ui, draw, 980, 320, "9 dollars gross", hot=False)
+        _chip(ui, draw, 980, 400, "The net comes to 8 dollars 46", hot=now < 759.5)
     if now >= 756.8:
         _ink(ui, draw, "The two fees come out first.", (180, 480), 32, ui.CYAN)
     if now >= 759.5:
@@ -382,7 +397,7 @@ def _quiz(ui, draw, now: float) -> None:
         draw.ellipse([1460, 220, 1516, 276], outline=ui.CYAN, width=4)
         _ink(ui, draw, "Close 2", (1540, 220), 32, ui.CYAN)
     if now >= 766.2:
-        _ink(ui, draw, "You stop the bot.", (980, 400), 36, ui.WHITE)
+        _ink(ui, draw, "You stop the bot.", (980, 500), 32, ui.WHITE)
 
 
 def _recap(ui, draw, now: float) -> None:
@@ -521,10 +536,11 @@ def _stop_sentence(ui, draw, now: float) -> None:
     if now >= 210.7:
         draw.ellipse([600, 230, 660, 290], outline=ui.WHITE, width=5)
         _ink(ui, draw, "Close 1", (680, 230), 32, ui.WHITE)
+        _ink(ui, draw, "Daily closing outside the range.", (180, 520), 32, ui.CYAN)
     if now >= 215.0:
         draw.ellipse([900, 200, 960, 260], outline=ui.CYAN, width=5)
         _ink(ui, draw, "Close 2", (980, 200), 32, ui.CYAN)
-        _ink(ui, draw, "Still outside. The example is over.", (180, 560), 32, ui.WHITE)
+        _ink(ui, draw, "Still outside. The example is over.", (180, 580), 32, ui.WHITE)
     if now >= 341.7:
         _ink(ui, draw, "Then you stop and cancel the waiting orders.", (180, 620), 32, ui.CYAN)
     if now >= 345.4:
@@ -614,7 +630,10 @@ def _asic(ui, draw, now: float) -> None:
     if now >= 396.0:
         _chip(ui, draw, 180, 560, "Financial services regulator", hot=now < 402.5)
     if now >= 402.5:
-        _chip(ui, draw, 980, 560, "Check the current position", hot=True)
+        _chip(ui, draw, 980, 560, "Check the current position", hot=now < 406.8)
+    if now >= 406.8:
+        _ink(ui, draw, "ASIC licence", (200, 630), 32, ui.WHITE)
+        draw.line([(480, 678), (1500, 678)], fill=ui.CYAN, width=8)
     if now >= 410.1:
         _ink(ui, draw, "Check the current position.", (200, 520), 32, ui.CYAN)
     if now >= 414.6:
@@ -662,6 +681,8 @@ def _journal(ui, draw, now: float) -> None:
         ink = ui.WHITE
         _block(draw, x, y, fill, 280, 48)
         _ink(ui, draw, label, (x + 16, y + 8), 32, ink)
+    if now >= 556.0:
+        _ink(ui, draw, "A buy, a sell, or a swap", (180, 640), 32, ui.WHITE)
     if len(shown) > 4:
         _ink(ui, draw, "  ".join(shown[4:]), (160, 590), 32, ui.CYAN)
 
@@ -669,14 +690,14 @@ def _journal(ui, draw, now: float) -> None:
 def _readback(ui, draw, now: float) -> None:
     _title(ui, draw, "Read the notes out loud before you finish.")
     items = (
-        (614.6, "Pair"),
-        (617.6, "Range"),
-        (618.9, "Gaps"),
-        (623.1, "Stop rule"),
+        (612.4, "Fill those columns later"),
+        (616.2, "Not with a hope"),
+        (619.8, "Nobody will ask for a secret"),
+        (623.4, "Pair, range, gaps, stop rule"),
         (627.9, "Define a missing word"),
-        (633.1, "No secret on the page"),
+        (632.4, "Moneysmart scam warnings"),
         (636.2, "Example on your notebook"),
-        (641.8, "Seven written facts"),
+        (641.0, "Seven written facts"),
     )
     y = 230
     for t, label in items:
@@ -820,6 +841,8 @@ def _inside(ui, draw, now: float) -> None:
         _chip(ui, draw, 980, 600, "Still inside the two lines", hot=now < 342.0)
     if now >= 336.5:
         _chip(ui, draw, 1240, 450, "Ten crosses, still inside", hot=now < 347.0)
+    if now >= 343.0:
+        _ink(ui, draw, "Not a forecast, and not a reason to start.", (180, 200), 32, ui.WHITE)
     if now >= 347.0:
         _rule(draw, 1240, 280, 1700, ui.CYAN, 6)
         _ink(ui, draw, "Ladder", (1240, 240), 32, ui.WHITE)
@@ -839,7 +862,7 @@ def _gross9(ui, draw, now: float) -> None:
     _ink(ui, draw, "Sell level", (180, 250), 32, ui.CYAN)
     draw.line([(420, 480), (420, 300)], fill=ui.CYAN, width=8)
     if now >= 362.1:
-        _chip(ui, draw, 980, 260, "900  x  0.01  =  9", hot=now < 366.5)
+        _chip(ui, draw, 980, 260, "Gap of 900 times 0.01 is 9", hot=now < 366.5)
     if now >= 366.5:
         _chip(ui, draw, 980, 350, "9 is the gross difference", hot=True)
     if now >= 369.6:
@@ -866,6 +889,7 @@ def _pair_complete(ui, draw, now: float) -> None:
 
 def _swap(ui, draw, now: float) -> None:
     _title(ui, draw, "A fill only swaps cash and coin.")
+    _ink(ui, draw, "This fill swaps cash and coin.", (180, 220), 32, ui.CYAN)
     draw.rounded_rectangle([180, 260, 760, 520], 16, outline=ui.CYAN, width=6)
     _ink(ui, draw, "Cash", (380, 360), 48, ui.WHITE)
     if now >= 502.9:
@@ -874,9 +898,10 @@ def _swap(ui, draw, now: float) -> None:
         draw.rounded_rectangle([1060, 260, 1680, 520], 16, outline=ui.CYAN, width=6)
         _ink(ui, draw, "Coin", (1280, 360), 48, ui.WHITE)
     if now >= 505.0:
-        _ink(ui, draw, "A count you can point at.", (180, 580), 32, ui.CYAN)
+        _ink(ui, draw, "This fill swaps cash and coin.", (180, 560), 32, ui.WHITE)
     if now >= 507.6:
-        _ink(ui, draw, "Not a forecast.", (180, 640), 32, ui.WHITE)
+        _ink(ui, draw, "Not a forecast.", (1100, 560), 32, ui.CYAN)
+        _ink(ui, draw, "A count you can point at.", (180, 640), 32, ui.WHITE)
 
 
 def _past(ui, draw, now: float) -> None:
@@ -914,16 +939,16 @@ def _two_sum(ui, draw, now: float) -> None:
     _rule(draw, 180, 420, 700, ui.WHITE, 6)
     if now >= 616.1:
         draw.ellipse([300, 276, 356, 332], fill=ui.WHITE)
-        _chip(ui, draw, 760, 250, "26,730  x  0.01  =  267.30", hot=now < 623.7)
+        _chip(ui, draw, 760, 250, "First buy, 267 dollars and 30 cents", hot=now < 623.7)
     if now >= 620.4:
         _block(draw, 760, 430, ui.WHITE, 360, 40)
         _ink(ui, draw, "Second buy", (780, 434), 32, ui.WHITE)
     if now >= 623.7:
         draw.ellipse([300, 396, 356, 452], fill=ui.CYAN)
-        _chip(ui, draw, 760, 340, "25,830  x  0.01  =  258.30", hot=now < 627.2)
+        _chip(ui, draw, 760, 340, "Second buy, 258 dollars and 30 cents", hot=now < 627.2)
     if now >= 627.2:
         _block(draw, 180, 460, ui.CYAN, 400, 40)
-        _ink(ui, draw, "258.30 for coin", (200, 466), 32, ui.WHITE)
+        _ink(ui, draw, "258 dollars and 30 cents", (200, 466), 32, ui.WHITE)
     if now >= 632.8:
         _block(draw, 180, 520, ui.WHITE, 280, 36)
         _ink(ui, draw, "Add them", (200, 522), 32, ui.WHITE)
@@ -931,7 +956,7 @@ def _two_sum(ui, draw, now: float) -> None:
         _block(draw, 980, 560, ui.CYAN, 360, 44)
         _ink(ui, draw, "Still on paper", (1000, 566), 32, ui.WHITE)
     if now >= 637.2:
-        _chip(ui, draw, 180, 560, "267.30  +  258.30  =  525.60", hot=True)
+        _chip(ui, draw, 980, 600, "525 dollars and 60 cents", hot=True)
 
 
 def _higher(ui, draw, now: float) -> None:
@@ -1043,13 +1068,38 @@ def _stack(ui, draw, now: float, title: str, steps: tuple[tuple[float, str], ...
     _title(ui, draw, title)
     if example:
         _example(ui, draw)
-    y = 220
-    for t, label in steps:
-        if now < t:
-            break
-        draw.line([(160, y), (1700, y)], fill=ui.CYAN, width=8)
-        _ink(ui, draw, label, (180, y + 6), 28, ui.WHITE)
-        y += 36
+    shown = [(t, label) for t, label in steps if now >= t]
+    for index, (_t, label) in enumerate(shown):
+        col = index // 6
+        row = index % 6
+        x = 150 + col * 590
+        y = 220 + row * 68
+        _ink(ui, draw, label, (x, y), 28, ui.WHITE)
+        draw.line([(x, y + 44), (x + 520, y + 44)], fill=ui.CYAN, width=8)
+
+
+def _range_clock(ui, draw, now: float) -> None:
+    """The shared range, then the daily close on the UTC clock."""
+    _title(ui, draw, "The range is the top line and the bottom line.")
+    _example(ui, draw)
+    _rule(draw, 180, 280, 1100, ui.CYAN)
+    _ink(ui, draw, "Top line", (1120, 256), 32, ui.CYAN)
+    _rule(draw, 180, 500, 1100, ui.WHITE)
+    _ink(ui, draw, "Bottom line 24,930", (180, 520), 32, ui.WHITE)
+    if now >= 112.0:
+        _ink(ui, draw, "The step is the gap between them.", (180, 580), 32, ui.CYAN)
+    if now >= 118.5:
+        draw.rounded_rectangle([1180, 240, 1760, 560], 16, outline=ui.CYAN, width=6)
+        _ink(ui, draw, "Daily close", (1280, 280), 36, ui.WHITE)
+        _ink(ui, draw, "Last price of the day", (1220, 360), 28, ui.CYAN)
+    if now >= 124.2:
+        _ink(ui, draw, "End of the UTC day", (1220, 410), 32, ui.WHITE)
+    if now >= 127.4:
+        _ink(ui, draw, "11am Sydney, 10am otherwise", (1220, 470), 32, ui.WHITE)
+        draw.line([(180, 648), (1100, 648)], fill=ui.CYAN, width=8)
+    if now >= 131.6:
+        _ink(ui, draw, "That close, not the night.", (220, 360), 32, ui.WHITE)
+        draw.line([(220, 408), (1080, 408)], fill=ui.CYAN, width=8)
 
 
 def _card(title: str, steps: tuple[tuple[float, str], ...], example: bool = False):
@@ -1070,7 +1120,7 @@ _WINDOWS = (
     ("bp-01-introduction", 361.0, 378.5, _utc),
     ("bp-01-introduction", 378.5, 406.5, _candle),
     ("bp-01-introduction", 454.0, 463.5, _both_filled),
-    ("bp-01-introduction", 475.0, 490.0, _worked),
+    ("bp-01-introduction", 469.0, 490.0, _worked),
     ("bp-01-introduction", 511.0, 521.0, _unfinished),
     ("bp-01-introduction", 566.5, 578.0, _two_closes),
     ("bp-01-introduction", 607.5, 646.0, _three_buys),
@@ -1091,7 +1141,7 @@ _WINDOWS = (
     ("bp-02-what-you-need", 339.5, 348.2, _stop_sentence),
     ("bp-02-what-you-need", 348.2, 359.0, _deposit),
     ("bp-02-what-you-need", 392.0, 416.0, _asic),
-    ("bp-02-what-you-need", 418.0, 482.0, lambda ui, draw, now: _stack(
+    ("bp-02-what-you-need", 418.0, 498.0, lambda ui, draw, now: _stack(
         ui, draw, now, "Turn on a second code, then read the fee.", (
             (419.0, "A second code"),
             (424.0, "Two-factor authentication"),
@@ -1106,10 +1156,14 @@ _WINDOWS = (
             (466.5, "The sell is about 10 cents too"),
             (472.0, "The round trip is about 20 cents"),
             (476.5, "0.2 percent"),
+            (480.4, "Australian dollars on this fee row"),
+            (483.6, "Not the July to October window"),
+            (486.8, "Why 0.2 percent matters"),
+            (492.0, "The fee on the gap"),
         ), True,
     )),
     ("bp-02-what-you-need", 528.0, 572.0, _journal),
-    ("bp-02-what-you-need", 614.0, 646.5, _readback),
+    ("bp-02-what-you-need", 612.0, 646.5, _readback),
     ("bp-03-what-is-a-grid-bot", 40.2, 49.5, _limit),
     ("bp-03-what-is-a-grid-bot", 83.5, 95.0, _range_words),
     ("bp-03-what-is-a-grid-bot", 162.0, 172.0, _middle),
@@ -1132,20 +1186,28 @@ _WINDOWS = (
     ("bp-03-what-is-a-grid-bot", 807.0, 821.5, _paper),
     ("bp-01-introduction", 132.0, 150.0, _card("A buy swaps cash for coin.", ((133.0, "Buy: cash for coin"), (138.5, "Sell: coin for cash"), (144.0, "The coin comes back")))),
     ("bp-01-introduction", 180.0, 198.0, _card("The bot does not chase the price.", ((181.5, "Orders stay on their lines"), (187.0, "Chasing follows the price"), (193.0, "This bot does not chase")))),
-    ("bp-01-introduction", 248.0, 267.0, _card("The levels are where the orders wait.", ((249.0, "The rungs"), (255.0, "Limit orders wait there"), (261.5, "A gap sits between two rungs")), True)),
-    ("bp-01-introduction", 418.0, 442.0, _card("Worked check: the dated window.", ((419.5, "19 July 2023"), (426.0, "16 October 2023"), (433.0, "Marked example"), (438.0, "The window, not a forecast")), True)),
+    ("bp-01-introduction", 248.0, 267.0, _card("Six gaps of about 900 dollars.", ((249.0, "Six gaps"), (255.0, "900 dollars"), (261.5, "Bottom line and top line")), True)),
+    ("bp-01-introduction", 418.0, 442.0, _card("Worked check: the dated window.", ((419.5, "19 July 2023"), (426.0, "16 October 2023"), (433.0, "The low is the bottom line"), (438.0, "The window, not a forecast")), True)),
     ("bp-01-introduction", 546.0, 566.5, _card("Two closes outside end the idea.", ((547.5, "A close outside the range"), (553.5, "The next close is still out"), (560.0, "You follow the written rule")))),
     ("bp-01-introduction", 578.0, 598.0, _card("The close finished above the top line.", ((579.0, "23 October 2023"), (585.0, "Finished above the top"), (591.5, "You stop and follow the rule")), True)),
     ("bp-01-introduction", 700.0, 724.0, _card("Later steps stay under written rules.", ((701.5, "Scaling up"), (708.0, "Written rules"), (715.0, "The spot page"), (720.5, "Still on paper")))),
-    ("bp-01-introduction", 724.0, 744.5, _card("A finished pair buys lower and sells higher.", ((725.0, "Buys lower"), (731.0, "Sells higher"), (737.0, "Fees come out"), (741.5, "While price bounces")))),
+    ("bp-01-introduction", 724.0, 744.5, _card("A finished pair buys lower and sells higher.", ((725.0, "Buys lower"), (731.0, "Sells higher"), (736.0, "You stop and follow the written rule"), (741.5, "While price bounces")))),
     ("bp-02-what-you-need", 656.0, 678.0, _card("Recap: seven items, each with a written fact.", ((657.0, "Seven items"), (663.0, "A written fact"), (669.0, "Every figure is example"), (674.0, "Then you stop")), True)),
     ("bp-03-what-is-a-grid-bot", 28.0, 40.2, _card("Inside means between the two lines.", ((29.0, "High and low"), (33.5, "Inside the two lines"), (37.5, "Outside the two lines")))),
     ("bp-03-what-is-a-grid-bot", 49.5, 66.0, _card("A limit order waits. A market order does not.", ((50.5, "A limit order waits"), (55.5, "A market order does not"), (61.0, "It trades straight away")))),
     ("bp-03-what-is-a-grid-bot", 196.0, 215.2, _card("The top line sits above that path.", ((197.5, "Top line 30,331"), (204.0, "Above the path"), (210.0, "Bottom line 24,930")), True)),
-    ("bp-03-what-is-a-grid-bot", 256.5, 272.0, _card("The opening orders on this example page.", ((257.5, "Opening orders"), (263.0, "Marked example"), (268.5, "Buys and sells")), True)),
+    ("bp-03-what-is-a-grid-bot", 256.5, 272.0, _card("The opening orders on this example page.", ((257.5, "Opening orders from the middle"), (263.0, "27,630, not the 18 August price"), (268.5, "Buys and sells on this page")), True)),
     ("bp-03-what-is-a-grid-bot", 272.0, 287.0, _card("A fill is the order actually trading.", ((273.0, "A fill is the trade"), (278.5, "A ring is not a fill"), (283.5, "The order trades")))),
-    ("bp-03-what-is-a-grid-bot", 446.0, 462.0, _card("Mark every one of those figures example.", ((447.5, "Marked example"), (453.5, "A cross is not this trade"), (459.0, "Example")), True)),
+    ("bp-03-what-is-a-grid-bot", 446.0, 462.0, _card("Mark every one of those figures example.", ((447.2, "Teaching sum if both orders fill"), (452.5, "Nine dollars minus that fee"), (457.5, "Not a forecast of a live result")), True)),
     ("bp-03-what-is-a-grid-bot", 462.0, 478.0, _card("A fill can belong in the journal.", ((463.0, "A swap is like a sale"), (468.5, "A fill can go in the journal"), (474.0, "A dated record")))),
-    ("bp-03-what-is-a-grid-bot", 696.0, 718.0, _card("A sell can be written one rung higher.", ((697.5, "One rung higher"), (704.0, "Price steps up"), (710.5, "That sell can fill")))),
+    ("bp-03-what-is-a-grid-bot", 696.0, 717.8, _card("A sell can be written one rung higher.", ((697.5, "Sell, one rung higher"), (704.0, "Price steps up"), (710.5, "That sell can fill"), (714.8, "The sell fills")))),
     ("bp-03-what-is-a-grid-bot", 776.0, 787.5, _card("A limit order waits at a price you choose.", ((776.8, "An order that waits"), (781.5, "At a price you choose"), (785.2, "A limit order")))),
+    ("bp-01-introduction", 12.0, 17.0, _card("A digital coin is high risk.", ((12.4, "Digital coin"), (15.0, "High risk")))),
+    ("bp-01-introduction", 490.0, 511.0, _card("Each fee is 0.1 percent of the trade.", ((491.0, "Fee on the whole trade"), (496.5, "267 dollar buy, about 27 cents"), (502.0, "276 dollar sell, about 28 cents"), (507.0, "Cents left after that fee")))),
+    ("bp-01-introduction", 521.0, 546.0, _card("Watch what you hold when the price leaves.", ((522.5, "Holding cash"), (528.5, "Nothing left to sell"), (534.5, "Below the range"), (540.5, "The buys have filled")))),
+    ("bp-01-introduction", 862.0, 886.0, _card("Next: what you are going to need.", ((864.0, "Your range"), (870.0, "Your gaps"), (875.0, "Write the page, practice on the figure")))),
+    ("bp-03-what-is-a-grid-bot", 172.0, 196.0, _card("Three gaps below the middle.", ((173.0, "Three gaps"), (179.0, "24,930"), (185.0, "Bottom line"), (191.0, "900 dollars")), True)),
+    ("bp-03-what-is-a-grid-bot", 420.0, 446.0, _card("The fee on the buy.", ((421.2, "9 dollars before the fee"), (426.5, "About 27 cents on 267 dollars"), (432.5, "About 28 cents on the sell"), (438.5, "54 cents together"), (442.6, "Nine dollars minus those cents")))),
+    ("bp-03-what-is-a-grid-bot", 106.0, 136.0, _range_clock),
+    ("bp-03-what-is-a-grid-bot", 607.0, 615.5, _card("One more example, still on paper.", ((608.0, "Two buy levels on this ladder"), (611.8, "Price steps down, still on this paper page")))),
 )
