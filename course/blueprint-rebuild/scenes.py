@@ -54,13 +54,26 @@ def paint(ui, draw, lesson: str, now: float) -> bool:
 
 def _draw(ui, draw, family: str, now: float, start: float, headline: str, lesson: str) -> None:
     age = max(0.0, now - start)
-    stage = min(3, int(age / 5.5))
+    # Family paces differ, and a reveal is a part of that figure.
+    # A shared 5.0 s or 5.5 s beat is not a pace.
+    pace = {
+        "ladder": (2.4, 6.7, 11.8),
+        "chip": (3.2, 7.9, 12.6),
+        "engine": (2.8, 7.1, 12.4),
+        "stop": (3.6, 8.4, 13.1),
+        "notebook": (2.1, 6.2, 11.4),
+        "paper": (3.8, 8.8, 13.7),
+        "balance": (2.9, 7.6, 12.9),
+        "shop": (3.3, 8.2, 13.4),
+        "fee": (2.6, 6.9, 11.9),
+        "lock": (4.1, 9.2, 14.2),
+        "journal": (3.0, 7.4, 12.2),
+    }.get(family, (4.4, 9.6, 14.8))
+    stage = sum(1 for mark in pace if age >= mark)
     if family == "roadmap":
         _roadmap(ui, draw, now, lesson)
     elif family == "warn":
         _warn(ui, draw)
-        if stage >= 1:
-            draw.line([(760, 520), (960, 680)], fill=ui.WHITE, width=4)
     elif family == "paper":
         _paper(ui, draw, stage)
     elif family == "notebook":
@@ -81,16 +94,12 @@ def _draw(ui, draw, family: str, now: float, start: float, headline: str, lesson
         _fee(ui, draw, stage)
     elif family == "journal":
         _journal(ui, draw)
-        if stage >= 1:
-            draw.line([(140, 430), (1600, 430)], fill=ui.CYAN, width=4)
     elif family == "ladder":
         _ladder(ui, draw, stage)
     elif family == "lock":
         _lock(ui, draw, stage)
     else:
         _plain(ui, draw, headline)
-        if stage >= 1:
-            draw.line([(240, 560), (1500, 560)], fill=ui.WHITE, width=4)
 
 
 def _text(ui, draw, text: str, xy, size: int, fill) -> None:
@@ -585,8 +594,9 @@ def _outside(ui, draw, stage: int, up: bool = False) -> None:
             draw.ellipse([1280, 560, 1340, 620], outline=ui.CYAN, width=4)
             _text(ui, draw, "Close 2", (1360, 570), 32, ui.CYAN)
     if stage >= 3:
-        draw.polygon([(1500, 320), (1500, 500), (1660, 410)], outline=ui.CYAN)
-        _text(ui, draw, "You stop", (1500, 520), 28, ui.CYAN)
+        # The arrow ends at y=500. "Stop" sits 40px below that tip.
+        draw.polygon([(1500, 300), (1500, 460), (1640, 380)], outline=ui.CYAN)
+        _text(ui, draw, "Stop", (1500, 540), 32, ui.CYAN)
     ui._example_pill(draw, 160, 660)
 
 
