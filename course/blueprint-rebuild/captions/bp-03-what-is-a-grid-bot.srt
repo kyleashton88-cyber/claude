@@ -1,0 +1,1488 @@
+1
+00:00:00,043 --> 00:00:01,044
+GridBot Builder.
+
+2
+00:00:01,634 --> 00:00:02,784
+GridBot Blueprint.
+
+3
+00:00:03,354 --> 00:00:04,146
+Lesson three.
+
+4
+00:00:04,666 --> 00:00:06,797
+How a grid bot works, order by order.
+
+5
+00:00:07,886 --> 00:00:09,032
+Education only.
+
+6
+00:00:09,590 --> 00:00:10,904
+Not financial advice.
+
+7
+00:00:11,424 --> 00:00:13,248
+This is general information
+
+8
+00:00:13,248 --> 00:00:15,680
+and doesn't consider your objectives,
+
+9
+00:00:15,680 --> 00:00:17,579
+financial situation or needs.
+
+10
+00:00:18,099 --> 00:00:19,864
+Crypto is high risk; you could
+
+11
+00:00:19,864 --> 00:00:21,554
+lose all the money you put in.
+
+12
+00:00:22,074 --> 00:00:24,126
+Past performance is not a reliable
+
+13
+00:00:24,126 --> 00:00:25,824
+indicator of future results.
+
+14
+00:00:26,344 --> 00:00:28,418
+The prices are public historical
+
+15
+00:00:28,418 --> 00:00:30,195
+daily prices, marked Example.
+
+16
+00:00:30,715 --> 00:00:32,051
+The range uses the high
+
+17
+00:00:32,051 --> 00:00:33,560
+and the low of that window.
+
+18
+00:00:34,048 --> 00:00:35,823
+When we say inside or outside,
+
+19
+00:00:35,823 --> 00:00:37,155
+we use the daily close.
+
+20
+00:00:37,675 --> 00:00:39,574
+No order is sent from this lesson.
+
+21
+00:00:40,423 --> 00:00:42,464
+A grid bot is a program that places
+
+22
+00:00:42,464 --> 00:00:44,432
+orders that wait inside a top and
+
+23
+00:00:44,432 --> 00:00:46,254
+a bottom you already measured.
+
+24
+00:00:46,774 --> 00:00:48,953
+That top and that bottom are the range.
+
+25
+00:00:49,177 --> 00:00:50,599
+A limit order is an order
+
+26
+00:00:50,599 --> 00:00:52,447
+that waits at a price you choose.
+
+27
+00:00:52,967 --> 00:00:54,587
+A market order does not wait.
+
+28
+00:00:55,060 --> 00:00:56,959
+It buys or sells straight away, at
+
+29
+00:00:56,959 --> 00:00:59,196
+the prices people are already offering.
+
+30
+00:00:59,716 --> 00:01:01,295
+This lesson shows how those
+
+31
+00:01:01,295 --> 00:01:02,915
+waiting orders sit on a page.
+
+32
+00:01:03,393 --> 00:01:04,845
+It does not send an order.
+
+33
+00:01:05,886 --> 00:01:07,227
+By the end you will walk
+
+34
+00:01:07,227 --> 00:01:08,568
+one grid order by order.
+
+35
+00:01:09,013 --> 00:01:10,613
+You will see where this page
+
+36
+00:01:10,613 --> 00:01:12,289
+places buys and sells, and how
+
+37
+00:01:12,289 --> 00:01:13,811
+that differs from lesson 1.
+
+38
+00:01:14,331 --> 00:01:16,356
+You will know why the price touching
+
+39
+00:01:16,356 --> 00:01:18,311
+a line is not the same as a result.
+
+40
+00:01:18,631 --> 00:01:20,195
+Every figure in this lesson
+
+41
+00:01:20,195 --> 00:01:21,215
+is marked Example.
+
+42
+00:01:21,749 --> 00:01:23,182
+This is education only.
+
+43
+00:01:23,702 --> 00:01:25,573
+Range, in this course, means only
+
+44
+00:01:25,573 --> 00:01:27,444
+the top line and the bottom line.
+
+45
+00:01:28,644 --> 00:01:30,668
+An order is an instruction to buy
+
+46
+00:01:30,668 --> 00:01:32,617
+or sell that can wait for a price.
+
+47
+00:01:33,137 --> 00:01:35,438
+A fill is an order that actually trades.
+
+48
+00:01:35,958 --> 00:01:37,322
+A rung is one price line
+
+49
+00:01:37,322 --> 00:01:38,543
+where an order waits.
+
+50
+00:01:39,165 --> 00:01:40,673
+The levels are those rungs.
+
+51
+00:01:41,045 --> 00:01:43,168
+A gap is the space between two levels.
+
+52
+00:01:43,625 --> 00:01:45,468
+The step is how wide that gap is.
+
+53
+00:01:45,902 --> 00:01:47,397
+The range is the top line
+
+54
+00:01:47,397 --> 00:01:48,593
+and the bottom line.
+
+55
+00:01:49,113 --> 00:01:53,086
+On the shared Example the bottom line
+
+56
+00:01:53,086 --> 00:01:56,804
+is 24,930 and the top line is 30,331.
+
+57
+00:01:57,854 --> 00:01:59,273
+A daily close is the last
+
+58
+00:01:59,273 --> 00:02:00,222
+price of the day.
+
+59
+00:02:00,715 --> 00:02:03,037
+This lesson uses the end of each
+
+60
+00:02:03,037 --> 00:02:05,180
+UTC day, the world's standard
+
+61
+00:02:05,180 --> 00:02:07,502
+clock, which is 11am Sydney time
+
+62
+00:02:07,502 --> 00:02:10,092
+in daylight saving, 10am otherwise.
+
+63
+00:02:10,612 --> 00:02:12,288
+We use that close, not a price
+
+64
+00:02:12,288 --> 00:02:14,355
+from the middle of the night, when we
+
+65
+00:02:14,355 --> 00:02:15,975
+say the price touched a line.
+
+66
+00:02:16,475 --> 00:02:18,011
+Here is the gap arithmetic,
+
+67
+00:02:18,011 --> 00:02:18,918
+marked Example.
+
+68
+00:02:19,438 --> 00:02:21,155
+Thirty thousand three hundred
+
+69
+00:02:21,155 --> 00:02:23,069
+and thirty-one minus twenty-four
+
+70
+00:02:23,069 --> 00:02:24,918
+thousand nine hundred and thirty
+
+71
+00:02:24,918 --> 00:02:27,041
+is five thousand four hundred and one.
+
+72
+00:02:27,484 --> 00:02:30,178
+Five thousand four hundred and one divided
+
+73
+00:02:30,178 --> 00:02:32,198
+by six gaps is about nine hundred.
+
+74
+00:02:32,718 --> 00:02:34,842
+So this window has seven levels
+
+75
+00:02:34,842 --> 00:02:36,476
+and six gaps of about 900.
+
+76
+00:02:36,996 --> 00:02:38,672
+Count the gaps, not the lines.
+
+77
+00:02:39,043 --> 00:02:41,090
+Seven lines are not seven gaps.
+
+78
+00:02:42,257 --> 00:02:44,542
+The middle level in
+
+79
+00:02:44,562 --> 00:02:46,299
+this Example is 27,630.
+
+80
+00:02:46,819 --> 00:02:48,327
+Buys wait below the middle.
+
+81
+00:02:48,679 --> 00:02:50,243
+Sells wait above the middle.
+
+82
+00:02:50,672 --> 00:02:53,714
+One gap of about 900
+
+83
+00:02:53,727 --> 00:02:57,599
+below 27,630 is 26,730.
+
+84
+00:02:58,154 --> 00:03:01,302
+Two gaps below is 25,830.
+
+85
+00:03:01,822 --> 00:03:04,487
+Three gaps below is 24,930,
+
+86
+00:03:04,487 --> 00:03:06,062
+the bottom line.
+
+87
+00:03:06,955 --> 00:03:12,553
+One gap above 27,630 is 28,531.
+
+88
+00:03:13,073 --> 00:03:16,750
+That gap is 901, not 900, because
+
+89
+00:03:16,750 --> 00:03:19,691
+the six gaps share 5,401.
+
+90
+00:03:20,214 --> 00:03:23,650
+Two gaps above is 29,431.
+
+91
+00:03:24,170 --> 00:03:28,105
+The top line, 30,331, sits above that.
+
+92
+00:03:28,703 --> 00:03:29,653
+Those are levels.
+
+93
+00:03:30,081 --> 00:03:31,478
+They are not orders until
+
+94
+00:03:31,478 --> 00:03:33,210
+you write them, and this lesson
+
+95
+00:03:33,210 --> 00:03:34,774
+does not write a live order.
+
+96
+00:03:35,533 --> 00:03:37,830
+Lesson 1 placed buys below the current
+
+97
+00:03:37,830 --> 00:03:40,199
+price and sells above the current price.
+
+98
+00:03:40,719 --> 00:03:43,158
+This lesson also draws a middle
+
+99
+00:03:43,158 --> 00:03:45,691
+line at 27,630, and it marks rungs
+
+100
+00:03:45,691 --> 00:03:48,130
+below that middle as buy levels
+
+101
+00:03:48,130 --> 00:03:50,663
+and rungs above it as sell levels.
+
+102
+00:03:51,183 --> 00:03:52,341
+Those two rules are
+
+103
+00:03:52,341 --> 00:03:53,793
+not the same on every day.
+
+104
+00:03:54,309 --> 00:03:57,288
+On 18 August 2023 the close was
+
+105
+00:03:57,288 --> 00:04:00,506
+26,050, which is below the middle.
+
+106
+00:04:01,026 --> 00:04:04,578
+A rung such as 26,730 is above that close,
+
+107
+00:04:04,578 --> 00:04:07,269
+so lesson 1 would call it a sell.
+
+108
+00:04:07,789 --> 00:04:11,771
+The middle split still calls 26,730
+
+109
+00:04:11,771 --> 00:04:15,885
+a buy level, because it is below 27,630.
+
+110
+00:04:16,405 --> 00:04:18,896
+This Example page uses the middle split.
+
+111
+00:04:19,416 --> 00:04:21,187
+That is a change from lesson 1,
+
+112
+00:04:21,187 --> 00:04:23,254
+and it is only for this worked page.
+
+113
+00:04:23,774 --> 00:04:27,002
+The opening orders on this Example page
+
+114
+00:04:27,002 --> 00:04:29,935
+were set from the middle of the range,
+
+115
+00:04:29,935 --> 00:04:32,771
+27,630, not from the 18 August price.
+
+116
+00:04:33,821 --> 00:04:36,168
+A cross is the price line touching a rung.
+
+117
+00:04:36,682 --> 00:04:38,749
+A fill is the order actually trading.
+
+118
+00:04:39,269 --> 00:04:40,945
+A ring on a teaching chart can
+
+119
+00:04:40,945 --> 00:04:42,733
+mean the price touched the rung.
+
+120
+00:04:42,902 --> 00:04:45,136
+A white square can mean an order traded.
+
+121
+00:04:45,404 --> 00:04:46,782
+Do not mix those marks.
+
+122
+00:04:47,302 --> 00:04:49,908
+On this Example chart the daily
+
+123
+00:04:49,908 --> 00:04:52,414
+close crossed the middle rung,
+
+124
+00:04:52,414 --> 00:04:53,818
+27,630, ten times.
+
+125
+00:04:54,338 --> 00:04:56,622
+Those ten marks are crosses, not fills.
+
+126
+00:04:56,980 --> 00:04:58,321
+They are marked Example.
+
+127
+00:04:58,605 --> 00:05:00,672
+They are not money you made, and they
+
+128
+00:05:00,672 --> 00:05:02,572
+are not a count of finished pairs.
+
+129
+00:05:03,324 --> 00:05:08,055
+On 18 August 2023 the Example
+
+130
+00:05:08,055 --> 00:05:09,005
+close was 26,050.
+
+131
+00:05:09,152 --> 00:05:10,248
+The close was below
+
+132
+00:05:10,248 --> 00:05:11,813
+the middle, so that day sits
+
+133
+00:05:11,813 --> 00:05:13,433
+on the buy side of this page.
+
+134
+00:05:13,782 --> 00:05:16,129
+Below the middle is where buy levels wait.
+
+135
+00:05:16,546 --> 00:05:17,943
+Above the middle is where
+
+136
+00:05:17,943 --> 00:05:18,892
+sell levels wait.
+
+137
+00:05:19,199 --> 00:05:21,434
+The date does not by itself make a fill.
+
+138
+00:05:22,372 --> 00:05:28,010
+From 19 July 2023 to 16 October
+
+139
+00:05:29,150 --> 00:05:32,750
+2023 the Example path stayed
+
+140
+00:05:32,757 --> 00:05:34,788
+between 24,930 and 30,331.
+
+141
+00:05:35,308 --> 00:05:37,431
+The daily close crossed the middle ten
+
+142
+00:05:37,431 --> 00:05:39,777
+times and still finished inside the range.
+
+143
+00:05:40,219 --> 00:05:41,560
+That path is the picture
+
+144
+00:05:41,560 --> 00:05:42,622
+next to the ladder.
+
+145
+00:05:43,170 --> 00:05:44,344
+It is marked Example.
+
+146
+00:05:44,599 --> 00:05:46,210
+It is not a forecast, and it
+
+147
+00:05:46,210 --> 00:05:47,667
+is not a reason to start.
+
+148
+00:05:48,717 --> 00:05:49,777
+Now one step, with
+
+149
+00:05:49,777 --> 00:05:51,444
+the arithmetic in the open.
+
+150
+00:05:51,964 --> 00:05:54,156
+Coin is the crypto, such as bitcoin.
+
+151
+00:05:54,676 --> 00:05:56,463
+Cash is the money you can spend.
+
+152
+00:05:56,817 --> 00:05:58,880
+In this Example we use one
+
+153
+00:05:58,880 --> 00:06:01,533
+hundredth of a coin, which is 0.01.
+
+154
+00:06:02,053 --> 00:06:05,971
+A gap of about 900 times 0.01 is 9.
+
+155
+00:06:06,492 --> 00:06:08,280
+That 9 is the gross difference
+
+156
+00:06:08,280 --> 00:06:09,639
+between a buy level and
+
+157
+00:06:09,639 --> 00:06:11,356
+the sell level one gap higher.
+
+158
+00:06:11,876 --> 00:06:13,073
+It is not a result.
+
+159
+00:06:13,593 --> 00:06:14,968
+Fees are not in this 9.
+
+160
+00:06:15,488 --> 00:06:16,827
+The later lesson tests
+
+161
+00:06:16,827 --> 00:06:17,944
+a gap against a fee.
+
+162
+00:06:18,934 --> 00:06:20,596
+Say the same step as prices.
+
+163
+00:06:21,117 --> 00:06:24,625
+The Example buy level one gap
+
+164
+00:06:24,634 --> 00:06:26,191
+under the middle is 26,730.
+
+165
+00:06:26,711 --> 00:06:29,293
+Twenty-six thousand seven
+
+166
+00:06:29,293 --> 00:06:32,099
+hundred and thirty times 0.01
+
+167
+00:06:32,099 --> 00:06:34,568
+is 267 dollars and 30 cents.
+
+168
+00:06:35,088 --> 00:06:37,548
+That is the coin size times the buy price.
+
+169
+00:06:38,343 --> 00:06:41,237
+The Example sell level
+
+170
+00:06:41,324 --> 00:06:42,827
+one gap higher is 27,630.
+
+171
+00:06:43,347 --> 00:06:45,929
+Twenty-seven thousand six
+
+172
+00:06:45,929 --> 00:06:48,734
+hundred and thirty times 0.01
+
+173
+00:06:48,734 --> 00:06:51,204
+is 276 dollars and 30 cents.
+
+174
+00:06:51,724 --> 00:06:52,942
+That is the coin size
+
+175
+00:06:52,942 --> 00:06:54,159
+times the sell price.
+
+176
+00:06:54,679 --> 00:06:57,977
+Two hundred and seventy-six dollars
+
+177
+00:06:57,977 --> 00:07:00,636
+and 30 cents minus 267 dollars
+
+178
+00:07:00,636 --> 00:07:02,763
+and 30 cents is 9 dollars.
+
+179
+00:07:03,283 --> 00:07:05,243
+Nine dollars is the same gross
+
+180
+00:07:05,243 --> 00:07:07,282
+you got from gap times coin size.
+
+181
+00:07:07,802 --> 00:07:10,146
+The locked fee on this same Example
+
+182
+00:07:10,146 --> 00:07:12,248
+pair is 0.1 percent of each side.
+
+183
+00:07:12,768 --> 00:07:15,206
+The fee on the buy is about 27 cents.
+
+184
+00:07:15,726 --> 00:07:17,971
+The fee on the sell is about 28 cents.
+
+185
+00:07:18,491 --> 00:07:21,255
+Together that is about 54 cents in total.
+
+186
+00:07:21,775 --> 00:07:23,940
+Nine dollars minus about
+
+187
+00:07:23,940 --> 00:07:26,413
+54 cents is about 8 dollars 46.
+
+188
+00:07:26,933 --> 00:07:29,000
+That net is still not money you made.
+
+189
+00:07:29,215 --> 00:07:31,798
+It is the teaching sum only if both orders
+
+190
+00:07:31,798 --> 00:07:34,078
+fill and the fee is that Example cost.
+
+191
+00:07:34,598 --> 00:07:36,833
+Mark every one of those figures Example.
+
+192
+00:07:37,242 --> 00:07:39,589
+A cross at the buy line is not this trade.
+
+193
+00:07:39,967 --> 00:07:42,035
+A fill is the order actually trading.
+
+194
+00:07:42,555 --> 00:07:44,175
+This picture does not promise
+
+195
+00:07:44,175 --> 00:07:45,404
+that the sell arrives.
+
+196
+00:07:45,588 --> 00:07:47,899
+The tax office treats a swap like a sale,
+
+197
+00:07:47,899 --> 00:07:49,922
+so a fill can belong in the journal.
+
+198
+00:07:50,442 --> 00:07:52,214
+This is general information,
+
+199
+00:07:52,214 --> 00:07:53,100
+not tax advice.
+
+200
+00:07:54,150 --> 00:07:55,665
+Inventory is how much coin
+
+201
+00:07:55,665 --> 00:07:57,396
+you hold against how much cash.
+
+202
+00:07:57,906 --> 00:08:00,045
+After the Example buy fills, you hold
+
+203
+00:08:00,045 --> 00:08:02,399
+a little more coin and a little less cash.
+
+204
+00:08:02,919 --> 00:08:05,042
+A sell can be written one rung higher.
+
+205
+00:08:05,268 --> 00:08:07,335
+If that sell fills, you hold a little
+
+206
+00:08:07,335 --> 00:08:09,179
+less coin and a little more cash.
+
+207
+00:08:09,511 --> 00:08:11,107
+One buy and the later sell
+
+208
+00:08:11,107 --> 00:08:12,855
+of that same coin is one pair.
+
+209
+00:08:13,375 --> 00:08:14,772
+The pair is complete only
+
+210
+00:08:14,772 --> 00:08:16,001
+when both have filled.
+
+211
+00:08:16,250 --> 00:08:18,037
+Other buys can still be waiting.
+
+212
+00:08:18,369 --> 00:08:20,100
+Waiting is not a finished pair.
+
+213
+00:08:20,503 --> 00:08:22,345
+A fill only swaps cash and coin.
+
+214
+00:08:22,865 --> 00:08:25,034
+In hindsight, on this finished window,
+
+215
+00:08:25,034 --> 00:08:27,157
+that swap is a count you can point at.
+
+216
+00:08:27,584 --> 00:08:28,860
+It is not a forecast.
+
+217
+00:08:29,380 --> 00:08:31,000
+Whether you are ahead depends
+
+218
+00:08:31,000 --> 00:08:32,508
+on the later sell, the fee,
+
+219
+00:08:32,508 --> 00:08:34,184
+and where the price goes next.
+
+220
+00:08:34,353 --> 00:08:36,364
+This course does not say a bot earns
+
+221
+00:08:36,364 --> 00:08:38,431
+while the price moves back and forth.
+
+222
+00:08:38,736 --> 00:08:40,580
+That sentence would be a promise.
+
+223
+00:08:40,848 --> 00:08:41,862
+We do not make it.
+
+224
+00:08:43,062 --> 00:08:44,983
+The Example settings a program
+
+225
+00:08:44,983 --> 00:08:46,165
+asks for are the top,
+
+226
+00:08:46,165 --> 00:08:47,865
+the bottom, and how many gaps.
+
+227
+00:08:48,385 --> 00:08:50,150
+Size stays off the page until
+
+228
+00:08:50,150 --> 00:08:51,547
+the finish rule exists.
+
+229
+00:08:52,067 --> 00:08:53,427
+The program only places
+
+230
+00:08:53,427 --> 00:08:54,936
+and refills what you wrote.
+
+231
+00:08:55,444 --> 00:08:56,952
+It does not decide the stop
+
+232
+00:08:56,952 --> 00:08:58,237
+unless you have written
+
+233
+00:08:58,237 --> 00:08:59,801
+that its stop setting is on.
+
+234
+00:09:00,017 --> 00:09:01,920
+An API secret is a key that lets
+
+235
+00:09:01,920 --> 00:09:04,128
+an app place trades on your account,
+
+236
+00:09:04,128 --> 00:09:06,260
+and sometimes move money out of it.
+
+237
+00:09:06,807 --> 00:09:08,595
+Keep withdrawal permissions off.
+
+238
+00:09:08,934 --> 00:09:10,426
+A withdrawal permission is
+
+239
+00:09:10,426 --> 00:09:11,934
+the switch that lets an app
+
+240
+00:09:11,934 --> 00:09:13,610
+send money out of the account.
+
+241
+00:09:13,952 --> 00:09:15,181
+Leave that switch off.
+
+242
+00:09:15,640 --> 00:09:17,428
+This lesson still sends nothing.
+
+243
+00:09:17,720 --> 00:09:19,775
+A stop is the rule for what you will
+
+244
+00:09:19,775 --> 00:09:21,976
+do if a daily close finishes outside
+
+245
+00:09:21,976 --> 00:09:24,031
+the range and the next daily close
+
+246
+00:09:24,031 --> 00:09:25,058
+is still outside.
+
+247
+00:09:26,351 --> 00:09:29,203
+This Example ended in October 2023.
+
+248
+00:09:29,895 --> 00:09:34,153
+On 23 October 2023
+
+249
+00:09:34,213 --> 00:09:35,722
+the daily close was 33,086.
+
+250
+00:09:36,033 --> 00:09:38,227
+Thirty-three thousand and eighty-six
+
+251
+00:09:38,227 --> 00:09:40,289
+minus thirty thousand three hundred
+
+252
+00:09:40,289 --> 00:09:42,350
+and thirty-one is two thousand seven
+
+253
+00:09:42,350 --> 00:09:43,680
+hundred and fifty-five.
+
+254
+00:09:44,200 --> 00:09:46,087
+The close was above the top line.
+
+255
+00:09:46,607 --> 00:09:48,351
+The next day's close was still
+
+256
+00:09:48,351 --> 00:09:50,306
+above it, so the stop was confirmed
+
+257
+00:09:50,306 --> 00:09:52,094
+then, not by looking back later.
+
+258
+00:09:52,569 --> 00:09:54,133
+On the way up, the sells can
+
+259
+00:09:54,133 --> 00:09:55,591
+fill and the page can sit
+
+260
+00:09:55,591 --> 00:09:57,360
+in cash while the price rises.
+
+261
+00:09:57,880 --> 00:09:59,276
+A fall through the bottom
+
+262
+00:09:59,276 --> 00:10:00,897
+would leave you holding coin.
+
+263
+00:10:01,045 --> 00:10:03,056
+You write the stop before you start.
+
+264
+00:10:03,235 --> 00:10:04,385
+You do not invent it
+
+265
+00:10:04,385 --> 00:10:05,823
+after the close has left.
+
+266
+00:10:06,873 --> 00:10:09,012
+Take one more Example, still on paper.
+
+267
+00:10:09,532 --> 00:10:11,776
+Price steps down through two buy levels.
+
+268
+00:10:12,622 --> 00:10:15,604
+The first buy is at 26,730.
+
+269
+00:10:16,124 --> 00:10:19,575
+Times 0.01, that is 267 dollars and
+
+270
+00:10:19,575 --> 00:10:22,903
+30 cents of cash swapped for coin.
+
+271
+00:10:23,739 --> 00:10:26,639
+The second buy is at 25,830.
+
+272
+00:10:27,159 --> 00:10:29,319
+Times 0.01, that is
+
+273
+00:10:29,319 --> 00:10:32,199
+258 dollars and 30 cents.
+
+274
+00:10:32,775 --> 00:10:33,525
+Add them.
+
+275
+00:10:33,852 --> 00:10:37,222
+Two hundred and sixty-seven dollars
+
+276
+00:10:37,222 --> 00:10:40,157
+and 30 cents plus 258 dollars and
+
+277
+00:10:40,157 --> 00:10:43,309
+30 cents is 525 dollars and 60 cents.
+
+278
+00:10:43,829 --> 00:10:46,729
+That is the cash used for 0.02 coin.
+
+279
+00:10:47,249 --> 00:10:49,316
+You now hold more coin and less cash.
+
+280
+00:10:49,619 --> 00:10:50,792
+A sell can be written
+
+281
+00:10:50,792 --> 00:10:52,077
+one gap above each buy.
+
+282
+00:10:52,633 --> 00:10:56,910
+The lower buy, 25,830, has
+
+283
+00:10:57,125 --> 00:10:59,318
+a sell waiting at 26,730.
+
+284
+00:10:59,969 --> 00:11:05,154
+The higher buy, 26,730, has
+
+285
+00:11:05,365 --> 00:11:06,762
+a sell waiting at 27,630.
+
+286
+00:11:07,681 --> 00:11:09,983
+If the price rises only as far
+
+287
+00:11:09,983 --> 00:11:12,574
+as 26,730, the lower sell can fill
+
+288
+00:11:12,574 --> 00:11:15,453
+and the higher sell is still waiting.
+
+289
+00:11:15,973 --> 00:11:18,847
+Gap times coin size is again 900
+
+290
+00:11:18,847 --> 00:11:21,501
+times 0.01, which is 9 dollars
+
+291
+00:11:21,501 --> 00:11:23,491
+gross on that one pair.
+
+292
+00:11:24,011 --> 00:11:26,975
+The other 0.01 coin is still held.
+
+293
+00:11:27,495 --> 00:11:28,714
+One pair is complete.
+
+294
+00:11:29,234 --> 00:11:30,854
+The other coin is still held.
+
+295
+00:11:31,185 --> 00:11:32,867
+Waiting is not a second pair.
+
+296
+00:11:33,435 --> 00:11:35,032
+Mark the 9 dollars Example.
+
+297
+00:11:35,552 --> 00:11:37,228
+Do not call it money you made.
+
+298
+00:11:37,410 --> 00:11:39,533
+The fee is not in the 9, and the price
+
+299
+00:11:39,533 --> 00:11:41,321
+may never reach the higher sell.
+
+300
+00:11:42,281 --> 00:11:44,013
+Say the cycle in order, slowly.
+
+301
+00:11:44,503 --> 00:11:46,514
+Price steps down and a buy can fill.
+
+302
+00:11:46,968 --> 00:11:48,811
+You hold more coin and less cash.
+
+303
+00:11:49,154 --> 00:11:51,277
+A sell can be written one rung higher.
+
+304
+00:11:51,503 --> 00:11:53,626
+Price steps up and that sell can fill.
+
+305
+00:11:53,927 --> 00:11:55,771
+You hold less coin and more cash.
+
+306
+00:11:56,163 --> 00:11:58,174
+A buy can be written one rung lower.
+
+307
+00:11:58,465 --> 00:12:00,173
+That is one completed pair
+
+308
+00:12:00,173 --> 00:12:01,881
+only if both orders traded.
+
+309
+00:12:02,401 --> 00:12:05,178
+On the Example daily closes from July
+
+310
+00:12:05,178 --> 00:12:07,597
+to October 2023, a one-step cycle
+
+311
+00:12:07,597 --> 00:12:10,463
+of that kind finished only three times.
+
+312
+00:12:11,309 --> 00:12:16,831
+Those three pairs are 26,730
+
+313
+00:12:17,212 --> 00:12:25,885
+with 27,630, then 25,830 with 26,730,
+
+314
+00:12:26,194 --> 00:12:28,322
+then 26,730 with 27,630 again.
+
+315
+00:12:28,870 --> 00:12:32,206
+This Example page puts buys
+
+316
+00:12:32,618 --> 00:12:34,362
+only below the middle, 27,630.
+
+317
+00:12:34,882 --> 00:12:36,906
+Under that middle split, those three
+
+318
+00:12:36,906 --> 00:12:39,085
+pairs complete, and zero buys are still
+
+319
+00:12:39,085 --> 00:12:41,319
+waiting for a sell when the window ends.
+
+320
+00:12:41,742 --> 00:12:43,267
+Hindsight: three is a count
+
+321
+00:12:43,267 --> 00:12:44,515
+of that public window.
+
+322
+00:12:45,035 --> 00:12:46,878
+It is not a promise that the next
+
+323
+00:12:46,878 --> 00:12:48,219
+window will do the same.
+
+324
+00:12:48,594 --> 00:12:50,301
+A page that also places buys
+
+325
+00:12:50,301 --> 00:12:51,712
+above the middle is not
+
+326
+00:12:51,712 --> 00:12:53,493
+the page this lesson teaches.
+
+327
+00:12:54,577 --> 00:12:55,444
+Check yourself.
+
+328
+00:12:55,964 --> 00:12:57,193
+What is a limit order?
+
+329
+00:12:57,612 --> 00:12:58,906
+The answer is: an order
+
+330
+00:12:58,906 --> 00:13:00,775
+that waits at a price you choose.
+
+331
+00:13:01,295 --> 00:13:05,134
+Which side of 27,630 is the buy side?
+
+332
+00:13:05,654 --> 00:13:07,442
+The answer is: below the middle.
+
+333
+00:13:07,931 --> 00:13:09,216
+How many gaps are there
+
+334
+00:13:09,216 --> 00:13:10,389
+between seven levels?
+
+335
+00:13:10,749 --> 00:13:12,041
+The answer is: six.
+
+336
+00:13:12,561 --> 00:13:14,461
+What is ten crosses of the middle?
+
+337
+00:13:14,625 --> 00:13:16,369
+The answer is: ten touches,
+
+338
+00:13:16,369 --> 00:13:18,363
+not ten fills, and not a result.
+
+339
+00:13:18,883 --> 00:13:20,726
+All of those figures are Example.
+
+340
+00:13:21,665 --> 00:13:26,791
+On paper, or on a demo that uses
+
+341
+00:13:27,212 --> 00:13:29,938
+pretend money, draw the top
+
+342
+00:13:29,938 --> 00:13:31,558
+30,331 and the bottom 24,930.
+
+343
+00:13:31,943 --> 00:13:34,856
+Mark the middle 27,630.
+
+344
+00:13:35,376 --> 00:13:37,058
+Put three buy levels below it
+
+345
+00:13:37,058 --> 00:13:38,811
+and three sell levels above it.
+
+346
+00:13:39,331 --> 00:13:40,760
+Write one stop sentence.
+
+347
+00:13:41,280 --> 00:13:43,403
+Do not send an order from this lesson.
+
+348
+00:13:43,590 --> 00:13:45,673
+A practice sketch is not a live plan.
+
+349
+00:13:46,193 --> 00:13:47,873
+Write Example on the page so
+
+350
+00:13:47,873 --> 00:13:49,626
+nobody can read it as an order.
+
+351
+00:13:50,729 --> 00:13:51,479
+Recap.
+
+352
+00:13:51,798 --> 00:13:54,004
+A grid here means limit orders waiting
+
+353
+00:13:54,004 --> 00:13:55,727
+inside the range you measured.
+
+354
+00:13:56,247 --> 00:13:57,756
+Range means the top line
+
+355
+00:13:57,756 --> 00:13:58,964
+and the bottom line.
+
+356
+00:13:59,484 --> 00:14:01,719
+Buys on this page wait below the middle.
+
+357
+00:14:01,950 --> 00:14:03,514
+Sells wait above the middle.
+
+358
+00:14:03,858 --> 00:14:05,907
+Lesson 1 used the current price.
+
+359
+00:14:06,427 --> 00:14:07,879
+This page uses the middle,
+
+360
+00:14:07,879 --> 00:14:09,332
+and that change was named.
+
+361
+00:14:09,810 --> 00:14:10,936
+A cross is a touch.
+
+362
+00:14:11,456 --> 00:14:12,542
+A fill is a trade.
+
+363
+00:14:13,062 --> 00:14:14,623
+When the Example close left
+
+364
+00:14:14,623 --> 00:14:15,796
+the range in October,
+
+365
+00:14:15,796 --> 00:14:17,541
+that picture no longer applied.
+
+366
+00:14:18,627 --> 00:14:20,523
+Next lesson: Market regimes.
+
+367
+00:14:21,043 --> 00:14:22,663
+Bring your notes: your range,
+
+368
+00:14:22,663 --> 00:14:24,339
+your gaps, and your stop rule.
+
+369
+00:14:24,450 --> 00:14:25,672
+Keep the word Example
+
+370
+00:14:25,672 --> 00:14:27,098
+on every practice figure.
+
+371
+00:14:27,618 --> 00:14:29,889
+Next lesson you will tell a sideways
+
+372
+00:14:29,889 --> 00:14:31,858
+market, a trend, and a break apart.
+
