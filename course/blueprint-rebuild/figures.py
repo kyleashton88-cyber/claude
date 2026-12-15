@@ -207,6 +207,8 @@ def paint_journal(ui, draw, now: float) -> None:
     _title(ui, draw, "A journal is a dated record of every trade.")
     ui._example_pill(draw, 1500, 168)
     # Each field appears with the caption word that names it, not before.
+    # Pass 11's first card (Date, 17 Aug 2023) comes up at 08:54.6 and
+    # stays there until Pair, so the page is not only the headline.
     cells = (
         (575.25, "Date", "17 Aug 2023"),
         (575.81, "Pair", "BTC / USD"),
@@ -221,6 +223,9 @@ def paint_journal(ui, draw, now: float) -> None:
         (599.50, "Years", "Five years"),
     )
     shown = [(label, value) for start, label, value in cells if start <= now]
+    # 08:54.6 through the frame before Pair. Pair at 09:35.8 keeps its own card.
+    if 534.5 <= now < 575.81:
+        shown = [("Date", "17 Aug 2023")]
     if shown:
         label, value = shown[-1]
         # A different drawing for the field just named. Previous values stay listed.

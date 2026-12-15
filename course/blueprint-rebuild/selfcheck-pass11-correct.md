@@ -15,3 +15,5 @@ Seconds where more than 0.2% of the downscaled frame changed. Nothing outside th
 | BP-03 | 09:18–09:25 |
 
 11:09 was checked. The labels are "Rules on paper", "The engine", and "Orders that wait" under "The bot does not predict the price." They were left as they were.
+
+BP-02 brings up the first journal card (Date, 17 Aug 2023) at 08:54.6 and holds it until the Pair card. Pair and every field after it stay on the word times already in the film. The delivered splice keeps the original frames from the keyframe at 09:33.1, so the Pair card is the original picture.
