@@ -321,6 +321,10 @@ def _currency(ui, draw, now: float) -> None:
 
 def _try_inner(ui, draw, lesson: str, now: float, words: list) -> bool:
     """Paint a bespoke figure when this second is inside a failed stretch."""
+    import builds
+    if builds.paint(ui, draw, lesson, now):
+        ui.draw_footer(draw)
+        return True
     import scenes
     if scenes.paint(ui, draw, lesson, now):
         ui.draw_footer(draw)

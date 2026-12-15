@@ -236,21 +236,5 @@ _YS = (500, 516, 532, 548, 564, 580, 596, 612, 628, 644)
 
 
 def paint(ui, draw, lesson: str, now: float) -> None:
-    """The latest step on this card. It leaves when the card changes."""
-    import teach
-    card_start = now - teach._card_age(lesson, now)
-    shown = [(t, label) for name, t, label in BEATS if name == lesson and card_start <= t <= now]
-    if not shown:
-        return
-    t, label = max(shown)
-    y = _FIXED.get((lesson, t), _YS[int(t / 5.0) % len(_YS)])
-    if (lesson, t) in _FIXED:
-        # A new rung under the figure, labelled with the word being spoken.
-        draw.line([(240, y), (1100, y)], fill=ui.WHITE, width=4)
-        if label:
-            draw.text((1120, y - 18), label[:10], font=ui.font(28), fill=ui.CYAN)
-        return
-    # Far right, clear of the figure, so the line stays thin and is not a repeat.
-    draw.line([(1680, y), (1880, y)], fill=ui.WHITE, width=4)
-    if label and label != "0.01":
-        draw.text((1460, y - 36), label[:10], font=ui.font(28), fill=ui.CYAN)
+    """No edge keyword and no stamped rule. The figure itself carries the step."""
+    return
