@@ -630,9 +630,15 @@ def paint(ui, base, shot: dict, local: float) -> None:
     if kind == "range":
         ui._draw_range_card(draw, headline)
         hot = int(now // 6) % 2 == 0
-        box = [200, 250, 560, 360] if hot else [200, 370, 560, 480]
+        # At 03:05 the tag was sitting on the price line. It sits under the chart.
+        if lesson == "bp-02-what-you-need" and 185.0 <= now < 187.0:
+            box = [160, 530, 560, 630]
+            label_y = box[1] + 28
+        else:
+            box = [200, 250, 560, 360] if hot else [200, 370, 560, 480]
+            label_y = box[1] + 60
         draw.rounded_rectangle(box, 12, fill=(0, 70, 88))
-        _ink(ui, draw, "Earlier days" if hot else "Later days", (box[0] + 24, box[1] + 60), 32, ui.WHITE)
+        _ink(ui, draw, "Earlier days" if hot else "Later days", (box[0] + 24, label_y), 32, ui.WHITE)
         ui.draw_footer(draw)
         return
     if kind == "equation":

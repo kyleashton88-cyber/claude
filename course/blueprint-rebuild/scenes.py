@@ -369,7 +369,7 @@ def _bespoke(ui, draw, lesson: str, now: float) -> bool:
         return True
     if lesson == "bp-01-introduction" and 754.0 <= now < 768.0:
         _head(ui, draw, "Check: the close is outside, and the next close is still outside.")
-        _outside(ui, draw, 2 if now < 761.0 else 3)
+        _outside(ui, draw, 2 if now < 761.0 else 3, up=True)
         return True
     if lesson == "bp-01-introduction" and 787.0 <= now < 831.0:
         _head(ui, draw, "Real money waits for a written test on paper.")
@@ -391,9 +391,13 @@ def _bespoke(ui, draw, lesson: str, now: float) -> bool:
         _head(ui, draw, "A bounce is not a result by itself.")
         _bounce(ui, draw)
         return True
-    if lesson == "bp-03-what-is-a-grid-bot" and 540.0 <= now < 566.0:
+    if lesson == "bp-03-what-is-a-grid-bot" and 540.0 <= now < 557.72:
         _head(ui, draw, "An API secret key can place trades.")
         _switch_off(ui, draw, now >= 548.0)
+        return True
+    if lesson == "bp-03-what-is-a-grid-bot" and 557.72 <= now < 566.0:
+        _head(ui, draw, "A stop is two daily closes outside the range.")
+        _outside(ui, draw, 3)
         return True
     if lesson == "bp-03-what-is-a-grid-bot" and 566.0 <= now < 601.0:
         _head(ui, draw, "This example ended past the upper line.")
@@ -495,23 +499,40 @@ def _gap_sum(ui, draw, divided: bool) -> None:
         _text(ui, draw, "5,401 divided by 6 is about 900", (240, 480), 40, ui.CYAN)
 
 
-def _outside(ui, draw, stage: int) -> None:
-    draw.line([(240, 300), (1500, 300)], fill=ui.CYAN, width=4)
-    draw.line([(240, 460), (1500, 460)], fill=ui.WHITE, width=4)
-    _text(ui, draw, "Top of the range", (240, 250), 28, ui.CYAN)
-    _text(ui, draw, "Bottom", (1100, 250), 32, ui.WHITE)
-    _text(ui, draw, "24,930", (240, 620), 36, ui.WHITE)
+def _outside(ui, draw, stage: int, up: bool = False) -> None:
+    """Top and bottom labelled. The path does not run through a close."""
+    if up:
+        draw.line([(240, 400), (1500, 400)], fill=ui.CYAN, width=4)
+        draw.line([(240, 620), (1500, 620)], fill=ui.WHITE, width=4)
+        _text(ui, draw, "Top of the range  30,331", (240, 340), 32, ui.CYAN)
+        _text(ui, draw, "Bottom of the range  24,930", (240, 640), 32, ui.WHITE)
+        if stage >= 1:
+            # The break leaves upward and stops short of the closes.
+            draw.line([(900, 700), (1080, 480), (1200, 300)], fill=ui.WHITE, width=4)
+            draw.ellipse([1340, 240, 1400, 300], outline=ui.WHITE, width=4)
+            _text(ui, draw, "Close 1", (1420, 248), 32, ui.WHITE)
+        if stage >= 2:
+            draw.ellipse([1580, 190, 1640, 250], outline=ui.CYAN, width=4)
+            _text(ui, draw, "Close 2", (1660, 198), 32, ui.CYAN)
+        if stage >= 3:
+            _text(ui, draw, "You stop", (240, 700), 32, ui.CYAN)
+        ui._example_pill(draw, 1500, 700)
+        return
+    draw.line([(240, 280), (1500, 280)], fill=ui.CYAN, width=4)
+    draw.line([(240, 500), (1500, 500)], fill=ui.WHITE, width=4)
+    _text(ui, draw, "Top of the range  30,331", (240, 228), 32, ui.CYAN)
+    _text(ui, draw, "Bottom of the range  24,930", (240, 520), 32, ui.WHITE)
     if stage >= 1:
-        draw.line([(400, 340), (700, 520), (1000, 560)], fill=ui.WHITE, width=4)
-        draw.ellipse([680, 500, 740, 560], outline=ui.WHITE, width=4)
-        _text(ui, draw, "Close 1", (760, 520), 32, ui.WHITE)
+        # The path crosses the bottom line and stops before Close 1.
+        draw.line([(980, 200), (1100, 400), (1180, 620)], fill=ui.WHITE, width=4)
+        draw.ellipse([1340, 560, 1400, 620], outline=ui.WHITE, width=4)
+        _text(ui, draw, "Close 1", (1420, 568), 32, ui.WHITE)
     if stage >= 2:
-        draw.ellipse([980, 540, 1040, 600], outline=ui.CYAN, width=4)
-        _text(ui, draw, "Close 2", (1060, 560), 32, ui.CYAN)
+        draw.ellipse([1580, 620, 1640, 680], outline=ui.CYAN, width=4)
+        _text(ui, draw, "Close 2", (1660, 628), 32, ui.CYAN)
     if stage >= 3:
-        draw.polygon([(1280, 300), (1280, 560), (1400, 430)], outline=ui.CYAN)
-        _text(ui, draw, "You stop", (1280, 580), 32, ui.CYAN)
-    ui._example_pill(draw, 1400, 240)
+        _text(ui, draw, "You stop", (1420, 360), 32, ui.CYAN)
+    ui._example_pill(draw, 1560, 108)
 
 
 def _venue(ui, draw, now: float) -> None:
@@ -519,22 +540,27 @@ def _venue(ui, draw, now: float) -> None:
         _head(ui, draw, "A deposit is money sent into the account.")
         draw.rounded_rectangle([980, 320, 1500, 560], 16, outline=ui.CYAN, width=4)
         _text(ui, draw, "Account", (1120, 400), 40, ui.WHITE)
-        draw.line([(360, 440), (960, 440)], fill=ui.CYAN, width=8)
         draw.polygon([(900, 400), (900, 480), (980, 440)], outline=ui.CYAN)
         _text(ui, draw, "Dollars", (400, 480), 40, ui.WHITE)
         if now >= 354.0:
-            draw.ellipse([1040, 360, 1220, 540], outline=ui.WHITE, width=6)
-            _text(ui, draw, "In", (1100, 420), 40, ui.WHITE)
+            # The circle sits in a gap in the arrow, clear of Account.
+            draw.line([(360, 440), (680, 440)], fill=ui.CYAN, width=8)
+            draw.line([(900, 440), (960, 440)], fill=ui.CYAN, width=8)
+            draw.ellipse([700, 360, 880, 540], outline=ui.WHITE, width=6)
+            _text(ui, draw, "In", (760, 420), 40, ui.WHITE)
+        else:
+            draw.line([(360, 440), (960, 440)], fill=ui.CYAN, width=8)
     elif now < 373.5:
         _head(ui, draw, "The exchange runs the identity check.")
         draw.rounded_rectangle([560, 280, 1360, 640], 16, outline=ui.CYAN, width=4)
         draw.ellipse([640, 340, 820, 520], outline=ui.CYAN, width=4)
         _text(ui, draw, "Identity", (900, 380), 48, ui.WHITE)
         if now >= 364.0:
-            draw.ellipse([1100, 300, 1320, 520], outline=ui.CYAN, width=6)
-            _text(ui, draw, "Tick", (1140, 370), 40, ui.CYAN)
-            draw.line([(880, 500), (940, 560)], fill=ui.CYAN, width=8)
-            draw.line([(940, 560), (1080, 420)], fill=ui.CYAN, width=8)
+            draw.ellipse([1160, 340, 1340, 520], outline=ui.CYAN, width=6)
+            _text(ui, draw, "Tick", (1188, 300), 32, ui.CYAN)
+            # The stroke stays inside the circle, short of the Identity label.
+            draw.line([(1200, 460), (1240, 490)], fill=ui.CYAN, width=6)
+            draw.line([(1240, 490), (1300, 390)], fill=ui.CYAN, width=6)
         if now >= 369.6:
             _text(ui, draw, "No balance on this page.", (560, 660), 36, ui.WHITE)
     elif now < 398.2:
@@ -604,8 +630,9 @@ def _pair(ui, draw, stage: int) -> None:
         draw.ellipse([300, 500, 380, 580], outline=ui.WHITE, width=4)
         _text(ui, draw, "Buy", (400, 520), 36, ui.WHITE)
     if stage >= 4:
-        draw.ellipse([700, 500, 780, 580], outline=ui.CYAN, width=4)
-        _text(ui, draw, "Later sell", (800, 520), 36, ui.CYAN)
+        # One rung above the buy, left of the crossing so the words stay clear.
+        draw.ellipse([300, 280, 380, 360], outline=ui.CYAN, width=4)
+        _text(ui, draw, "Later sell", (250, 230), 36, ui.CYAN)
 
 
 def _holdings(ui, draw, below: bool) -> None:

@@ -206,19 +206,19 @@ def paint_journal(ui, draw, now: float) -> None:
     """An empty row that fills as the fields are named. Nothing cycles."""
     _title(ui, draw, "A journal is a dated record of every trade.")
     ui._example_pill(draw, 1500, 168)
+    # Each field appears with the caption word that names it, not before.
     cells = (
-        (534.0, "Date", "17 Aug 2023"),
-        (541.0, "Pair", "BTC / USD"),
-        (548.0, "Range", "24,930-30,331"),
-        (555.0, "Gaps", "6"),
-        (562.0, "Stop", "Two closes"),
-        (569.0, "Fills", "0.01 BTC"),
-        (576.0, "Fee", "0.27"),
-        (583.0, "AUD", "267.30"),
-        (590.0, "Review", "A note"),
-        (597.0, "Rules", "Yes"),
-        (604.0, "Done", "The rule was followed."),
-        (609.0, "Page", "Five years of records."),
+        (575.25, "Date", "17 Aug 2023"),
+        (575.81, "Pair", "BTC / USD"),
+        (576.37, "Range", "24,930-30,331"),
+        (576.93, "Gaps", "6"),
+        (578.96, "Stop", "Two closes"),
+        (581.32, "Fills", "0.01 BTC"),
+        (582.08, "Fees", "0.27"),
+        (582.87, "AUD", "267.30"),
+        (585.07, "Review", "A note"),
+        (587.11, "Rules", "Yes"),
+        (599.50, "Years", "Five years"),
     )
     shown = [(label, value) for start, label, value in cells if start <= now]
     if shown:
@@ -395,7 +395,7 @@ def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
         _show(ui, draw, "Three buys on the way down, one hundredth each.", (
             (608.0, "27,630  ×  0.01  =  276 dollars 30"),
             (608.0, "26,730  ×  0.01  =  267 dollars 30"),
-            (608.0, "25,830  ×  0.01  =  258 dollars 30"),
+            (608.0, "25,830  ×  0.01  =  258.30"),
             (630.0, "Together  801 dollars 90"),
         ), now)
         _cycle(ui, draw, (
@@ -407,7 +407,7 @@ def try_paint(ui, draw, lesson: str, now: float, words: list) -> bool:
         return True
     if lesson == "bp-01-introduction" and 645.0 <= now < 668.0:
         _show(ui, draw, "A little below the range, the coin is worth less.", (
-            (645.0, "801.90 - 720.00 = -81.90 before fees"),
+            (645.0, "720.00 - 801.90 = -81.90 before fees"),
             (645.0, "Three buys together are 801.90"),
             (645.0, "At 24,000 the coin is worth 720.00"),
         ), now)
