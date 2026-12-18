@@ -1,0 +1,220 @@
+{
+  "id": "el-10",
+  "title": "How to Use Your Elite Trading Floor and Elite Intel",
+  "series": "Grid Bot Elite",
+  "voice": {
+    "engine": "piper",
+    "voice": "lessac",
+    "mood": "calm-teacher",
+    "wpm": 148
+  },
+  "disclaimer": "Educational content only, not financial advice.",
+  "sections": [
+    {
+      "id": "cold-open",
+      "role": "cold_open",
+      "title": "Thin Post",
+      "narration": "You posted four words on the Elite Trading Floor; The bot looks wrong. Then you waited, and the room stayed quiet; a coach cannot review a feeling. Your note has no pair, no range, no regime, and no invalidation. The people who can help are staring at a blank page; that blank page is the problem this lesson fixes. You will put a complete grid page into the floor chat and into the Elite Intel forum. You will format one review post, walk the preview on Bybit, and walk the same fields on Pionex. You will read a Market Check beside your own regime filter, without handing the click to the room. Bring a pen; The first picture is the empty post, and the fix is a page with fields.",
+      "visual": {
+        "type": "title",
+        "kicker": "COLD OPEN",
+        "subtitle": "A thin post cannot be reviewed."
+      }
+    },
+    {
+      "id": "branded-intro",
+      "role": "branded_intro",
+      "title": "Floor Intel",
+      "narration": "This is Grid Bot Elite; The pictures are drawn for the lesson, and the voice walks them in order. Today the subject is the Elite Trading Floor and Elite Intel on Whop. The floor is the live chat; The forum is the record that stays. Bring the page you already use for range and regime. The drawings stay in the Elite palette, and every worked figure is marked as an example. Leave with a post that a coach can actually answer.",
+      "visual": {
+        "type": "title",
+        "kicker": "GRID BOT",
+        "subtitle": "Floor chat and the Intel forum."
+      }
+    },
+    {
+      "id": "goals",
+      "role": "learning_goals",
+      "title": "Five Jobs",
+      "narration": "By the end you can do five jobs without guessing. You can tell a floor chat from an Intel forum post, and you can pick the room that matches the work. You can format a setup and risk review with the six fields a reader needs. You can place a Market Check next to your own regime filter and say whether the two readings agree. You can walk the preview on Bybit and the preview on Pionex without sending an order. You can keep keys, seed phrases, balances, and addresses out of both rooms. None of those jobs asks the room to run the bot for you. The room reviews writing; you keep the decision on your page; say the five jobs once before you move on. The jobs are the room, the post, the filter, both previews, and a clean image. If you can name them without the chart, you are ready for the procedure.",
+      "goals": [
+        "Pick the floor or the forum for the job",
+        "Format a six field setup and risk review",
+        "Read a Market Check beside your filter",
+        "Walk the preview on Bybit and on Pionex",
+        "Keep keys and balances out of both rooms"
+      ],
+      "visual": {
+        "type": "checklist",
+        "title": "Five Jobs"
+      }
+    },
+    {
+      "id": "ch-howto",
+      "role": "chapter",
+      "title": "Room Rules",
+      "narration": "Start with the two rooms, because the format changes with the room; The Elite Trading Floor is the live chat on Whop. It is for one short question while you stay at the keyboard; Elite Intel is the forum. It holds the post that other people can still read tomorrow, including Market Checks and your milestone notes. The floor is a conversation; The forum is the file. If you only drop a line in chat and leave, the answer has nowhere to land. If you only write a long forum post and never check it, a correction sits unread. Use both, and give each one its job; here is the order that gets you a useful reply. Read the newest Market Check before you write. Search the forum for the same pair and the same week, so you do not ask a question that already has a thread. Write your regime in your own words first, from the filter on your page. Then open the post; The question is one sentence, and it names the field you want checked. After that sentence, the six fields sit in the same order every time. The six fields are pair, venue, regime, range, spacing, and invalidation. Pair is the two assets, written the way your page writes them. Venue is Bybit or Pionex, plus spot or futures, because those pages do not behave the same. Regime is your filter's word for the market, such as range or trend, and one line on why. Range is the top and the bottom you already marked, not a band you dragged on the preview. Spacing is the step between lines, the count of lines, and whether the step still clears the fee you read on the preview. Invalidation is the event that makes this grid the wrong tool; a close outside the range is an event. A feeling is not; etiquette is what keeps the rooms usable. One topic per post; do not attach a second coin at the bottom. Do not ask the room what you should buy, and do not ask the room to tell you to press create. You are asking whether the writing is specific enough to review. Never paste an A.P.I. key, a secret, a seed phrase, or a full account address. If you add an image, crop it so the balance, the account label, and any key are outside the frame. Mark a teaching figure as an example when it is there to show the shape. Say it is your page when the figure is actually yours; on the floor, stay until a person answers. Then answer the question they ask you; on the forum, set a time to come back. Edit the post when a field was wrong; leave the correction where the next reader can see it. Disagree by pointing at a field; name the line you read differently, and say what you would rewrite. Do not argue the person; name the line, then rewrite it. That is the procedure; The next chapter puts the six lines on one worked page.",
+      "kind": "how_to",
+      "visual": {
+        "type": "steps",
+        "title": "Post Order",
+        "steps": [
+          "Read the newest Market Check",
+          "Search the forum for this pair",
+          "Write your regime in your words",
+          "Ask about one field only",
+          "List the six review lines",
+          "Hide keys, seeds, and balances"
+        ]
+      }
+    },
+    {
+      "id": "ch-example",
+      "role": "chapter",
+      "title": "Review Example",
+      "narration": "This chapter is one EXAMPLE post, read the way you would paste it. No order is sent from the example; The question line says this. Is the invalidation specific enough for a spot grid on the large coin. Venue line; Bybit spot, with a Pionex spot preview written underneath; both are previews; neither is a live bot. Regime line; your filter says range, because price has rotated and you have not had a daily close outside the band. The newest Market Check also uses the word rotation. You write both sentences, so a reader can see that the two readings agree. If they did not agree, you would still write both, and the disagreement would be the thing you ask about. Range line, and this is an EXAMPLE; The lower price is sixty four thousand. The upper price is seventy two thousand; The width of that EXAMPLE is eight thousand. You did not take those edges from a suggested band on either venue. Spacing line, still the same EXAMPLE; you split the width into forty lines. Eight thousand across forty lines is a step near two hundred. You read a fee of one tenth of one percent on each side of a fill. The round trip is about two tenths, before a little slip. A step near two hundred has to be larger than that round trip cost, or the grid is paying the fee to stand still. You show that comparison in words; you do not claim the step will work. You only show the comparison; The mode line says this EXAMPLE is spot, so there is no liquidation price to quote. You write that on purpose. A reader should not have to guess whether the inventory is coins you hold or a margined position. Invalidation line, still marked EXAMPLE. You leave the grid idea if the daily close is outside sixty four thousand or seventy two thousand. You also leave it if average true range on your page rises above eight hundred. The step of two hundred would then sit inside the noise; average true range is the A.T.R. on your page. The ask at the bottom is narrow. You want a check that invalidation is a close, not a wick, and that the step still clears the fee. Watch the chart; The teal line moves, and it stays between the high rail and the low rail. Those rails are the EXAMPLE range; The line is a drawing of closes, not a forecast. Read the post back once, out loud, before you would ever paste a version of it. Question, then the six fields, then the single ask. If you cannot say the invalidation without looking, the post is not ready for the forum. The figures in this chapter are an EXAMPLE of the note's shape; They are not a range to copy. Your page keeps your own top, bottom, and step; The room reviews the writing. You keep the decision.",
+      "kind": "worked_example",
+      "visual": {
+        "type": "chart",
+        "title": "Example Range",
+        "badge": "EXAMPLE",
+        "points": [
+          100,
+          108,
+          96,
+          112,
+          94,
+          110,
+          98,
+          106,
+          95,
+          109,
+          97,
+          104,
+          99,
+          107,
+          96,
+          103
+        ]
+      }
+    },
+    {
+      "id": "ch-bybit",
+      "role": "chapter",
+      "title": "Bybit Preview",
+      "narration": "Now walk the same EXAMPLE fields on Bybit; you are reading a preview. You stop before any confirm; open the grid area and choose the spot grid, not a leveraged product. The lesson's example is spot, so the page you open is spot. If your own page says futures, you still use this walk for the buttons, and you add the liquidation line that futures requires. Do not mix the two modes in one preview; select the pair you already wrote. Type the lower price and the upper price from the page; do not drag a suggested band over those numbers. A suggested band is the venue's picture; your range is the one you can defend in a post. If you accept the suggestion, say that you replaced your range, and say why. Set the line count from the page; in the EXAMPLE that count is forty. On your page it is whatever you wrote before you opened Bybit; leave the size field alone. If the preview demands a figure before it will draw, use the smallest preview the page allows. Label that figure as preview only in your note; that figure is not a size you chose for a live bot. Read the step the preview shows, and read the fee line next to it. Write both numbers, in words, beside the step you calculated on paper; if they disagree, the post says they disagree. You do not silently keep the prettier step; a mismatch is a review item. It means the tick size, the fee tier, or the line count needs a second look. Find the control that would pause a running grid, and find the control that would close it. On a preview you may only see them named. Read the confirm sentence anyway, so you know which words Bybit uses for pause and which words it uses for close. Then leave; do not confirm. The dry path is the point; you are teaching your hands the route before a live day needs it. If a tiny test you set yourself is already running, open the same controls. Read the confirm, and back out without confirming; crop any image so the balance and the account name are outside the frame. A range box is enough for a coach to see the fields; paste the six fields into the Elite Intel post. If you also need a fast look, put one sentence in the floor chat and link the habit of staying for the reply. The sentence points at the forum post; it does not replace it. Bybit is done when the preview step, the fee, and the untouched confirm line are written down. The next chapter repeats the walk on Pionex, with the same EXAMPLE range, so the post can hold two rows instead of one.",
+      "kind": "walkthrough",
+      "exchange": "Bybit",
+      "visual": {
+        "type": "steps",
+        "title": "Bybit Preview",
+        "steps": [
+          "Open the spot grid page",
+          "Type the written top and bottom",
+          "Match the line count on your page",
+          "Read the preview step and the fee",
+          "Read pause and close, then back out",
+          "Crop the balance out of any image"
+        ],
+        "chips": [
+          "BYBIT"
+        ]
+      }
+    },
+    {
+      "id": "ch-pionex",
+      "role": "chapter",
+      "title": "Pionex Preview",
+      "narration": "Pionex gets the same EXAMPLE range, not a new one; open the spot grid on Pionex. You are still in a preview, and you still stop before confirm. Type the lower price and the upper price from the page. In the EXAMPLE those edges are sixty four thousand and seventy two thousand. Pionex may show a recommended range beside the fields; you do not accept it over the written range. A recommendation is a prompt; your post already named the edges. If you want to study the recommendation, write it on a second line marked as the venue's idea, not as your range. Set the grid count from the page; The EXAMPLE uses forty. Read the step the page displays, and read the fee the page displays. Put that pair of readings under the Bybit pair; your forum post now has two rows. Bybit preview step and fee; Pionex preview step and fee; if the rows disagree, you write the disagreement. You do not average the two steps into a third number that neither page showed. An average hides the mismatch; a coach cannot review a figure that no venue printed. Two honest rows can be reviewed; leave the size unpublished. If Pionex requires a preview amount, use the smallest amount the page will draw, and call it a preview minimum in the note. Do not treat that minimum as a later staged size; size stays on your private page. If you ever show a size, show the reasoning; do not ask someone else to pick it. Open the pause control and the close control far enough to read the confirm copy. Back out of both; notice the words Pionex uses; They may not match the Bybit words. Your dry run later depends on you knowing which sentence means pause and which sentence means the grid is finished. Write those two sentences in your own note, in short form, so a future you is not translating under stress. Crop images the same way; no balance, no deposit address, no key. The floor and the forum are not private, even when the chat feels small. When both rows are on the post, read them against the paper step. The EXAMPLE paper step is near two hundred. If one preview is close to that step and the other is not, narrow the ask. Ask which fee line to trust, and what you should rewrite. You still do not ask anyone to tell you to start the bot. Pionex is done when its row sits under the Bybit row and both confirms were left unconfirmed.",
+      "kind": "walkthrough",
+      "exchange": "Pionex",
+      "visual": {
+        "type": "steps",
+        "title": "Pionex Preview",
+        "steps": [
+          "Open the spot grid on Pionex",
+          "Type your edges, ignore the hint",
+          "Read the step and the fee",
+          "Place that row under the Bybit row",
+          "Do not average the two steps",
+          "Read both confirms, then leave"
+        ],
+        "chips": [
+          "PIONEX"
+        ]
+      }
+    },
+    {
+      "id": "ch-pitfalls",
+      "role": "chapter",
+      "title": "Room Misses",
+      "narration": "The common misses are all ways of skipping the page; The first is the feeling post. Four words and a hope that someone else will supply the range; The check is mechanical. If pair, venue, regime, range, spacing, and invalidation are not in the post, you are not ready to ask. The second miss is a secret in the screenshot. A key, a seed, a balance, or an address does not help a review. You cannot pull it back once the room has seen it. The check is to look at the image on a phone, small, and confirm that those items are not in the frame. The third miss is asking the room to decide; a reply that says it looks fine is not a rule. Your invalidation is the rule; The room can tell you the rule is vague. The room cannot replace it; The fourth miss is treating a Market Check as your regime filter. A Market Check is the room's written reading for that session; your filter is the test on your page. Read them side by side; if both say range, write that they agree. If the check says trend and your filter says range, do not invent a middle word. Keep your filter, write the conflict in the post, and pause any change to the grid until the conflict is the thing you reviewed. A conflict is a reason to wait; it is not a reason to average two regimes into one soft label. The fifth miss is copying another member's range onto your pair; Their coin, their window, and their invalidation are not yours. You may ask how they chose an edge; you may not paste their numbers into your preview and call it research. The sixth miss is editing the range in the chat and leaving the forum post stale. The forum is the record; if the top changes, the post changes in the same hour. The seventh miss is calling a wick a break; your EXAMPLE invalidation was a daily close outside the range. A wick through the line, with the close back inside, is not that event. Say which one you saw; do not upgrade a wick because the chat is excited. The eighth miss is posting in the spike and demanding a new grid before your review time. Log the print; wait for the review time you wrote; Then post the updated page; speed feels like action. A late edit of a clear post is the action the room can use. Put the check next to the miss every time you are about to send. Fields present; image clean; decision still yours; filter still yours; record updated; close, not wick; review time kept.",
+      "kind": "pitfalls",
+      "visual": {
+        "type": "columns",
+        "left_title": "Check First",
+        "right_title": "Common Miss",
+        "left": [
+          "Six fields in the post",
+          "Image has no secrets",
+          "Your filter stays yours",
+          "Forum post matches chat"
+        ],
+        "right": [
+          "A feeling and no range",
+          "Balance left in the shot",
+          "Market Check as a command",
+          "A stale record after edits"
+        ]
+      }
+    },
+    {
+      "id": "ch-mini",
+      "role": "chapter",
+      "title": "Say It Back",
+      "narration": "Close the working part by saying the lesson back, without the chart; The floor is the short room. You bring one question, and you stay for the person who answers; Elite Intel is the record. The six fields live there, in order, under a question that names one field. Pair, venue, regime, range, spacing, invalidation; if one is missing, you are not asking yet. You are hinting; a Market Check sits beside your filter. Agreement is written as agreement; conflict is written as conflict, and conflict pauses changes. Bybit and Pionex each get a preview row; you type your edges. You read the step and the fee; you do not average the rows. You read pause and close, and you back out; no key, no seed, no balance, and no address enters either room. Here is a teach back you can do on paper in one sitting. Draw six blank lines; fill them for a pair you already follow. Use your own edges; do not reuse the EXAMPLE top and bottom from this lesson. Those were sixty four thousand and seventy two thousand, and they were only a shape. Under the six lines, write one sentence that is the ask; it should name the weakest field, not the whole bot. Then write two more lines; what the newest Market Check said. What your filter said; if you do not know the newest check, your next action is to read it, not to post. Say the invalidation out loud; if the sentence needs a gesture or the word something, it is not specific yet. A specific line names the close, the rail, or the A.T.R. level on your page. A vague line names a mood; when the paper is full, you still do not open a confirm button. Wait until the words are plain and clear. Take the six lines, the one ask, the two regime sentences, and the clean image rule into the checklist that follows. One more pass, still on paper; write where the post will go. Floor, if the question is one line and you can stay; forum, if the six fields need a record. Most finished notes go to the forum, with a single pointer in the floor only when you want a person to look today. Write the title you would use; name the pair and the field, not a mood. A title that says review of the invalidation is a title a coach can scan. Then write the time you will come back to edit. A post without a return time becomes a stale record, which was one of the misses. Finally, write what you will not do after a reply; you will not press confirm because a sentence in chat sounded kind. You will change a field on the page, update the forum post, and only then decide whether the preview still matches. That loop is the value of the rooms; They shorten your blind spots. They do not outsource the rule you already wrote.",
+      "kind": "mini_recap",
+      "visual": {
+        "type": "checklist",
+        "title": "Say It Back",
+        "items": [
+          "Floor is short, forum is the file",
+          "Six fields before you ask",
+          "Market Check sits beside your filter",
+          "Bybit row and Pionex row, unaveraged",
+          "Confirms read, then left alone",
+          "No key and no balance in the image"
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "role": "recap_checklist",
+      "title": "Send Checks",
+      "narration": "Read this checklist out loud before you leave; it is the send test for a floor note and for an Intel post. The post has one question, and the question names a single field; The six fields are present, in order. Pair, venue, regime, range, spacing, and invalidation. Your regime sentence and the latest Market Check are both written, including a conflict if there is one. The Bybit preview and the Pionex preview are separate rows; you did not average them, and you did not confirm either page. Any image is cropped; There is no key, no seed, no balance, and no address. The EXAMPLE numbers from this lesson are not on your page unless you put them there by mistake. Take them off; if one line fails, you do not post yet. You fix the line, and you read the list once more; add three spoken checks that are easy to skip. You searched the forum for this pair before opening a new thread; you can say the invalidation without looking at the chart. You know which sentence on Bybit means pause, and which sentence on Pionex means pause. Those three checks tie the post to the pages you opened; a pretty note with the wrong button is still a miss. When the list is true, you send, and you stay or you set a time to come back.",
+      "items": [
+        "One question names a single field",
+        "Six fields are present in order",
+        "Filter and Market Check are both written",
+        "Bybit and Pionex rows stay separate",
+        "No confirm was pressed on either page",
+        "Image has no key, seed, or balance"
+      ],
+      "visual": {
+        "type": "checklist",
+        "title": "Send Checks"
+      }
+    },
+    {
+      "id": "outro",
+      "role": "outro",
+      "title": "Next Plan",
+      "narration": "You can now ask for a review that someone can answer; The floor gets the short question. Elite Intel keeps the six fields; The Market Check is a second reading, and your filter remains the rule on the page. Bybit and Pionex were both previews; nothing in this lesson sent an order. Next, you put that page on a thirty day sequence, week by week, still on paper before any live step. Week one is the architecture. Later weeks add the dry runs, a staged step you write yourself, and a milestone note in Elite Intel. Bring the six lines with you; do not bring a request for someone else to press confirm. That is the close of this lesson. Educational content only, not financial advice.",
+      "visual": {
+        "type": "title",
+        "kicker": "OUTRO",
+        "subtitle": "Educational content only, not financial advice."
+      }
+    }
+  ]
+}

@@ -260,6 +260,14 @@ def chart(draw, log: Log, box: tuple, points: list[float], title: str = "") -> N
     for step in range(1, 4):
         y = py0 + (py1 - py0) * step / 4
         draw.line([(px0, y), (px1, y)], fill=LINE, width=2)
+    # Band from the first half of the series, so a later break leaves the rails.
+    anchor = points[: max(2, len(points) // 2)]
+    band_lo, band_hi = min(anchor), max(anchor)
+    y_hi, y_lo = yv(band_hi), yv(band_lo)
+    draw.line([(px0, y_hi), (px1, y_hi)], fill=MUTED, width=3)
+    draw.line([(px0, y_lo), (px1, y_lo)], fill=MUTED, width=3)
+    one_line(draw, log, "HIGH", (px0 + 8, max(py0, y_hi - 36)), 28, "bold", MUTED)
+    one_line(draw, log, "LOW", (px0 + 8, min(py1 - 36, y_lo + 8)), 28, "bold", MUTED)
     pts = [(xv(i), yv(v)) for i, v in enumerate(points)]
     draw.line(pts, fill=TEAL, width=6, joint="curve")
     last_x, last_y = pts[-1]

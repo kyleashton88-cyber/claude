@@ -1,0 +1,222 @@
+{
+  "id": "el-12",
+  "title": "Recovery After a Range Break",
+  "series": "Grid Bot Elite",
+  "voice": {
+    "engine": "piper",
+    "voice": "lessac",
+    "mood": "calm-teacher",
+    "wpm": 148
+  },
+  "disclaimer": "Educational content only, not financial advice.",
+  "sections": [
+    {
+      "id": "cold-open",
+      "role": "cold_open",
+      "title": "Broken Range",
+      "narration": "Price prints below the lower rail, and the grid is holding a stack of buys. You can feel four choices at once; pause; widen; shift. Close; only one of them belongs on the page you wrote before the break. If none of them was written, you are improvising while the market is loud. This lesson is the recovery page for a range break and for a drawdown line. You will use the same page on Bybit and on Pionex, for spot inventory and for a futures position. The chart in the worked chapter shows a line that leaves the rails. That picture is the moment the tree starts; you already drilled pause and close on a quiet day. Today you learn which one the page is allowed to pick.",
+      "visual": {
+        "type": "title",
+        "kicker": "COLD OPEN",
+        "subtitle": "Four choices, one written rule."
+      }
+    },
+    {
+      "id": "branded-intro",
+      "role": "branded_intro",
+      "title": "Recovery Page",
+      "narration": "This is Grid Bot Elite; The pictures are drawn for the lesson, and the voice walks a decision tree. You already have a thirty day calendar and a six field post. Today those tools meet the day the range fails, or the day the drawdown line is touched. Leave with a tree you can say without the chart, and with a note the forum can review. The tree is the same on a slow afternoon and in a spike. The spike is not a new set of rules.",
+      "visual": {
+        "type": "title",
+        "kicker": "GRID BOT",
+        "subtitle": "Pause, widen, shift, or close."
+      }
+    },
+    {
+      "id": "goals",
+      "role": "learning_goals",
+      "title": "Four Choices",
+      "narration": "By the end you can run the recovery tree without inventing a fifth choice. You can tell a wick from a close, and you can tell a pause from a close by what each one leaves behind. You can handle underwater inventory on spot, where you hold coins, and on futures, where margin and liquidation are in the picture. You can reset spacing after an average true range spike, instead of keeping a tight step inside wide noise. You can walk one EXAMPLE recovery on Bybit and the same EXAMPLE on Pionex, and you can post the four line note. Say the four choices once; pause, widen, shift, and close. Then say the rule; The page picks before the break, not during it. If you can also say what each choice leaves behind, you will not confuse a pause with a close when the confirm is in front of you.",
+      "goals": [
+        "Run pause, widen, shift, or close",
+        "Separate a wick from a closing break",
+        "Handle spot coins and futures margin",
+        "Reset spacing after an A.T.R. spike",
+        "Post one recovery note for both venues"
+      ],
+      "visual": {
+        "type": "checklist",
+        "title": "Four Choices"
+      }
+    },
+    {
+      "id": "ch-howto",
+      "role": "chapter",
+      "title": "Decision Tree",
+      "narration": "Start the tree with a question, not a button. Has price left the range, or has the drawdown line on your page been touched. If neither has happened, you do not touch the grid; you log the daily check, and you stop. Action without a trigger is how ranges get edited by mood. If the trigger is a wick through the rail and the close is back inside, you name it a wick. Your invalidation, if you wrote a close, has not fired; you may still pause if your page says events are pause days. A pause on a wick is allowed only when that sentence already exists. If the trigger is a daily close outside the range, the invalidation has fired. You do not widen to avoid the close you promised; widen is allowed only when three things are already true. You wrote a wider range before the break; your filter still says range, not trend. And the new step still clears the fee on the venue you are reading. If any one of those is missing, widen is a dodge, and the tree says close or pause. Shift means a new range, a new step, and a new invalidation, written from scratch. You do not drag the old box; The old grid is paused or closed before the new one is created. You do not run two ranges on the same coin unless the page already allowed two. Close means the grid ends; on spot, coins you bought can remain. On futures, the position should be flat, and you verify that on the position panel. Pause means new fills stop, and the inventory stays. Pause is for a review window you already timed, not for a permanent hide. After you pick, you set a review time; a pause without a clock becomes a forgotten grid. A close without a note becomes a mystery in the account next week. The A.T.R. reset sits beside the tree, and it can fire even when price is still inside the rails. Average true range is the noise measure on your page. If the step is now smaller than that noise, the grid is trading the noise and paying the fee to do it. You pause, you rewrite the step from the new A.T.R., and you do not resume until the step clears both the noise and the round trip cost. Order of work when a trigger hits; name the trigger; read the sentence you wrote for that trigger; do that action. Write the review time; post the four line note. The four lines are trigger, choice, what was left behind, and when you will look again. The floor can point at the note; Elite Intel holds it. You do not ask the room which button to press; you ask whether the written sentence matches the trigger you named.",
+      "kind": "how_to",
+      "visual": {
+        "type": "steps",
+        "title": "Decision Tree",
+        "steps": [
+          "Name the trigger before any button",
+          "A wick is not a closing break",
+          "Widen only if the wider range was prewritten",
+          "Shift is a new page, old grid first",
+          "Pause has a clock, close leaves a record",
+          "Reset the step when noise swallows it"
+        ]
+      }
+    },
+    {
+      "id": "ch-example",
+      "role": "chapter",
+      "title": "Break Example",
+      "narration": "This EXAMPLE starts from the range you already know; lower price sixty four thousand. Upper price seventy two thousand; forty lines; step near two hundred. Average true range on the page was four hundred, which was wider than the step, so the reset rule was already close to firing. Then a spike prints; The daily close in this EXAMPLE is sixty one thousand, which is outside the lower rail. The trigger is a close, not a wick; watch the chart. The early line stays between the rails; The later line leaves the low rail and turns jagged. That jagged section is the spike; The new average true range in the EXAMPLE is twelve hundred. A step of two hundred now sits inside the noise. Even a pause that hopes for a quick return is holding a step the noise will chop. Run the tree out loud. Trigger: daily close below sixty four thousand, and the drawdown line of eight percent from the start mark is also touched. Both triggers have fired; widen is not available. You did not prewrite a wider range, and the filter no longer says quiet range. The Market Check for this EXAMPLE uses the word trend down; your filter agrees. Agreement means you do not shop for a softer label. Shift is not available yet, because a new range would be invented in the spike, and the tree forbids a fresh box during the loud hour. The written choice in the EXAMPLE is pause for one review window, then close if the close is still outside at the review time. The pause exists so you can read the inventory, not so you can wait for a rescue. Spot inventory in the EXAMPLE is a stack of buys from seventy two thousand down toward sixty four thousand. Those coins are now priced below the buys; that is underwater inventory; you write the coin amount only on your private page. The forum note says coins remain, and it says whether your prewritten rule is keep or sell. The EXAMPLE rule is keep until the review, then decide with the close rule, not with a new feeling. Futures would be a different EXAMPLE; There is no futures position in this spot walk. If there were, you would read liquidation price before you allowed any widen, and a missing liquidation price would force close. The spacing reset is mandatory before any new grid; twelve hundred of noise against a two hundred step fails the test. A new step has to clear twelve hundred and the round trip fee, or you do not rebuild. The four line note, still an EXAMPLE; trigger: daily close at sixty one thousand. Choice: pause, then close if still outside at the review; left behind: spot coins, unsold. Next look: the review time you wrote on the page; none of those prices is a level to copy. They show how a note looks when the tree has already been written.",
+      "kind": "worked_example",
+      "visual": {
+        "type": "chart",
+        "title": "Example Break",
+        "badge": "EXAMPLE",
+        "points": [
+          104,
+          100,
+          106,
+          98,
+          105,
+          99,
+          103,
+          97,
+          90,
+          82,
+          88,
+          74,
+          86,
+          70,
+          92,
+          68,
+          95,
+          72
+        ]
+      }
+    },
+    {
+      "id": "ch-bybit",
+      "role": "chapter",
+      "title": "Bybit Recovery",
+      "narration": "Walk the EXAMPLE recovery on Bybit; you are drilling the path. You stop on the confirm line unless your own live rule, outside this lesson, already says to finish. Open the running grid, or the preview if you are still on paper. Read the lower price and the upper price on the page, and compare them to the six field note. If Bybit shows a different box than the note, the note wins, and the mismatch is the first line of the recovery post. Read the inventory. On spot, find the coin balance that belongs to the grid, and write whether your rule says keep or sell. Do not sell inside the drill; on futures, find the position size, the liquidation price, and the funding line. If any of the three is missing, the tree's futures branch is close, and you say so in the note. Open pause; read the confirm; in the drill, back out; write the exact pause sentence Bybit showed you, in a few words. Open close; read the confirm; back out; write what the confirm claims will happen to open orders and to the position. If the words are ambiguous, your note says ambiguous, and the review time includes a slower reading. You do not guess the meaning of a confirm in the spike; check the A.T.R. reset with the EXAMPLE numbers. Noise twelve hundred; step two hundred; The step fails; you do not type a new grid in the same hour. If you later rebuild, you do it as a shift. New edges, new step, new invalidation, old grid already paused or closed, on a calm hour, with both the fee test and the noise test written. Crop any image; The recovery post needs the four lines, not your balance. Bybit is done when pause, close, inventory, and the failed step test are on the note. Walk the futures branch even if your EXAMPLE grid is spot, so the button path is not a surprise later. Open the position panel on a futures preview you do not submit; find where liquidation would be shown. Find where funding would be shown. If the preview will not show them without a size, write that the page hid them, and keep the rule. Hidden liquidation means the futures choice is close, not widen. Then return to the spot drill so you do not leave a futures preview half built. Close the preview; you are practicing reading, not collecting drafts. Write the review time in the same note, with the words you will check at that time. Close still outside, or close back inside; those are the only two answers the review is allowed to give. A third answer, such as it feels better, is not on the tree. If you hear yourself reaching for it, you are done with the venue for the day, and the note says so.",
+      "kind": "walkthrough",
+      "exchange": "Bybit",
+      "visual": {
+        "type": "steps",
+        "title": "Bybit Recovery",
+        "steps": [
+          "Compare the live box to the note",
+          "Read spot coins or futures margin",
+          "Open pause, read it, back out",
+          "Open close, read it, back out",
+          "Fail the step if noise swallows it",
+          "Post four lines, not the balance"
+        ],
+        "chips": [
+          "BYBIT"
+        ]
+      }
+    },
+    {
+      "id": "ch-pionex",
+      "role": "chapter",
+      "title": "Pionex Recovery",
+      "narration": "Pionex gets the same EXAMPLE, not a softer one. Open the grid and read the lower price and the upper price against the note. A recommended band on the recovery screen is not a shift. A shift is a new page you write after the review time, not a button labeled with a suggestion. Read inventory the same way; spot coins stay or go only under the sentence you wrote before the break. The drill does not press sell. If this grid were futures on Pionex, you would still demand a liquidation price and a funding line before any choice except close. The EXAMPLE itself stays spot, so you practice the coin reading; open pause and close, one at a time. The confirm copy may differ from Bybit; write both sentences. A recovery that only knows one venue's words will hesitate on the other. Run the noise test again, because the fee on Pionex may not match the Bybit fee. Twelve hundred of noise still swallows a two hundred step; The fee difference does not save a step that small. If the two venues somehow show different inventory states, you do not average them. You write two inventory lines; one bot can be paused while the other was never started. Say which is which; The forum note can hold both venues in one post. Trigger, choice, left behind, next look, then a Bybit row and a Pionex row. Do not ask the floor to pick widen. If you want a review, ask whether the trigger you named matches the sentence you wrote. That is a question a coach can answer. Pionex is done when its confirm sentences and its inventory line sit under the Bybit lines, and you have backed out of every confirm you opened. Practice the above break as well as the below break, because the buttons are the same and the inventory is not. A close above the upper rail on spot often means the grid sold its coins and holds quote. Your prewritten rule should say whether that quote stays as quote or is a new decision. The EXAMPLE in the chart went down, so the note talked about coins. On an up break you still use four lines; trigger, choice, what was left behind, next look. What was left behind might be quote instead of coins; write the word the page shows. Do not translate it into a story about the month. If Pionex and Bybit disagree about which rail broke, you do not pick the nicer one. You write both prints, and the review time looks at your own invalidation, which is a close on the chart you named in week one. Two venues can print two wicks; your rule still needs one definition of close. That definition was written on a quiet day, and the spike does not get to edit it. After both rows exist, you leave both apps; The next action is the forum note, not another look at the candle. Another look is how a wick becomes a story.",
+      "kind": "walkthrough",
+      "exchange": "Pionex",
+      "visual": {
+        "type": "steps",
+        "title": "Pionex Recovery",
+        "steps": [
+          "Read the box against the note",
+          "Ignore a suggested new band",
+          "Write the Pionex confirm words",
+          "Run the noise test with its fee",
+          "Keep a separate inventory line",
+          "Ask if the trigger matches the rule"
+        ],
+        "chips": [
+          "PIONEX"
+        ]
+      }
+    },
+    {
+      "id": "ch-pitfalls",
+      "role": "chapter",
+      "title": "Recovery Misses",
+      "narration": "Recovery misses are ways of refusing the sentence you already wrote. The first miss is widening so you do not have to close; The check is the prewritten wider range. If it does not exist, widen is off the tree; The second miss is a hidden shift, sometimes called averaging down. New buys under the rail, without a new page, are a shift you did not admit. The check is simple; if the edges changed and the invalidation did not get rewritten, you shifted in secret. Stop, and write the page, or close; The third miss is resetting the step by feel. After a spike, the new step comes from the new average true range and from the fee, not from a round number you like. The fourth miss is promoting a wick into a break because the chat is loud. Your invalidation names a close; say wick or close before you name a choice. The fifth miss is dragging a futures liquidation buffer instead of reading it. If you cannot point at the liquidation price, the futures branch is close. The sixth miss is a panic note in the floor with no four lines. The room cannot review a feeling any better during a break than it could on a calm day. The seventh miss is rebuilding in the same hour as the spike. The tree allows a shift after the review time, on a new page, with the noise test passed. The eighth miss is leaving a pause with no clock; inventory then sits for weeks, and the daily check quietly stops. A pause writes the next look, or it is not a pause; The check list beside those misses is the whole protection. Prewritten widen or no widen; no secret shift; step from noise and fee; wick or close, spoken. Liquidation read or futures closed; four lines posted; rebuild after the review; pause has a clock. One more miss belongs to the calendar you just built; throwing the thirty day plan away because a trigger fired. The plan pauses; The tree runs. When the review time arrives, you either resume the plan on the old page, or you start a new page and a new week one. You do not stand in a half plan, with a paused bot and no next look, and call it patience. Patience in this lesson is a clock and a sentence. If the Market Check and your filter disagree on the break day, you write the disagreement and you take the stricter choice already allowed by the tree. Stricter means pause or close, not a brand new widen; disagreement is not an invitation to shop for the choice you like. Post that disagreement as the question, if you post one; a coach can say whether your stricter reading matches your old sentence. That is help; a new top from a stranger is not.",
+      "kind": "pitfalls",
+      "visual": {
+        "type": "columns",
+        "left_title": "Check First",
+        "right_title": "Common Miss",
+        "left": [
+          "Widen only if prewritten",
+          "A new box is a new page",
+          "Step comes from noise and fee",
+          "Pause names the next look"
+        ],
+        "right": [
+          "Widen to avoid a close",
+          "Extra buys with no new page",
+          "A step chosen by feel",
+          "A pause with no clock"
+        ]
+      }
+    },
+    {
+      "id": "ch-mini",
+      "role": "chapter",
+      "title": "Say The Tree",
+      "narration": "Say the tree once, slowly; no trigger, no touch. Wick inside a close rule, no invalidation; close outside, and no prewritten wider range, so no widen. Filter now says trend, so no new box during the loud hour; pause only with a clock. Close when the review still shows the break, or when futures has no liquidation price you can point at. Spot can leave coins; futures should leave a flat position, and you look at the panel to prove it. The step resets when average true range swallows it; The note has four lines, plus a Bybit row and a Pionex row. The ask, if you post one, is whether the trigger matches the sentence. Paper task; write the four choices in a column; next to each, write the one condition that allows it. If you cannot write the condition, that choice is not available to you yet. Then write your current invalidation in one sentence. If the sentence does not say close or wick, rewrite it before the next session, while the market is quiet. Write the A.T.R. test in one line; step must clear noise, and step must clear the round trip cost. Leave the numbers blank until they are yours. Do not borrow sixty one thousand, or twelve hundred, or two hundred, from the EXAMPLE. Those figures taught the shape; They are not your rails. When the column is full, you have a recovery page; put it with the thirty day calendar. The calendar runs until a trigger; The tree runs when a trigger arrives. Read the column next to the daily six beats; The beats are how you notice the trigger. The column is how you answer it; one without the other is how a break becomes a scramble. Say a drill for a quiet afternoon. Pick a past day on your chart, name wick or close, and say the choice the column allows. Do not touch a venue during that drill; Then say a second drill on the venue, the one you already know. Open pause, read, back out; open close, read, back out; The quiet chart drill and the button drill are both required. People practice the buttons and skip the naming, or they name the trigger and have never read the confirm. The recovery page wants both, on Bybit and on Pionex; leave the EXAMPLE figures in the lesson. Copy the blanks; your rails, your noise, your fee, your review time; The shape travels; The numbers do not. When you can do the quiet drill in under two minutes, the page is ready to sit with the calendar. You still hope you do not need it; you do not skip building it because you hope.",
+      "kind": "mini_recap",
+      "visual": {
+        "type": "checklist",
+        "title": "Say The Tree",
+        "items": [
+          "No trigger means no touch",
+          "A wick is not your close rule",
+          "Widen only if it was prewritten",
+          "Pause writes the next look",
+          "Spot coins and futures are different",
+          "Noise test before any new step"
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "role": "recap_checklist",
+      "title": "Break Checks",
+      "narration": "Read the break checklist before you leave. You can name the trigger as a wick, a close, a drawdown touch, or a noise spike. You can say which of the four choices the page allows, and which it forbids. Widen without a prewritten range is forbidden; spot inventory and futures inventory are not the same sentence. Coins can remain; a futures position needs a liquidation price or a close. The step is reset when average true range swallows it; The new step also has to clear the fee. Bybit and Pionex each have their own confirm words and their own fee. The forum note has four lines; trigger, choice, what was left behind, and the next look. The EXAMPLE prices are not on your page; if you cannot say the tree, you are not ready for a live break. You practice the confirms by backing out, the same way you drilled them in the thirty day plan. An up break and a down break use the same tree. What changes is the inventory you write on the left behind line; coins, quote, or a futures position. Name it; The noise test does not care which way the spike ran. If the step sits inside the new average true range, you do not rebuild until the step is wider than the noise and wider than the fee.",
+      "items": [
+        "Trigger named before any button",
+        "Choice matches a prewritten sentence",
+        "Spot coins differ from futures margin",
+        "Step reset when noise swallows it",
+        "Bybit and Pionex confirms both read",
+        "Four line note, example prices removed"
+      ],
+      "visual": {
+        "type": "checklist",
+        "title": "Break Checks"
+      }
+    },
+    {
+      "id": "outro",
+      "role": "outro",
+      "title": "Bring The Page",
+      "narration": "You can now meet a break with a page instead of a scramble. Pause, widen, shift, and close each have a condition, and the condition was written first. Bybit and Pionex both have a drill that ends on the confirm, not through it. The forum gets the four lines; The next time you open the floor, the recovery note is the post. The thirty day calendar still holds the quiet days; bring the tree on paper. Keep the thirty day card in the same folder. One is for quiet days, and the other is for the day the rail breaks. That is the close of this lesson. Educational content only, not financial advice.",
+      "visual": {
+        "type": "title",
+        "kicker": "OUTRO",
+        "subtitle": "Educational content only, not financial advice."
+      }
+    }
+  ]
+}
