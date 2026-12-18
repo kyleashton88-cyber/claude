@@ -149,6 +149,10 @@ def encode(lesson: dict, cues: list[dict], audio: Path, dest: Path, seconds: flo
     cue_index = 0
     shown = -1
     base = None
+    image = None
+    # paint_motion only writes the right gutter. Restore that strip instead of
+    # copying a full 1080p frame on every tick. The pixels match a full copy.
+    gutter = slice(1580, 1780)
     for index in range(frames):
         t = index / FPS
         while cue_index + 1 < len(cues) and t >= cues[cue_index + 1]["s"]:
@@ -156,9 +160,11 @@ def encode(lesson: dict, cues: list[dict], audio: Path, dest: Path, seconds: flo
         if cue_index != shown:
             section = by_id.get(cues[cue_index].get("section")) or next(iter(by_id.values()))
             base = np.asarray(plate(lesson, section, cues[cue_index]["text"]).convert("RGB"))
+            image = base.copy()
             shown = cue_index
-        assert base is not None
-        image = base.copy()
+        else:
+            image[:, gutter] = base[:, gutter]
+        assert image is not None and base is not None
         paint_motion(image, t)
         proc.stdin.write(image.tobytes())
     proc.stdin.close()

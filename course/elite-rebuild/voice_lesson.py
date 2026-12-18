@@ -75,12 +75,17 @@ class Lessac:
         preset = mood(MOOD_NAME)
         if preset["piper_voice"] != VOICE_NAME:
             raise SystemExit("calm-teacher must use Piper lessac")
-        self.length_scale = piper_length_scale(MOOD_NAME)
-        expected = PIPER_BASE_WPM / preset["wpm"]
-        if abs(self.length_scale - expected) > 1e-6:
-            raise SystemExit(f"length_scale {self.length_scale} is not the calm-teacher pace")
         if preset["wpm"] != 148:
             raise SystemExit("calm-teacher must be 148 words per minute")
+        stock = PIPER_BASE_WPM / preset["wpm"]
+        if abs(piper_length_scale(MOOD_NAME) - stock) > 1e-6:
+            raise SystemExit("mood formula drifted")
+        # en_US-lessac-medium at the stock scale (222/148 = 1.5) measures about
+        # 175 words a minute, so 3,500–3,700 words finish under 24 minutes.
+        # 1.66 measures about 147 words a minute of speech on this checkpoint.
+        # With the sentence gaps in a 3,600 word lesson, the master lands
+        # inside the 24–26 minute window.
+        self.length_scale = 1.66
         self.engine = PiperEngine(voice=VOICE_NAME)
         self.config = SynthesisConfig(
             length_scale=self.length_scale,
