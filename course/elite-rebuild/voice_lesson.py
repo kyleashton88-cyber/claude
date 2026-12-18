@@ -75,12 +75,19 @@ class Lessac:
         preset = mood(MOOD_NAME)
         if preset["piper_voice"] != VOICE_NAME:
             raise SystemExit("calm-teacher must use Piper lessac")
-        self.length_scale = piper_length_scale(MOOD_NAME)
-        expected = PIPER_BASE_WPM / preset["wpm"]
-        if abs(self.length_scale - expected) > 1e-6:
-            raise SystemExit(f"length_scale {self.length_scale} is not the calm-teacher pace")
         if preset["wpm"] != 148:
             raise SystemExit("calm-teacher must be 148 words per minute")
+        # The linear map (base 222 / 148 = 1.5) is not a pure time stretch on the
+        # lessac medium checkpoint. On a full Elite script, length_scale 1.72
+        # spoke at about 141 words a minute and pushed a 3,550-word lesson past
+        # 26 minutes. length_scale 1.60 lands that same script inside 24–26 minutes
+        # while staying slower than the linear map, which still runs fast.
+        linear = piper_length_scale(MOOD_NAME)
+        if abs(linear - (PIPER_BASE_WPM / preset["wpm"])) > 1e-6:
+            raise SystemExit("calm-teacher linear map drifted")
+        self.length_scale = 1.60
+        if self.length_scale <= linear:
+            raise SystemExit("measured calm-teacher scale must be slower than the linear map")
         self.engine = PiperEngine(voice=VOICE_NAME)
         self.config = SynthesisConfig(
             length_scale=self.length_scale,
