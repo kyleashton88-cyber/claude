@@ -1,0 +1,222 @@
+{
+  "id": "el-11",
+  "title": "Your Thirty Day Elite Action Plan",
+  "series": "Grid Bot Elite",
+  "voice": {
+    "engine": "piper",
+    "voice": "lessac",
+    "mood": "calm-teacher",
+    "wpm": 148
+  },
+  "disclaimer": "Educational content only, not financial advice.",
+  "sections": [
+    {
+      "id": "cold-open",
+      "role": "cold_open",
+      "title": "Idle Month",
+      "narration": "You finished the six field post, and then the month went quiet. Or you tried to do every step on the first afternoon, and the page never caught up with you. A review without a sequence is only a note; a sequence without a review is only a rush. This lesson is the thirty day plan that joins the note to a calendar. Week one builds the architecture on paper, on Bybit and on Pionex. Week two drills pause and close until your hands know both paths. Week three is a staged step you wrote yourself, plus one weekly audit. Week four is a multi layer review and a milestone post in Elite Intel. The plan does not promise a result; it only fixes the order of the checks.",
+      "visual": {
+        "type": "title",
+        "kicker": "COLD OPEN",
+        "subtitle": "A review needs a thirty day order."
+      }
+    },
+    {
+      "id": "branded-intro",
+      "role": "branded_intro",
+      "title": "Thirty Days",
+      "narration": "This is Grid Bot Elite; The pictures are drawn for the lesson, and the voice walks the four weeks in order. You already know how to format a floor question and an Intel post. Today you put that page on a calendar you can actually follow; bring the six lines from the last lesson. Leave with a daily check and a weekly check. Each week has one job, and the next week does not start until that job is written down.",
+      "visual": {
+        "type": "title",
+        "kicker": "GRID BOT",
+        "subtitle": "Four weeks, two venues, one page."
+      }
+    },
+    {
+      "id": "goals",
+      "role": "learning_goals",
+      "title": "Four Weeks",
+      "narration": "By the end you can run a thirty day rollout without skipping ahead. You can name the job of each week, and you can say what that week refuses to do. You can fill a daily check and a weekly check on paper before you touch a confirm button. You can walk the paper build and the kill switch dry run on Bybit, then repeat them on Pionex. You can describe a staged first step as a size you wrote yourself, marked as your page, not as a copied figure. Say the four weeks once; architecture, dry runs, staged step, and the milestone post. If you can also say what each week refuses, you will not skip ahead when a preview looks tidy. Week one refuses a confirm; week two refuses a new range. Week three refuses a new size; week four refuses a victory story.",
+      "goals": [
+        "Name the job of each of the four weeks",
+        "Fill a daily check and a weekly check",
+        "Dry run pause and close on both venues",
+        "Stage a first step you wrote yourself",
+        "Post a four line milestone in Elite Intel"
+      ],
+      "visual": {
+        "type": "checklist",
+        "title": "Four Weeks"
+      }
+    },
+    {
+      "id": "ch-howto",
+      "role": "chapter",
+      "title": "Week Order",
+      "narration": "The plan fails when a later week starts before the earlier week is written. Week one is architecture and a paper build; you do not fund a bot in week one. You name the pair, you choose spot or futures, and you write why your regime filter says range. You mark the top and the bottom, with one reason for each edge. You write the line count, the step, and the fee you expect to read on a preview. You write the invalidation, and you write the drawdown line that would make you stop adding risk. On day five you read the Bybit preview and you leave; on day six you read the Pionex preview and you leave. On day seven you paste the six fields into Elite Intel, and you do not ask anyone to press create. Week two is risk controls and kill switch dry runs; a kill switch is the written path that stops new fills. Pause stops new fills and leaves inventory where it is. Close ends the grid, and it may leave coins or a flat futures position, depending on the mode you wrote. You find both controls on Bybit and on Pionex; you read the confirm sentence. You back out; you write the time it took; week three is allowed only if the paper weeks are complete. The staged step is a small size you chose on your own page before the week began. This lesson does not fill that size in for you; if your page has no size, week three stays on paper. Each day of week three you compare the running state, or the still paper state, to the six fields. The weekly audit asks whether the step still clears the fee, whether the invalidation is untouched, and whether any field changed. If a field changed, you pause new adds and you post the change. You do not hide a rewrite inside a quiet week; week four is the multi layer review. You read your page, the Bybit row, the Pionex row, and the newest Market Check. Then you post a milestone in Elite Intel with four lines, one for each week, and no victory language. The daily check is short, and you do it every day of the thirty days. Say the regime word; say whether price is inside the range. Say whether a wick left the range while the close stayed inside; say the bot state, which is preview, paused, or running. Say that you still know the pause path. Say that you did not change a field today, or name the one field you did change. The weekly check is longer, and you do it on the seventh day of each week. You either rewrite the range or you confirm it; you compare the Bybit preview with the Pionex preview. You read the newest Market Check beside your filter; you update the Intel note. You write one thing you will not repeat next week; do not start week two because week one felt slow. Do not start week three because a chat reply sounded kind; The calendar is the control. The venues are where you read; The forum is where the record lives.",
+      "kind": "how_to",
+      "visual": {
+        "type": "steps",
+        "title": "Week Order",
+        "steps": [
+          "Week one is paper on both venues",
+          "Week two drills pause and close",
+          "Week three uses a size you wrote",
+          "Week four posts four milestone lines",
+          "Daily check is six spoken lines",
+          "Weekly check rewrites or confirms"
+        ]
+      }
+    },
+    {
+      "id": "ch-example",
+      "role": "chapter",
+      "title": "Calendar Example",
+      "narration": "This chapter walks one EXAMPLE calendar; The figures show the shape of the page. They are not a plan to copy; The pair in the EXAMPLE is the large coin against the stable quote. The mode is spot; The venue rows are Bybit and Pionex. The range in this EXAMPLE is the same shape you saw before; lower price sixty four thousand. Upper price seventy two thousand; width eight thousand; forty lines; step near two hundred. Fee about one tenth of one percent a side, so the round trip is about two tenths before slip. Invalidation in the EXAMPLE is a daily close outside that range, or average true range above eight hundred. The drawdown line in the EXAMPLE is a drop of eight percent from the start mark you wrote on day one. It is a stop for new adds, not a forecast; watch the chart. The teal line stays between the high rail and the low rail. That is what a paper month looks like when the filter still says range. Week one, day by day, still an EXAMPLE; day one you write pair, spot, and the reason the filter says range. Day two you defend the top and the bottom in one sentence each. Day three you compare the step with the round trip cost; day four you write invalidation and the drawdown line. Day five you open Bybit, type the edges, read the step, and leave. Day six you do the same on Pionex, and you place that row under the Bybit row without averaging them. Day seven you post the six fields; The ask is whether the invalidation is a close rather than a wick. Week two in the EXAMPLE does not change the range. Each day you add one dry action and you log the words on the confirm. By the end of day fourteen you have backed out of pause and close on both venues, and you have written what each control leaves behind. Week three in the EXAMPLE has a teaching size of one hundred units of the quote coin. The word example sits on that line so you do not copy it. Your own size, if you write one, replaces that figure on your private page. The daily check still asks whether the six fields are unchanged. The weekly audit in the EXAMPLE finds the step still above the round trip cost, and the invalidation still a daily close. Week four writes four milestone lines; architecture written; dry runs logged; first size still the teaching figure, not a live claim. Next watch is the same invalidation, read once a day. You post those four lines in Elite Intel, and you do not add a result story. If your real month leaves the range, you do not improvise inside this calendar. You switch to the recovery page, which is the next lesson; until then, the EXAMPLE month is boring on purpose. Boring means the checks happened, and the confirms stayed unpressed until your own rule allowed a step.",
+      "kind": "worked_example",
+      "visual": {
+        "type": "chart",
+        "title": "Example Month",
+        "badge": "EXAMPLE",
+        "points": [
+          100,
+          104,
+          98,
+          106,
+          97,
+          105,
+          99,
+          103,
+          98,
+          104,
+          97,
+          102,
+          99,
+          101,
+          98,
+          103,
+          100,
+          104
+        ]
+      }
+    },
+    {
+      "id": "ch-bybit",
+      "role": "chapter",
+      "title": "Bybit Weeks",
+      "narration": "Walk week one and week two on Bybit with the EXAMPLE edges, then say how your page differs. Open the spot grid; type sixty four thousand and seventy two thousand only because this is the EXAMPLE. On your page you type your own edges; set forty lines only for the EXAMPLE. Read the preview step and the fee; write them beside the paper step of about two hundred. If Bybit disagrees, the day five note says it disagrees. Leave the size blank, or use the smallest preview the page will draw, and mark it preview only. Read the pause confirm and the close confirm; back out of both. That is the day five Bybit visit, and it is also the start of the week two drill. In week two you return on two separate days; one day is pause. The next day is close; do not drill both confirms in a rush on the same minute and call it practice. For pause, open the control, read every word of the confirm, and write the sentence in your note. Then back out; for close, do the same, and add one line about what close would leave behind on a spot grid. Coins can remain in the account after the grid stops. Your note should say whether you would keep those coins or sell them as a separate decision you already wrote. The dry run does not do either. If your page says futures, the Bybit walk adds two readings before any dry run counts. You point at the liquidation price on the preview; you point at the funding line. If you cannot point at both, the written choice for a break is close, not a wider grid. Time the dry run. In the EXAMPLE the target is under two minutes from the moment you decide to look, to the moment you are back on your note. A slow path is still a pass if you wrote the words; a fast path you cannot explain is not a pass. Day fourteen on Bybit is a full drill with the clock, still without confirming. You log the time, the pause sentence, and the close sentence. Bybit is done for this lesson when those three lines exist on paper and no confirm was pressed. Add the week three reading, still without inventing a size. If your private page already has a first step, you type that figure only on a note, not in the floor. Then you open the running panel, or the preview if you have not started, and you check the six fields against the note. One mismatch stops the day; you fix the note or you pause new adds. You do not fix it by dragging the box on the chart; The week three audit on Bybit also rereads the fee. A fee tier can change when volume changes, and the step that cleared the fee in week one may not clear it now. Write the new fee beside the old one. If the step no longer clears it, week three pauses and you return to the paper step before any new line is added.",
+      "kind": "walkthrough",
+      "exchange": "Bybit",
+      "visual": {
+        "type": "steps",
+        "title": "Bybit Weeks",
+        "steps": [
+          "Type the written edges, not a hint",
+          "Read the preview step and the fee",
+          "Drill pause on its own day",
+          "Drill close on the next day",
+          "Note what close would leave behind",
+          "Log the time, then back out"
+        ],
+        "chips": [
+          "BYBIT"
+        ]
+      }
+    },
+    {
+      "id": "ch-pionex",
+      "role": "chapter",
+      "title": "Pionex Weeks",
+      "narration": "Pionex repeats the same two weeks, with the same EXAMPLE range, on the days the calendar already named. Day six is the paper preview; open the spot grid, type the written edges, and ignore a recommended band. If you study the recommendation, put it on a second line labeled as the venue's idea. It is not your range; read the step and the fee. Place that row under the Bybit row from day five; do not average the two steps. Leave size unpublished; a preview minimum, if the page demands one, is labeled preview only, same as on Bybit. Week two on Pionex is day eleven for pause and day twelve for close. The words on the confirm may not match Bybit. Write the Pionex pause sentence and the Pionex close sentence in your own short form. Future you should not translate under stress; add the same inventory line you added on Bybit. On spot, close can leave coins. On futures, close should flatten the position, and you only say that if you can see the position panel. If the two venues describe close differently, your note keeps both descriptions; you do not assume the buttons are twins. Day fourteen includes Pionex in the timed drill, after the Bybit drill, with a short break so you do not mix the confirms. The weekly audit uses both rows. You ask whether each preview step still clears that venue's fee, because the fees do not have to match. A step that clears the fee on one venue and not on the other is a reason to pause the weaker row, not a reason to invent a middle step. In week four the milestone post has a Bybit line and a Pionex line inside the architecture week, so a reader can see you opened both. Pionex is done when its preview row, its pause sentence, and its close sentence sit under the Bybit notes, and every confirm was left alone. Week three on Pionex is the same audit, on the day after the Bybit audit, so you are not comparing from memory. Read the fee again; read the step again. Put the new pair under the Bybit pair for that week, and keep the older pair above it so you can see drift. Drift is a mismatch that grew; it is not a reason to average the rows into a third step. If Pionex shows a promotion or a suggested grid while you are auditing, you write the word suggestion and you leave it unused. Your calendar already named the edges; a bright button does not get a vote. In week four, the Pionex half of the milestone is one honest line. Preview matched, or preview drifted, and the confirm state is still unpressed or still the small step you wrote yourself. Do not write that the month went well; write what the page says. A coach can review a drift; a coach cannot review a mood.",
+      "kind": "walkthrough",
+      "exchange": "Pionex",
+      "visual": {
+        "type": "steps",
+        "title": "Pionex Weeks",
+        "steps": [
+          "Day six previews the written range",
+          "Put the row under Bybit",
+          "Do not average the two steps",
+          "Day eleven drills pause",
+          "Day twelve drills close",
+          "Keep both confirm sentences"
+        ],
+        "chips": [
+          "PIONEX"
+        ]
+      }
+    },
+    {
+      "id": "ch-pitfalls",
+      "role": "chapter",
+      "title": "Plan Misses",
+      "narration": "The misses in a thirty day plan are skips dressed up as speed. The first miss is funding a bot in week one because the preview looked tidy. The check is the calendar; week one ends with a post, not a confirm. The second miss is a kill switch that exists only in your head. If you have not read the confirm and backed out, you have not drilled it. The third miss is raising the size because a quiet week felt comfortable. Comfort is not a field on the page. The staged size was written before week three, and it does not grow inside the week. The fourth miss is a milestone post with no fields; four cheerful sentences are not a record. The four lines name architecture, dry runs, the size state, and the next watch. The fifth miss is treating the plan as a promise; The plan is a sequence of checks. A check can fail; a failed check sends you back a week, or into the recovery page. It does not send you hunting for a softer rule; The sixth miss is skipping Pionex because Bybit already answered. The lesson uses both venues so a mismatch can show up on paper. One venue is an incomplete week; The seventh miss is changing two fields on the same day. Change one, post it, and let the next daily check see the new page. Stacked edits hide which change mattered; The eighth miss is posting the milestone in the floor chat and forgetting the forum. The floor can point at the post; Elite Intel holds the post. Put the check beside the miss before you move a week forward; calendar honored. Confirms actually opened and abandoned; size unchanged; fields present; both venues read; one change at a time; record in the forum. If any check fails, you stay in the current week and you write the miss on the weekly line. Staying is the plan working; two more misses show up near the end of the month. One is backfilling the log on day thirty, writing checks you did not do. The log is only useful if it was written the same day. If you missed a day, the weekly line says missed, and the next week starts with the missed beat, not with a fresh task. The other miss is asking Elite Intel to tell you the month was correct. The milestone asks whether a field is vague; it does not ask for a grade. A grade is a result story, and this plan does not tell result stories. It tells whether the checks exist. Keep the floor for one question on the day you are actually stuck on a button's meaning. Keep the forum for the four lines and the six fields. When you mix those rooms, the fast chat becomes the record, and the record becomes a feeling. That is the thin post from the previous lesson, wearing a calendar.",
+      "kind": "pitfalls",
+      "visual": {
+        "type": "columns",
+        "left_title": "Check First",
+        "right_title": "Common Miss",
+        "left": [
+          "Week one ends in a post",
+          "Confirms were opened and left",
+          "Size was written before week three",
+          "Both venues are in the note"
+        ],
+        "right": [
+          "Funding a tidy preview",
+          "A kill switch only in your head",
+          "A bigger size after a quiet week",
+          "One venue and a cheerful note"
+        ]
+      }
+    },
+    {
+      "id": "ch-mini",
+      "role": "chapter",
+      "title": "Say The Days",
+      "narration": "Say the plan back without the chart; thirty days; four weeks; two venues. One page; week one writes the architecture and reads both previews. Week two drills pause and close, and it logs the confirm words. Week three uses a size you wrote before the week, or it stays on paper if you wrote no size. Week four posts four lines in Elite Intel; The daily check is six beats. Regime word; price inside or outside; wick or close; bot state. Pause path still known; fields unchanged, or the one field you changed. The weekly check is five beats; confirm or rewrite the range; compare Bybit with Pionex; read the Market Check beside your filter. Update the Intel note; name one thing you will not repeat; here is the paper task for tonight. Draw four boxes, one for each week, and write the job in the box, not a hope. Under week one, list day five as Bybit and day six as Pionex. Under week two, list the four drills; pause and close, on each venue, on their own days. Leave week three's size blank unless you already have a figure on your private page. Do not borrow the EXAMPLE figure of one hundred units; under week four, write the four milestone labels with empty answers. You will fill the answers at the end of the month, not tonight. Read the daily six beats out loud once. If you stumble, the stumble is the line you practice tomorrow morning, before you open either venue. You still do not press confirm; The calendar starts when the boxes exist, and the first action is day one on paper. Put the daily six beats on a card you can see before either app opens. The card is the gate. If you cannot say the six beats, you do not open Bybit, and you do not open Pionex. Put the weekly five beats on the same card, marked for the seventh day. The seventh day is for comparing rows, not for designing a new bot. If the seventh day arrives and a field changed during the week, the weekly note names that field first. Comparison comes second; a comparison that hides a change is how drift survives. Read the card once more at night on day seven, after the Intel note is updated. The update is the week's close; tomorrow is day one of the next week only if the note exists. That rhythm is the whole advanced habit; The venues are loud; The card is quiet; you let the card speak first.",
+      "kind": "mini_recap",
+      "visual": {
+        "type": "checklist",
+        "title": "Daily Six",
+        "items": [
+          "Regime word, said out loud",
+          "Price inside the range or not",
+          "Wick or close, named correctly",
+          "Preview, paused, or running",
+          "Pause path still known",
+          "No silent change of a field"
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "role": "recap_checklist",
+      "title": "Month Checks",
+      "narration": "Read the month checklist before you close the lesson; week one is architecture, both previews, and a six field post. Week two is pause and close on Bybit, then pause and close on Pionex, each one backed out and written down. Week three starts only if the paper weeks are done, and only at a size you wrote yourself before the week. The daily six beats happened, or you know which beat you skipped. The weekly five beats compare the venues and the Market Check; week four posts four lines in Elite Intel. Architecture, dry runs, size state, and the next watch; The EXAMPLE range and the EXAMPLE size are not on your page. If they are, you crossed them out; a failed check keeps you in the current week. That is the plan, not a delay you need to apologize for. Count the weeks you actually finished, not the weeks the calendar hoped for. A month that completes week two with clean drills is further along than a month that raced to a confirm. Say the refusal for the week you are in, out loud, before you open a venue. The refusal is what makes the plan a plan.",
+      "items": [
+        "Week one posts six fields, no confirm",
+        "Week two logs both venues' confirms",
+        "Week three size was written beforehand",
+        "Daily six beats and weekly five beats",
+        "Week four posts four lines in Intel",
+        "Example figures are off your page"
+      ],
+      "visual": {
+        "type": "checklist",
+        "title": "Month Checks"
+      }
+    },
+    {
+      "id": "outro",
+      "role": "outro",
+      "title": "Next Recovery",
+      "narration": "You now have an order for thirty days. The page stays ahead of the venues, and the forum stays ahead of your memory. Bybit and Pionex were both in the calendar; no confirm was part of the lesson. Next you learn the recovery page, for the day price leaves the range or the drawdown line is touched. Bring the daily six beats with you; a break is not a reason to throw the calendar away. You will pause the calendar on the day a trigger fires, run the recovery page, and only then decide whether the month resumes. That is the close of this lesson. Educational content only, not financial advice.",
+      "visual": {
+        "type": "title",
+        "kicker": "OUTRO",
+        "subtitle": "Educational content only, not financial advice."
+      }
+    }
+  ]
+}

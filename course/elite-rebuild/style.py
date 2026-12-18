@@ -251,21 +251,43 @@ def chart(draw, log: Log, box: tuple, points: list[float], title: str = "") -> N
     lo, hi = lo - pad, hi + pad
     px0, py0, px1, py1 = x0 + 48, y0 + 110, x1 - 48, y1 - 56
 
+    # Left gutter so the rails never run through HIGH or LOW.
+    # Ink boxes are measured for anchor "la": HIGH/LOW bottom at y+28,
+    # START/END bottom at y+39.
+    label_px = 28
+    high_w = text_w("HIGH", font(label_px, "bold"))
+    low_w = text_w("LOW", font(label_px, "bold"))
+    gutter = max(high_w, low_w) + 18
+    rail_x0 = px0 + gutter
+
     def xv(index: int) -> float:
-        return px0 + index / (len(points) - 1) * (px1 - px0)
+        return rail_x0 + index / (len(points) - 1) * (px1 - rail_x0)
 
     def yv(value: float) -> float:
         return py1 - (value - lo) / (hi - lo) * (py1 - py0)
 
     for step in range(1, 4):
         y = py0 + (py1 - py0) * step / 4
-        draw.line([(px0, y), (px1, y)], fill=LINE, width=2)
+        draw.line([(rail_x0, y), (px1, y)], fill=LINE, width=2)
+    # Band from the first half of the series, so a later break leaves the rails.
+    anchor = points[: max(2, len(points) // 2)]
+    band_lo, band_hi = min(anchor), max(anchor)
+    y_hi, y_lo = yv(band_hi), yv(band_lo)
+    # 12px of clear ink between the word and the 3px rail.
+    high_y = y_hi - 2 - 12 - 28
+    low_y = y_lo + 2 + 12 - 7
+    draw.line([(rail_x0, y_hi), (px1, y_hi)], fill=MUTED, width=3)
+    draw.line([(rail_x0, y_lo), (px1, y_lo)], fill=MUTED, width=3)
+    one_line(draw, log, "HIGH", (px0, high_y), label_px, "bold", MUTED)
+    one_line(draw, log, "LOW", (px0, low_y), label_px, "bold", MUTED)
     pts = [(xv(i), yv(v)) for i, v in enumerate(points)]
     draw.line(pts, fill=TEAL, width=6, joint="curve")
     last_x, last_y = pts[-1]
     draw.ellipse((last_x - 8, last_y - 8, last_x + 8, last_y + 8), fill=WHITE)
-    one_line(draw, log, "START", (px0, py1 + 12), SEC, "regular", MUTED)
-    one_line(draw, log, "END", (px1, py1 + 12), SEC, "regular", MUTED, anchor="ra")
+    # Ink bottom of START/END sits at least 14px above the card border.
+    axis_y = y1 - 14 - 39
+    one_line(draw, log, "START", (rail_x0, axis_y), SEC, "regular", MUTED)
+    one_line(draw, log, "END", (px1, axis_y), SEC, "regular", MUTED, anchor="ra")
 
 
 def steps(draw, log: Log, box: tuple, lines: list[str], title: str) -> None:

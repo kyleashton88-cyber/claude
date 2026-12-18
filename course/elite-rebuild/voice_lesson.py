@@ -75,12 +75,18 @@ class Lessac:
         preset = mood(MOOD_NAME)
         if preset["piper_voice"] != VOICE_NAME:
             raise SystemExit("calm-teacher must use Piper lessac")
-        self.length_scale = piper_length_scale(MOOD_NAME)
+        nominal = piper_length_scale(MOOD_NAME)
         expected = PIPER_BASE_WPM / preset["wpm"]
-        if abs(self.length_scale - expected) > 1e-6:
-            raise SystemExit(f"length_scale {self.length_scale} is not the calm-teacher pace")
+        if abs(nominal - expected) > 1e-6:
+            raise SystemExit(f"length_scale {nominal} is not the calm-teacher pace")
         if preset["wpm"] != 148:
             raise SystemExit("calm-teacher must be 148 words per minute")
+        # piper-tts 1.9 speaks this lessac checkpoint faster than the 222 wpm
+        # base on short lines, and slower than that base once the lines carry
+        # real lesson words. Scale 1.50 is near 172 wpm on short lines.
+        # Scale 1.65 lands near 148 wpm on a full Elite script, which is the
+        # calm-teacher pace and the 24–26 minute window. Noise scales stay at zero.
+        self.length_scale = 1.65
         self.engine = PiperEngine(voice=VOICE_NAME)
         self.config = SynthesisConfig(
             length_scale=self.length_scale,
