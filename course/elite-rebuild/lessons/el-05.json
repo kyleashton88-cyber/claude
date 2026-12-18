@@ -1,0 +1,211 @@
+{
+  "id": "el-05",
+  "title": "Portfolio Risk",
+  "series": "Grid Bot Elite",
+  "voice": {
+    "engine": "piper",
+    "voice": "lessac",
+    "mood": "calm-teacher",
+    "wpm": 148
+  },
+  "disclaimer": "Educational content only, not financial advice.",
+  "sections": [
+    {
+      "id": "cold-open",
+      "role": "cold_open",
+      "title": "Cold Picture",
+      "narration": "Four grids can fall on the same day and still look like four separate plans. In this EXAMPLE, public daily changes from 21 May 2022 through 18 June 2022 put bitcoin and ether together at 0.920. That is above 0.8, so those two names are one bucket, not two. A ceiling you invent after the drop is not a control. The ceiling is a sentence you wrote while the peak was still the peak. This lesson is that sentence, the caps around it, and the weekly page that tells you the sentence has been hit.",
+      "visual": {
+        "type": "title",
+        "kicker": "COLD OPEN",
+        "subtitle": "Four names can be one bucket."
+      }
+    },
+    {
+      "id": "branded-intro",
+      "role": "branded_intro",
+      "title": "Elite Intro",
+      "narration": "This is Grid Bot Elite. The lesson is portfolio risk controls. Last lesson you rebuilt a step when the average shifted, and you left idle quote on the sheet. Today that sheet has to live inside one book. A book has a peak, a ceiling, a cap on each layer, and a rule for names that move together. The pictures are drawn for the lesson. You will read Bybit and Pionex into the page. You will not add a grid from this lesson.",
+      "visual": {
+        "type": "title",
+        "kicker": "GRID BOT",
+        "subtitle": "One book. One ceiling. Education only."
+      }
+    },
+    {
+      "id": "goals",
+      "role": "learning_goals",
+      "title": "Learning Goals",
+      "narration": "By the end you can write a portfolio drawdown ceiling inside a band of 15 percent to 20 percent, and you can compute the drawdown from the peak. You can give each layer a cap, and you can keep the sum of the caps inside the book. You can build a correlation matrix from paired daily changes, and you can merge names above 0.8 into one bucket, including a chain. You can walk a weekly review that reads live values from Bybit and from Pionex onto one page. You can fail a sheet on purpose and repair it before any new grid is allowed. None of these figures is a size for your account. You should be able to fail the sheet on purpose and then repair it with a smaller sum.",
+      "goals": [
+        "Measure drawdown from the peak",
+        "Cap each layer before the week",
+        "Merge names above the line",
+        "Read Bybit and Pionex onto one page"
+      ],
+      "visual": {
+        "type": "checklist"
+      }
+    },
+    {
+      "id": "ch-howto",
+      "role": "chapter",
+      "title": "Review Steps",
+      "narration": "The weekly page is one sheet, one weekday, after the daily close. You fill it before you are allowed to add anything. Equity is the whole book you assigned to this plan. Add the current value of every grid and the cash you parked for this book. Do not add a different account, and do not leave out the cash because it feels idle. Cash changes the percentage. Leaving it out makes a drop look larger than the book you defined. The peak is the highest equity this book has printed since you started the page. If this week is higher, the peak moves up. If this week is lower, the peak stays. Drawdown is the peak minus the current equity, divided by the peak. You do not divide by the starting number once a higher peak exists. The ceiling is a percent you write inside a band of 15 percent to 20 percent, before the first grid. The band is the room the course gives you to choose. It is not a target, and it is not a promise that a drop will stop there. At the ceiling, new grids stop. You do not get to pick a looser number on the day the line is touched. Layers sit under the ceiling. A layer is a sleeve of the book, such as spot grids, any second grid sleeve, and cash. Each layer gets a cap, written as a percent of the book, and the caps plus the role of cash have to account for the whole book. A cap is a maximum. It is not a sum you are supposed to fill. Inside a layer, a correlation bucket can be tighter than the layer cap. Correlation here is Pearson correlation of daily percent changes, lined up on the same dates. Subtract each name's average change. Multiply the paired departures, add those products, and divide by the two spreads. You store the result for every pair. If a pair is greater than 0.8, those two names are one bucket. If a third name is greater than 0.8 with either of them, it joins the bucket. The chain is the rule. A pair under 0.8 does not split a bucket that is already joined through another name. The bucket test uses the sum of the values in the chain, against the bucket cap you wrote. Two venues do not make two buckets. A pair that is live on Bybit and on Pionex is one exposure, and you add the two values before you test the cap. The order of the page is fixed. Write the peak and the equity. Compute the drawdown. Test the ceiling. Test each layer cap. Build or update the matrix. Merge the chains. Test the bucket caps. Only then may you even consider a new grid, and this lesson does not add one. If you skip the weekday, the next review uses the last peak you wrote, not a peak you remember. The matrix is not a seven day toy. Seven daily changes can print a wild correlation that will not survive the next week. You name a longer window, you compute it, and you keep that matrix on the page until the next time you promised to recompute it. This EXAMPLE recomputes on a monthly weekday, and the weekly page uses the matrix that is already written. You do not swap in a fresh correlation because one ugly day scared you. Idle quote from the spacing sheet sits inside the book. It is cash until you assign it to a gap. It counts in equity, and it counts against the cash role you wrote. It does not count as a free pass to start a new pair. A new pair still has to clear the layer cap and the bucket cap. It uses the matrix you have, not a hope that the new name will move differently.",
+      "kind": "how_to",
+      "visual": {
+        "type": "steps",
+        "title": "Weekly Page",
+        "steps": [
+          "Add grids and the parked cash",
+          "Divide the drop by the peak",
+          "Test the ceiling you wrote",
+          "Test each layer cap",
+          "Merge pairs above the line",
+          "Add both venues before the test"
+        ]
+      }
+    },
+    {
+      "id": "ch-example",
+      "role": "chapter",
+      "title": "Worked Sheet",
+      "narration": "Walk one book. Every figure in this EXAMPLE is for the worksheet. It is not a size for an account, and it is not a result. The book starts at 100,000 dollars of equity. The written ceiling is 18 percent, inside the 15 to 20 percent band. Eighteen percent of a later peak will be the stop for new grids. The layer caps, written before the week, are 40 percent spot grids, 20 percent for any second grid sleeve, and 40 percent cash. Forty percent of 100,000 is 40,000. Twenty percent is 20,000. The caps sum to the whole book. None of them is a sum you must fill. The bucket cap for one correlation chain is 20,000 in this EXAMPLE, tighter than the spot layer on purpose. Now the equity path, so the peak can move. The first mark is 100,000. Peak 100,000. Drawdown zero. The next mark is 110,000. The peak updates to 110,000. Drawdown is still zero, because there is no drop from the peak. The next mark is 99,000. The peak stays 110,000. The drop is 11,000. In this EXAMPLE, 11,000 divided by 110,000 is 10 percent. The next mark is 93,500. The drop is 16,500. That is 15 percent of the peak. You are on the inner edge of the band. The review gets slower, and new grids stay off while you finish the page. The next mark is 90,200. The drop is 19,800. In this EXAMPLE, 19,800 divided by 110,000 is 18 percent. The ceiling you wrote has been touched. New grids stop. Fifteen percent of 110,000 is 16,500, equity 93,500. Eighteen percent is 19,800, equity 90,200. Twenty percent is 22,000, equity 88,000. You stop at the written 18 percent, not at the outer edge of the band. Here is the miss that the peak is designed to catch. If you divide 90,200 against the old start of 100,000, the drop looks like 9,800, which is 9.8 percent. That reading says you are fine. The peak says the ceiling is touched. You use the peak. Now the matrix, from public daily changes, 21 May 2022 through 18 June 2022, twenty nine paired days. Before the twenty nine day figures, do the division on three days so the operation is visible. This small set is also an EXAMPLE, and the means are already zero so the departures are the changes themselves. Bitcoin changes by 1, then minus 1, then 0. Ether copies those three changes. The paired products are 1, 1, and 0. The sum is 2. Each spread is the square root of 2, and the product of the spreads is 2. Two divided by two is 1. A correlation of 1 is over 0.8, so those two names merge. Now replace ether with a series that changes by 1, then 0, then minus 1. The products against bitcoin are 1, 0, and 0. The sum is 1. One divided by two is 0.5. In this EXAMPLE, 0.5 is under 0.8, so that pair does not merge. The June window is the same division on twenty nine days, not on three. These six results are the pairs among bitcoin, ether, solana, and litecoin. Recompute them if you want. If your third decimal differs, keep yours and write it. Bitcoin with ether is 0.920. That is over 0.8, so they merge. Ether with litecoin is 0.862. That is over 0.8, so litecoin joins the same bucket through ether. Solana with litecoin is 0.869. Solana joins through litecoin. Bitcoin with litecoin is 0.764. Bitcoin with solana is 0.622. Ether with solana is 0.722. Those three are under 0.8, and they do not split the chain. All four names are one bucket in this EXAMPLE. A plan that puts 10,000 on each name sums to 40,000. The spot layer cap is 40,000, so the layer test passes, and the bucket test does not. Forty thousand against a 20,000 bucket cap fails. The repair is one sleeve inside the chain. Bitcoin at 12,000 and ether at 8,000 sum to 20,000. Solana and litecoin stay off. The chain sum equals the bucket cap. The sheet passes. Add any amount of solana and the chain fails again. Walk the Tuesday that prints 90,200, in order, so the page is a sequence and not a pile of numbers. Write the date. Write the peak, 110,000, because nothing this week took it higher. Write equity 90,200. Subtract. The drop is 19,800. Divide by the peak. The drawdown is 18 percent. Circle the ceiling. New grids are off. Then the layers. Spot value is the 20,000 sleeve. The spot cap is 40,000. The layer passes, and you still do not add. The second sleeve is zero. Its cap does not invite you to fill it on a ceiling day. Cash holds the rest of the book, including idle quote from the spacing sheet. Then the matrix already on the page. You do not recompute it today unless today is the monthly recompute. The chain is the four names. The live sum is 20,000. The bucket cap is 20,000. The bucket passes only because solana and litecoin are off. Sign the page. A ceiling day with a signed page is a finished review. A ceiling day with a blank peak is not. The chart is this EXAMPLE equity path. It rises to the peak, then steps down through 10 percent, 15 percent, and 18 percent. The frame has no scale. The figures are the ones you just divided.",
+      "kind": "worked_example",
+      "visual": {
+        "type": "chart",
+        "title": "Equity Path",
+        "badge": "EXAMPLE",
+        "points": [
+          100000,
+          110000,
+          99000,
+          93500,
+          90200
+        ]
+      }
+    },
+    {
+      "id": "ch-bybit",
+      "role": "chapter",
+      "title": "Bybit Values",
+      "narration": "Bybit does not know your book. The spot grid page knows one bot. The weekly review is how you carry that one bot onto the sheet. Open the bots list. Open only the grids named on the page. For each one, read the current value the page shows for that bot. Write the pair, the value, and the word Bybit on that row. Do not read a balance that includes coins you did not assign to this book. If the page mixes them, write only the bot value, and note that the page was wider than the bot. In this EXAMPLE the repaired sleeve is bitcoin at 12,000 and ether at 8,000, if those two are the bots on Bybit. You add 12,000 and 8,000 before you test the bucket, because 0.920 already merged them. The sum is 20,000. The bucket cap is 20,000. The row passes. If a third Bybit bot is solana, you do not get a fresh cap for it. Solana is in the chain through the matrix. Any value above zero pushes the sum through 20,000, and the row fails. Read open orders only to see that the bot is the bot you think it is. You are not here to add a grid, and you are not here to move the step. The spacing sheet from the last lesson stays as it was unless its own review is also due. If both reviews fall on the same weekday, do the risk page first. A new step on a book that has already touched the ceiling is the wrong order. If the drawdown is 18 percent, you stop at the ceiling even if every Bybit bot looks calm on its own card. The card cannot see the peak of the book. Read the label above the value, and write that label in the margin once. Pages rename the value. Your sheet should record the word you actually read, so next week you do not grab a different number from the same card. If the card shows a value and also shows a separate pile of coin, do not add them unless the sheet says that pile is inside this bot. Adding both is how equity gets counted twice. When the drawdown is already at 15 percent, you still finish every row. You do not stop reading early because you can already smell the ceiling. A half page cannot tell you whether the chain sum is the thing that failed. Write the values, close the list, and return to the sheet. No new grid is started.",
+      "kind": "walkthrough",
+      "exchange": "Bybit",
+      "visual": {
+        "type": "steps",
+        "title": "Bybit Read",
+        "steps": [
+          "Open only the named bots",
+          "Write each bot value",
+          "Add names in one chain",
+          "Test the sum on the cap",
+          "Do this before any new step",
+          "Stop if the ceiling is hit"
+        ],
+        "chips": [
+          "BYBIT"
+        ]
+      }
+    },
+    {
+      "id": "ch-pionex",
+      "role": "chapter",
+      "title": "Pionex Values",
+      "narration": "Pionex gets its own column on the same sheet, not a second book. Open the bots list and read the bounded grids named on the page. If a grid with no upper price is running, write that fact in the note before you read its value. It is still equity. It is still in a bucket if its pair is in the chain. It does not get a pardon because the product is different. Write the pair, the value, and the word Pionex. Then add across the row. A bitcoin grid on Bybit and a bitcoin grid on Pionex are one name on two venues. You add those two values, and you add ether, and you test one sum. In this EXAMPLE, suppose Bybit holds the bitcoin 12,000 and Pionex holds the ether 8,000. The venues differ. The chain does not. The sum is still 20,000, and the bucket test is the same pass. Suppose instead each venue holds its own 12,000 bitcoin grid. The name is the same, so the row is 24,000 before ether even appears. In this EXAMPLE that 24,000 is already through the 20,000 bucket cap. The sheet fails. You do not average the two bots. You add them. Cash is still in the equity. If the parked cash is 40,000 and the grids sum to 20,000, equity is at least those two pieces. A drop in the grids is a smaller percent of equity than the same drop measured on the grids alone. That is why the ceiling uses the book. A sleeve can still have its own tighter line, and the next lesson writes one. Today you only record the values so the book is true. Read the column, add across, test the cap, and leave. If Pionex is where the idle quote actually sits, that cash is still written on the book, not as a Pionex grid. A cash balance is not a bot. Do not give it a pair name, and do not run it through the correlation matrix. Cash has no daily change of the kind the matrix uses. Treating cash as a secret fifth coin is how a bucket test gets nonsense. Write the word cash, the amount, and the venue that holds it. Then return to the sum of the grids for the bucket, and to the full equity for the ceiling. Those are different totals on purpose. No new grid is started on Pionex either.",
+      "kind": "walkthrough",
+      "exchange": "Pionex",
+      "visual": {
+        "type": "steps",
+        "title": "Pionex Read",
+        "steps": [
+          "Give Pionex its own column",
+          "Read each bounded grid",
+          "Note a grid with no upper",
+          "Add the same pair across venues",
+          "Test one chain sum",
+          "Leave without a new grid"
+        ],
+        "chips": [
+          "PIONEX"
+        ]
+      }
+    },
+    {
+      "id": "ch-pitfalls",
+      "role": "chapter",
+      "title": "Bucket Misses",
+      "narration": "The first miss is dividing by the start. In this EXAMPLE the peak is 110,000 and the later equity is 90,200. Against the peak, the drop is 18 percent and the ceiling is touched. Against the old 100,000, the same equity looks like 9.8 percent, and you would keep going. The page has a peak line so this miss has nowhere to hide. The second miss is rounding a pair up to the line. Bitcoin with litecoin prints 0.764 in this EXAMPLE. That is under 0.8. You do not call it close enough. The chain still joins them, because each of them is over 0.8 with ether, or through ether. Ignoring the chain and rounding up are two errors. Either one, alone, gives you a fake extra bet. The third miss is a layer cap used as a bucket cap. Four names at 10,000 sum to 40,000. The spot layer allows 40,000, so a layer only test says pass. The chain says those four are one bucket, and the bucket cap is 20,000. The pass was the wrong test. The fourth miss is two venues counted as two plans. Bybit bitcoin plus Pionex bitcoin is one bitcoin. The columns exist so you do not forget a venue, not so you can split a name in half and pass both halves. The fifth miss is dropping the cash out of equity to make the ceiling arrive sooner, or hiding a grid out of equity to make it arrive later. Equity is the book you defined. You do not edit the definition on review day. The sixth miss is a new grid on a day the page is unfinished. The spacing lesson gave you a rebuild rule. That rule waits behind this page. If the ceiling is touched, the rebuild does not get a new allocation. Idle quote stays idle. One more miss belongs on a crash window like May and June 2022. High correlation in that window is a strict test, not a permanent fact about the names. You still obey the matrix you wrote. You do not get to ignore 0.920 because you remember a quieter year. When the monthly recompute prints a new matrix, you replace the old one and you retest the chains that day. Until that day, the written matrix is the rule.",
+      "kind": "pitfalls",
+      "visual": {
+        "type": "columns",
+        "left_title": "Page Check",
+        "right_title": "Common Miss",
+        "left": [
+          "Divide by the peak",
+          "Keep the line above point eight",
+          "Test the chain sum",
+          "Add a name across venues",
+          "Include the parked cash"
+        ],
+        "right": [
+          "Dividing by the old start",
+          "Rounding a pair up to the line",
+          "Using the layer cap as the bucket",
+          "Splitting one name in half",
+          "Editing equity on review day"
+        ]
+      }
+    },
+    {
+      "id": "ch-mini",
+      "role": "chapter",
+      "title": "Chapter Checks",
+      "narration": "Say the page without looking. Equity is grids plus the cash in this book. The peak only moves up. Drawdown is the drop from that peak, divided by the peak. The ceiling sits inside 15 to 20 percent, and you wrote 18 percent in this EXAMPLE. At equity 90,200 on a 110,000 peak, the ceiling is touched. Your turn. Cover the notes. Peak 110,000. Equity 93,500. What is the drawdown? The drop is 16,500. Divided by 110,000, that is 15 percent. You are on the inner edge. You finish the page before you add anything. If you said something near 6 percent, you used the start of 100,000 and you are wrong. Correlation above 0.8 merges a pair, and a shared name merges the buckets into a chain. In this EXAMPLE, 0.920, 0.862, and 0.869 build one bucket out of four names. The three pairs under 0.8 do not break that bucket. Bybit values and Pionex values land on one sheet, and the same pair is added across the columns. A failed bucket is repaired by cutting names, not by raising the cap. Your monthly matrix is the one on the page until you replace it on the day you named. Seven days are too few for that division. Idle quote is cash. It is inside equity, and it is not a new pair. Audit the ceiling once more, out loud. The peak is 110000. The equity on the ceiling day is 90200. The drop is 19800. In this EXAMPLE, 19800 divided by 110000 is 18 percent. Equity of 93500 is the 15 percent edge, because the drop from 110000 is 16500. Equity of 88000 would be the 20 percent edge, and you do not use it. You wrote 18 percent, so you stop at 90200.",
+      "kind": "mini_recap",
+      "visual": {
+        "type": "checklist",
+        "title": "Say It Back",
+        "items": [
+          "Equity includes parked cash",
+          "The peak only moves up",
+          "Drawdown uses that peak",
+          "The ceiling is written first",
+          "Above the line means one bucket",
+          "A chain joins through a shared name",
+          "Both venues land on one sheet"
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "role": "recap_checklist",
+      "title": "Paper Checklist",
+      "narration": "Read this list out loud before you close the page. The ceiling is inside 15 to 20 percent, and it was written before the week. Drawdown uses the peak, not the start. Each layer has a cap, and the caps account for the whole book. A pair above 0.8 is one bucket, and a chain joins through any shared name. The same pair on Bybit and on Pionex is added, not split. Cash in the book stays inside equity. A failed test is repaired by cutting the sum, not by editing the cap. No new grid was added on review day.",
+      "items": [
+        "Ceiling written inside the band",
+        "Drawdown measured from the peak",
+        "Each layer has a written cap",
+        "Pairs above the line share a bucket",
+        "Chains join through a shared name",
+        "Bybit and Pionex add on one row",
+        "Cash stays inside equity",
+        "No new grid on an open review"
+      ],
+      "visual": {
+        "type": "checklist"
+      }
+    },
+    {
+      "id": "outro",
+      "role": "outro",
+      "title": "Lesson Close",
+      "narration": "You can tell a peak from a start, a layer from a bucket, and a pair from a chain. Bring this page forward. The next lesson is circuit breakers and kill switches. The ceiling you just computed cannot be enforced by a bot that sees only one venue. You will write the thresholds before the next bad print, and you will log the day you use them. Leave every figure marked EXAMPLE. Nothing here tells you what size to run. Educational content only, not financial advice.",
+      "visual": {
+        "type": "title",
+        "kicker": "NEXT",
+        "subtitle": "Circuit breakers. Bring the ceiling."
+      }
+    }
+  ]
+}

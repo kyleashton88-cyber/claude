@@ -1,0 +1,234 @@
+{
+  "id": "el-04",
+  "title": "Dynamic Spacing",
+  "series": "Grid Bot Elite",
+  "voice": {
+    "engine": "piper",
+    "voice": "lessac",
+    "mood": "calm-teacher",
+    "wpm": 148
+  },
+  "disclaimer": "Educational content only, not financial advice.",
+  "sections": [
+    {
+      "id": "cold-open",
+      "role": "cold_open",
+      "title": "Cold Picture",
+      "narration": "On 13 June 2022 the public bitcoin low is 21,920 dollars. The high of that same day is 26,869 dollars. This EXAMPLE is a public daily range, rounded to the dollar, and it is not a forecast. The distance from that high to that low is 4,949 dollars. The fourteen day average that ends on 7 June, six days earlier, is 1,436 dollars on the same public bars. The step from the calmer window is a fraction of the day that follows. A grid keeps its step until you change it. If the path gets wider and the step stays put, the lines no longer match the day you are in. This lesson is the worksheet that recomputes the step, and the rule for when you must rebuild it.",
+      "visual": {
+        "type": "title",
+        "kicker": "COLD OPEN",
+        "subtitle": "A wide day against a step from a calmer week."
+      }
+    },
+    {
+      "id": "branded-intro",
+      "role": "branded_intro",
+      "title": "Elite Intro",
+      "narration": "This is Grid Bot Elite. The lesson is dynamic spacing and volatility adjustment. You already know a grid needs a written top and a written bottom. Today the step between those lines follows a measured average, and it changes when that average shifts. The pictures are drawn for the lesson. You will write on paper before you open Bybit or Pionex. No order is sent from this lesson.",
+      "visual": {
+        "type": "title",
+        "kicker": "GRID BOT",
+        "subtitle": "Dynamic spacing. Education only."
+      }
+    },
+    {
+      "id": "goals",
+      "role": "learning_goals",
+      "title": "Learning Goals",
+      "narration": "By the end you can run the spacing worksheet from a fourteen day average true range. You can turn that average into a step, a whole gap count, and a quote size per gap. You can tell a thirty percent review from a forty percent rebuild, and you can keep that check on a weekly cadence. You can choose arithmetic spacing or geometric spacing from the percent gaps and from the fee, not from a habit. You can place the same sheet on a Bybit spot grid page and on a Pionex bounded grid page, and you can leave both pages unconfirmed. These goals are checks you can do on paper. They are not a promise about the next print. If you can say the step, the count, and the reason you left trailing up off, the lesson has landed. If you can only say that volatility matters, it has not.",
+      "goals": [
+        "Build a step from a fourteen day average",
+        "Rebuild when that average shifts",
+        "Choose arithmetic or geometric on purpose",
+        "Match the sheet on Bybit and Pionex"
+      ],
+      "visual": {
+        "type": "checklist"
+      }
+    },
+    {
+      "id": "ch-howto",
+      "role": "chapter",
+      "title": "Spacing Steps",
+      "narration": "Start on paper. Name the pair, the candle, and the weekday you will review. This worksheet uses one daily bar, the public day that has already closed. A week later you are not chasing a bar that is still printing. True range is the largest of three distances on that day. The first is high minus low. The second is the absolute gap from the high to the prior close. The third is the absolute gap from the low to the prior close. You write all three, then you circle the largest. That circle is the true range. One wide print does not get a special weight. It is one of fourteen. Add the fourteen true ranges. Divide by fourteen. The quotient is the average true range. Many chart pages plot a smoothed version of this average. The sheet uses the plain mean, because you can add and divide it by hand and match the line. If your chart shows the smoothed value, write both numbers, and size from the one you named before you opened the page. Next write the spacing factor. In this EXAMPLE the factor is one, so the step equals the average. A factor below one packs the lines. A factor above one spreads them. The factor is a choice you write before the next week. It is not a result the market owes you. Spacing is the factor times the average. Grid count comes next. Divide the written width of the band by that spacing. Keep only whole gaps. Write the leftover width beside the count. A leftover is unused band. It is not a partial order. Order size is the quote you place on one gap. Choose it and hold it still when the count changes. Allocated quote is the per gap quote times the whole gap count. If the count falls, the allocation falls with it. The quote you remove stays idle. It does not slide onto the lines that remain. Loading fewer lines with the old total is how a wider path gets a heavier line. The review rule uses the average you sized on, not a feeling about the week. Each review, recompute the fourteen day average. Take the absolute difference from the old average, and divide by the old average. If that shift is thirty percent or more, you open the worksheet and you rewrite every line that depends on the step. If the shift is forty percent or more, you rebuild the spacing before the next session. Between thirty and forty the page is already rewritten, and the rebuild is required once the shift reaches forty. The shift can be up or down. A quieter average shortens the step and can add gaps. You still do not raise the quote per gap. If you need quote for the new gaps, you may use only the idle quote you parked earlier. You do not bring in a fresh sum on review day. Two gates sit beside the fee test, and both are read from the venue rather than from memory. The preview has a minimum size for one order. If the quote per gap is under that minimum, you do not shrink the quote. You cut whole gaps until each remaining gap clears the minimum, and you write the cut. The preview also has a tick, the smallest price step the page will accept. If your spacing is not a whole number of ticks, the page will round it. You write the rounded step next to yours. If the rounded step fails the fee test, you widen the factor or you cut the count. You do not accept a round that the sheet would have failed. The cadence is one weekday, after the daily close, one page. If you skip a week, the next review still starts from the last average you actually wrote. A memory of the market is not a number on the sheet. In the margin you keep six lines and nothing else. The date, the average, the step, the whole gaps, the leftover, and the quote per gap. If a line is blank, the page is not finished, and you do not open a venue.",
+      "kind": "how_to",
+      "visual": {
+        "type": "steps",
+        "title": "Spacing Sheet",
+        "steps": [
+          "Circle the largest of three distances",
+          "Divide fourteen ranges by fourteen",
+          "Multiply by the spacing factor",
+          "Keep whole gaps and write the leftover",
+          "Hold the quote on each gap still",
+          "Rebuild at a forty percent shift"
+        ]
+      }
+    },
+    {
+      "id": "ch-example",
+      "role": "chapter",
+      "title": "Worked Path",
+      "narration": "Now run that sheet on a dated path. This EXAMPLE uses public bitcoin daily bars. The first window ends on 7 June 2022 and starts on 25 May. The fourteen true ranges in that window sum to 20,100.45 dollars. Divide by fourteen and you get 1,435.75, which the sheet writes as 1,436 dollars once you round to the dollar. Watch one quiet day and one wide day so the three distances are real. On 4 June the high is 29,952, the low is 29,454, and the prior close is 29,671. In this EXAMPLE the three distances are 498, 281, and 217. The true range is 498, the high minus the low. On 13 June the high is 26,869, the low is 21,920, and the prior close is 26,555. In this EXAMPLE the three distances are 4,949, 314, and 4,635. The true range is 4,949. The low is far from the prior close, and the high to low is farther still. You still circle only the largest, and you still give that day one seat in the fourteen. The other days are the same exercise on the public bars. Their sum is the 20,100.45 already on the sheet. The spacing factor in this EXAMPLE is one, so the spacing is 1,436 dollars. The band you write for the worksheet is 26,000 to 36,000, a width of 10,000, around the 7 June close near 31,107. It is a band for the arithmetic, not a level this lesson tells you to trade later. Ten thousand divided by 1,436 is 6.96. Whole gaps are 6. Six times 1,436 is 8,616. The leftover width is 1,384. You write 6 gaps, 7 lines, and leftover 1,384. You do not draw a seventh gap out of the leftover. Quote per gap in this EXAMPLE is 2,000 dollars. Six gaps take 12,000. That 12,000 is the allocation for the worksheet. It is not a size for an account. The second window ends on 21 June 2022 and starts on 8 June. The fourteen true ranges sum to 29,980.77 dollars. Divide by fourteen and you get 2,141.48, which the sheet writes as 2,141. The shift is 2,141 minus 1,436, which is 705. In this EXAMPLE, 705 divided by 1,436 is about 49 percent. Thirty percent of 1,436 is 431, so the review flags sit 431 dollars either side of the old average, at 1,867 and at 1,005. Forty percent of 1,436 is 574, so the rebuild lines sit at 2,010 and at 862. The new average, 2,141, is past the upper rebuild line. You rebuild before the next session. You would also rebuild if a later average printed at or below 862. This window simply took the wide side. Both window endings are Tuesdays, fourteen days apart. Your own cadence is still every week. The fourteen days slide forward by seven, and you recompute. These two Tuesdays are the worked checks, not the only days the rule exists. Rebuild with the factor still at one. New spacing is 2,141. Ten thousand divided by 2,141 is 4.67. Whole gaps are 4. Four times 2,141 is 8,564. Leftover width is 1,436. Quote per gap stays 2,000, so the new allocation is 8,000, and 4,000 stays idle. If you pour the old 12,000 onto 4 gaps, each gap becomes 3,000. That is the miss. The path got wider, and the line got heavier. The line on the chart is the shape of this EXAMPLE path, from the late May closes into the June break. The frame does not print a price scale. The figures you trust are the ones you just wrote.",
+      "kind": "worked_example",
+      "visual": {
+        "type": "chart",
+        "title": "June Path",
+        "badge": "EXAMPLE",
+        "points": [
+          29503,
+          29166,
+          28598,
+          29009,
+          29447,
+          31711,
+          31784,
+          29789,
+          30434,
+          29671,
+          29843,
+          29902,
+          31344,
+          31107,
+          30177,
+          30080,
+          29063,
+          28389,
+          26555,
+          22461,
+          22120,
+          22562,
+          20372,
+          20448,
+          18949,
+          20552,
+          20550,
+          20697
+        ]
+      }
+    },
+    {
+      "id": "ch-bybit",
+      "role": "chapter",
+      "title": "Bybit Page",
+      "narration": "Open Bybit only after the sheet is filled. Use the spot grid page. Futures pages are a different product, with funding and liquidation, and some readers cannot open them. This walkthrough stays on spot. If a menu name has moved, match the control that does the job, then write the label you actually saw. Type the lower price and the upper price from the sheet. In this EXAMPLE those are 26,000 and 36,000. Set the mode to arithmetic or geometric so it matches the mode you wrote, not the mode the page suggests first. The average true range step you just computed is an arithmetic distance, equal dollars, so this pass of the sheet is arithmetic. You will see the geometric test in a moment. Do not switch modes because the preview looks busy. Read how the page asks for the count. Some pages want gaps. Some pages want lines. Gaps are the spaces. Lines are the edges, and there is one more line than there are gaps. Six gaps are seven lines. If you type 6 where the page wanted 7, or 7 where it wanted 6, the preview step will not match the sheet. The check is the preview spacing, not your memory of the word grid. On the first window the preview step has to match 1,436 within a tick. After the rebuild it has to match 2,141. If it does not, stop and fix the count. Do not talk yourself into a close match. Trailing up, when the page has that control, ratchets the whole band upward as price prints a new high. The width stays the same. The lower line is cancelled and a new line is added at the top. It does not ratchet down. A single wick can walk the band off the prices you wrote. Leave trailing up off unless the sheet says trailing up in a full sentence. This EXAMPLE leaves it off. A shift of both edges, up or down by the same amount, is a manual edit you do from a written rule. It is not the trailing control, and it is not a reaction to one candle. Type the allocation the sheet says for this week. That is 12,000 on the first window and 8,000 after the rebuild. Type the number that is still standing, not the larger number you crossed out. Before you leave, read the fee the preview is using and read the minimum order. Write both next to the fee test from the sheet. In this EXAMPLE the sheet used two tenths of one percent for a round trip, and the page wins if it shows a different number. If the smallest gap on the preview is not wider than that page fee, you stop. You do not confirm a grid whose top step is thinner than the fee. Read the preview spacing once more. Then leave. This lesson does not press confirm. No order is sent.",
+      "kind": "walkthrough",
+      "exchange": "Bybit",
+      "visual": {
+        "type": "steps",
+        "title": "Bybit Sheet",
+        "steps": [
+          "Open the spot grid page",
+          "Type the sheet lower and upper",
+          "Match arithmetic or geometric",
+          "Read gaps versus lines",
+          "Leave trailing up off",
+          "Stop if the preview step differs"
+        ],
+        "chips": [
+          "BYBIT"
+        ]
+      }
+    },
+    {
+      "id": "ch-pionex",
+      "role": "chapter",
+      "title": "Pionex Page",
+      "narration": "The Pionex walk uses the same sheet and the same refusal to confirm. Open the bounded grid, the one that asks for a lower price and an upper price. Pionex also offers a grid with no upper price. That product is a different idea. It has no top line to audit against the sheet. If the page will not take an upper price, close it and return to the bounded grid. Write the product name you almost opened, so the miss is on paper. Type the two prices from the sheet. In this EXAMPLE those are still 26,000 and 36,000 on the first window. Set arithmetic to match the average true range step. Read whether the count field wants gaps or lines, the same way you did on Bybit. The preview spacing has to print 1,436 on the first window, or 2,141 after the rebuild. A preview that is close is not a pass. Close is how a one off line count survives onto a live bot. Shifting the range on Pionex is an edit of both prices. A follow control, if you turn it on, is the ratchet that only climbs. A shift can move down as well as up, and it happens when you choose, not on every new high. The width stays 10,000 in this EXAMPLE. One step up from the first window moves the band from 26,000 and 36,000 to 27,436 and 37,436. One step down moves it to 24,564 and 34,564. You do that only when the sheet already says the idea is the same band, moved, and price is near an edge. You do not shift because one candle was wide. The 13 June bar is a reason to run the stop rule in a later lesson, not a reason to drag the band down into the break. Type the allocation from the sheet. Read the fee and the minimum on this preview the same way you did on Bybit. The two pages can show different fees. Each page is tested against its own fee, not against the other venue. A pass on Bybit does not borrow a pass onto Pionex. Read the orders the preview would place. Leave the page. No order is sent. If Bybit and Pionex both hold a grid on the same pair, they are two copies of one idea. You will count them as one exposure in the next lesson. Do not fill both today.",
+      "kind": "walkthrough",
+      "exchange": "Pionex",
+      "visual": {
+        "type": "steps",
+        "title": "Pionex Sheet",
+        "steps": [
+          "Open the bounded grid",
+          "Leave the no upper grid closed",
+          "Type the same two prices",
+          "Match the mode on the sheet",
+          "Read the preview spacing",
+          "Leave without a confirm"
+        ],
+        "chips": [
+          "PIONEX"
+        ]
+      }
+    },
+    {
+      "id": "ch-pitfalls",
+      "role": "chapter",
+      "title": "Spacing Misses",
+      "narration": "The first miss is counting lines as gaps. Six gaps need seven lines if you are counting edges, and the preview will show you which one the page used. Believe the preview step. The second miss is the heavy line. After the rebuild you have 4 gaps. Quote per gap stays 2,000, so you allocate 8,000. Pouring 12,000 onto those 4 gaps makes 3,000 per gap. In this EXAMPLE the average rose by about 49 percent, and that mistaken line rose by 50 percent. The path got wider, and the inventory got heavier. That is the opposite of the worksheet. The third miss is arithmetic and geometric used as moods. Here is the exact difference, in a second EXAMPLE that is not the June band. Lower price 20,000, upper price 40,000, ten gaps, width 20,000. Arithmetic spacing is 2,000 dollars at every gap. In this EXAMPLE the bottom gap is 2,000 on 20,000, which is 10 percent. The top gap is 2,000 on 38,000, which is 5.26 percent. The top percent is about half the bottom percent. Geometric spacing holds one percent all the way up. The ratio is the tenth root of two, because 40,000 divided by 20,000 is 2. That root is about 1.072, so each gap is about 7.18 percent. The bottom dollar gap is about 1,435. The top dollar gap is about 2,679. Equal percent, unequal dollars. Equal dollars, unequal percent. That is the whole difference. Use arithmetic when you want a step you can audit in dollars and the top percent is still at least two thirds of the bottom percent. Two thirds of that 10 percent bottom is about 6.7 percent. The top at 5.26 percent is under 6.7, so this wide band wants geometric when the top and the bottom should be the same kind of step. Use geometric when the band is wide in percent. Either way, the smallest percent gap has to be wider than the round trip fee, or the fee eats the step. Fee check, a third EXAMPLE, and still not a live fee schedule. Use one tenth of one percent per side, so the round trip is two tenths of one percent. Check the fee on the venue page before you trust even this arithmetic. The page fee wins if it differs. On a band from 30,000 to 33,000, fifty gaps make a 60 dollar step. In this EXAMPLE the bottom gap is 0.20 percent, equal to the fee, which does not clear a rule that says wider. The top gap is about 0.18 percent, under the fee. Thirty gaps make a 100 dollar step. The bottom gap is about 0.33 percent and the top gap is about 0.30 percent. Both are wider than 0.20 percent, so that count can stay. The fourth miss is trailing up with no sentence. A ratchet that only climbs will abandon the lower prices after one spike, and it will not follow a decline. Shifting both edges without a written rule is the same miss in both directions. Bybit and Pionex can both offer a follow control. Off is the default on this sheet.",
+      "kind": "pitfalls",
+      "visual": {
+        "type": "columns",
+        "left_title": "Audit Check",
+        "right_title": "Common Miss",
+        "left": [
+          "Circle the largest distance",
+          "Count gaps, not lines",
+          "Hold quote per gap",
+          "Test the smallest percent",
+          "Leave trailing off"
+        ],
+        "right": [
+          "One wide day sets the step",
+          "Typing lines into a gap box",
+          "Pouring old quote on fewer gaps",
+          "A top gap under the fee",
+          "A ratchet with no sentence"
+        ]
+      }
+    },
+    {
+      "id": "ch-mini",
+      "role": "chapter",
+      "title": "Chapter Checks",
+      "narration": "Say the chain once, without the page in front of you. True range is the largest of the three distances. The average is the sum of fourteen true ranges divided by fourteen. Spacing is the factor times that average. Whole gaps are the width divided by the spacing, with the leftover written beside them. Quote per gap stays put. Allocation is quote per gap times the gap count. In this EXAMPLE the 7 June average is 1,436 and the 21 June average is 2,141. The shift is about 49 percent, past the 40 percent rebuild. Gaps go from 6 to 4. Allocation goes from 12,000 to 8,000. Idle quote is 4,000. Per gap stays 2,000. Your turn. Cover the notes. Width 10,000, step 2,141. How many whole gaps, and what is leftover? Four gaps, and leftover 1,436. Uncover the sheet and check. If you said five, you rounded the division up and you spent width you do not have. Arithmetic is equal dollars. Geometric is equal percent. The top percent has to stay at least two thirds of the bottom percent, or you switch mode. The smallest percent still has to clear the round trip fee. Trailing up climbs only, and it stays off unless a sentence allows it. A shift moves both edges by the same amount, and only from a sentence. Bybit and Pionex both get the sheet, and neither page gets a confirm from this lesson. The minimum and the tick are read on each preview, and a round that fails the fee test is not accepted. Six lines in the margin are enough. Date, average, step, gaps, leftover, quote per gap. A blank line means you are not done.",
+      "kind": "mini_recap",
+      "visual": {
+        "type": "checklist",
+        "title": "Say It Back",
+        "items": [
+          "Average, then the step",
+          "Whole gaps and the leftover",
+          "Quote per gap stays put",
+          "Thirty percent opens the page",
+          "Forty percent rebuilds the step",
+          "Mode from the percent and the fee",
+          "Both previews match the sheet"
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "role": "recap_checklist",
+      "title": "Paper Checklist",
+      "narration": "Read this list out loud before you close the page. The average is fourteen true ranges, added, then divided by fourteen. The step is the factor times that average, and the count is whole gaps only. Quote per gap does not rise when the count falls. A shift of thirty percent opens the worksheet. A shift of forty percent rebuilds the step before the next session. The review has a weekday. Arithmetic and geometric are chosen from the percent gaps and the fee. Trailing up is off unless the sheet allows it. The Bybit preview step matches the sheet. The Pionex page is the bounded grid, and its preview step matches the same sheet. Idle quote is written as idle. No order was sent.",
+      "items": [
+        "Fourteen ranges, then the average",
+        "Whole gaps only, leftover written",
+        "Quote per gap does not rise",
+        "Thirty percent reviews, forty rebuilds",
+        "Mode chosen from percent and fee",
+        "Bybit preview matches the sheet",
+        "Pionex bounded grid matches it too",
+        "Idle quote stays written as idle"
+      ],
+      "visual": {
+        "type": "checklist"
+      }
+    },
+    {
+      "id": "outro",
+      "role": "outro",
+      "title": "Lesson Close",
+      "narration": "You can recompute a step from a fourteen day average, and you can tell a review from a rebuild. Bring this sheet to the next lesson. The next lesson is portfolio risk controls. The idle quote, the two venues, and the single pair all have to sit inside a ceiling and a bucket. If they do not, the spacing work is only half a plan. Leave every figure marked EXAMPLE. Nothing on this page is a forecast, and nothing on it is an instruction to use those prices on a live account. Educational content only, not financial advice.",
+      "visual": {
+        "type": "title",
+        "kicker": "NEXT",
+        "subtitle": "Portfolio risk controls. Bring the sheet."
+      }
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "id": "el-06",
+  "title": "Circuit Breakers",
+  "series": "Grid Bot Elite",
+  "voice": {
+    "engine": "piper",
+    "voice": "lessac",
+    "mood": "calm-teacher",
+    "wpm": 148
+  },
+  "disclaimer": "Educational content only, not financial advice.",
+  "sections": [
+    {
+      "id": "cold-open",
+      "role": "cold_open",
+      "title": "Cold Picture",
+      "narration": "On 13 June 2022 the public bitcoin low is 21,920 dollars. The lower line on the spacing sheet is 26,000. Price is through the line. This EXAMPLE is the same public bar as the spacing lesson, and it is not a forecast. A bot on Bybit can pause its own grid. A bot on Pionex can pause its own grid. Neither one can see the other, and neither one can see an 18 percent drop from the portfolio peak. The kill switch is a runbook you wrote before the print, and a log row you write the same day.",
+      "visual": {
+        "type": "title",
+        "kicker": "COLD OPEN",
+        "subtitle": "The low is through the line you wrote."
+      }
+    },
+    {
+      "id": "branded-intro",
+      "role": "branded_intro",
+      "title": "Elite Intro",
+      "narration": "This is Grid Bot Elite. The lesson is circuit breakers and kill switches. You have a spacing sheet and a risk page. Today you decide, in advance, which prints make you stop, and you practice the stop before you need it. An alert can tap you on the shoulder. It cannot cancel a bot, and it cannot see both venues. The pictures are drawn for the lesson. No order is sent from this lesson.",
+      "visual": {
+        "type": "title",
+        "kicker": "GRID BOT",
+        "subtitle": "Write the stop before the print."
+      }
+    },
+    {
+      "id": "goals",
+      "role": "learning_goals",
+      "title": "Learning Goals",
+      "narration": "By the end you can write four thresholds before any full size grid, and you can say which print fires which one. You can test one threshold on a paper account or on the smallest page you already use, and you can log that drill. You can build backup alerts that repeat the pause sentence, and you can say what those alerts cannot see. You can walk a manual stop on Bybit and the same stop on Pionex without inventing a new decision in the moment. You can fill a trigger log the same day, including the drill and a real condition.",
+      "goals": [
+        "Write four thresholds before launch",
+        "Drill one stop and log it",
+        "Build alerts that do not send orders",
+        "Run the same stop on both venues"
+      ],
+      "visual": {
+        "type": "checklist"
+      }
+    },
+    {
+      "id": "ch-howto",
+      "role": "chapter",
+      "title": "Threshold Steps",
+      "narration": "A circuit breaker is a condition you named in advance. When it prints, you stop adding risk, and you follow the runbook. You do not open a debate with the candle. Write the thresholds before the first preview you would be willing to confirm on another day. This lesson still does not confirm one. There are four thresholds on this sheet. The first is price through either written edge of the band. The second is portfolio drawdown at the ceiling you already wrote on the risk page. The third is one grid down by its own line from its own start, even if the book is inside the ceiling. The fourth is a page that will not load, or an order you cancelled that is still working. Silence from an alert is not evidence that the fourth one is fine. If you cannot see the bot, you treat the threshold as fired. The test happens on a paper account, or on a size so small that the drill is the point. If you do not have a paper page, write the drill as a paper row. Do not press pause on a full size bot unless a threshold has actually printed. The drill has five beats. Fire one threshold on purpose, or fire the alert test so the message arrives. Pause the tiny bot if you have one. Open the orders list and confirm the grid orders are not still working. Write the log row before you leave the chair. Do not restart in that same sitting. A restart is a new decision, on a later day, with the page filled in again. The log has nine fields, in this order. Date and time. Which threshold. The print, as a price or an equity. The venue, including the chart alert if that is what fired. What the bot page showed. What you did. How many orders were still open after you acted. Whether you restarted. One sentence of note. A row with a blank in the middle is not a row. The weekly risk review does not replace this log. The review asks whether the ceiling is intact. The log asks what you did on the day a threshold printed. You can have a quiet review and still owe a log row from a drill. You can have a loud day and still owe the review on its weekday. They are two pages. The spacing rebuild is not a fifth threshold. A forty percent shift in the average tells you to change the step. It does not, by itself, tell you to kill the book. If the price is still inside the band and the ceiling is intact, you rebuild spacing on its own page. If the price is through the band, you are on this runbook, and the new step waits. Mixing those two jobs is how a wide day becomes a fresh grid at the worst moment. The equity threshold has no price, so it has no chart cross. On the review weekday, and on any day a grid looks hurt, you write equity, subtract it from the peak, and divide. If that quotient is at the ceiling, the second threshold has fired even though no alert made a sound. You do not wait for a bell that you never built.",
+      "kind": "how_to",
+      "visual": {
+        "type": "steps",
+        "title": "Before Launch",
+        "steps": [
+          "Write the four thresholds first",
+          "Fire one on a tiny or paper page",
+          "Pause and read the orders",
+          "Fill every field of the log",
+          "Do not restart the same sitting",
+          "Keep the weekly page as well"
+        ]
+      }
+    },
+    {
+      "id": "ch-example",
+      "role": "chapter",
+      "title": "Trigger Sheet",
+      "narration": "Use the sheets you already built. This EXAMPLE does not invent a new band. The lower line is 26,000 and the upper line is 36,000. The book peak is 110,000 and the ceiling is 18 percent, which is equity of 90,200. The single grid line is 8 percent from that grid's own start. On the repaired sleeve, bitcoin started at 12,000. Eight percent of 12,000 is 960, so that grid's own line is a value of 11,040. Ether started at 8,000. Eight percent of 8,000 is 640, so its line is 7,360. A grid can hit its own line while the book is still inside the ceiling. That is the point of the third threshold. One sleeve does not get to wait for the whole book. Now the dated print. On 13 June 2022 the public low is 21,920 and the high is 26,869. The low is through 26,000. The first threshold has fired. You do not wait to see if the day closes back inside the band. You do not wait for the weekly equity line. The range trigger does not queue behind the ceiling. The log row for that condition reads like this. Date, 13 June 2022. Threshold, range break. Print, low 21,920 against a lower line of 26,000. Venue, Bybit and Pionex if both were on, or the one that was on. Page, paused. Open orders after the action, zero. Restart, no. Note, the ceiling was not the reason. The range was. A second row has to exist from the drill, dated before you ever treat the runbook as live. The drill row names the threshold you fired on purpose, and the message you received. It names the pause you clicked on the tiny or paper bot, and a zero in the orders field. If the only account in front of you is already full size, the drill row says paper. The action field says the alert was tested, and the full size bot was not touched. That is a complete drill. Pretending you paused is not. Why the bots cannot do this job for you is the center of the sheet. The Bybit bot can be told to stop the Bybit grid. The Pionex bot can be told to stop the Pionex grid. Neither page has the other page's value. Neither page has the peak of 110,000, the cash, or the chain. An 18 percent ceiling is a division on the book. A local stop is a switch on one card. You can turn both switches, and you still have to do the division yourself. TradingView, or any chart alert you already use, is a backup tap, not a third bot. You draw one alert that fires when price crosses down through 26,000, and one that fires when price crosses up through 36,000. The message is the pause sentence from the sheet, copied, not improved. It names the pair, the line, and the word pause. It does not name an order size. The alert does not log in. It does not see Pionex inventory. It does not see the equity peak. Two price alerts do not enforce the ceiling. The ceiling stays on the weekly page, because it is not a price. A reminder on the review weekday can tell you to open the page. The reminder is not the division. Build the two alerts where you already draw the band. TradingView is the backup named in this lesson. Any chart you already trust can hold the same two crosses. Put the chart on the daily bar, because the sheet is a daily sheet. Add an alert. Set the condition to a cross down through the lower line. Paste the pause sentence. Save it. Add the second alert for a cross up through the upper line, with the same sentence. Then use the test control, the one that sends the message without waiting for price. If the message arrives, write the drill time. If it does not arrive, the alert is not a backup yet. Fix it before you trust it. Do not add a third alert that tries to stand in for equity. A price is not a peak, and a peak is not a price. Read the drill row out loud once, field by field, so the blanks have a sound. Date and time, the minute the test message arrived. Threshold, drill, range alert. Print, test fire, not a market low. Venue, the chart, and the tiny bot if you paused one. Page, what you saw after the pause. Action, paused, or paper only. Orders after, zero, or not applicable on a paper row. Restart, no. Note, this row is the drill. It is not 13 June. A drill row that says 13 June is a false record. Keep the dates honest. The chart on this lesson is the same EXAMPLE path falling through the band. The figures you act on are the ones in the log, not a scale on the frame.",
+      "kind": "worked_example",
+      "visual": {
+        "type": "chart",
+        "title": "Range Break",
+        "badge": "EXAMPLE",
+        "points": [
+          29503,
+          29166,
+          28598,
+          29009,
+          29447,
+          31711,
+          31784,
+          29789,
+          30434,
+          29671,
+          29843,
+          29902,
+          31344,
+          31107,
+          30177,
+          30080,
+          29063,
+          28389,
+          26555,
+          22461,
+          22120,
+          22562,
+          20372,
+          20448,
+          18949,
+          20552,
+          20550,
+          20697
+        ]
+      }
+    },
+    {
+      "id": "ch-bybit",
+      "role": "chapter",
+      "title": "Bybit Stop",
+      "narration": "When a threshold fires, the Bybit runbook is a list you can do while the page is open. You do not add a step that is not on it. Open the bots list, not a new order ticket. Open the grid whose pair is on the log row. Pause or stop it. Read the label the page uses for that control, and write that label in the log, so a later day matches the word you actually clicked. If the control asks what to do with the base coin, use the sentence you wrote before launch. If you wrote keep, you keep. If you wrote sell, you sell. If you wrote nothing, you keep, and the note says the sentence was missing. You do not invent the sell while the candle is red. Open the open orders list for that pair. If any grid order is still working, cancel it, and write how many you cancelled. A pause that leaves orders working is not a finished stop. Read the base amount that is still there. Write the amount. Do not fold a sale into the same breath if the sheet said keep. If a second Bybit grid is on the sheet, repeat the list for that grid before you leave the venue. The book does not pause itself because you paused the first card. Then write the log row, or finish the row you started. Restart stays no for this sitting. If the threshold was only the drill, say drill in the note, and say whether the bot you paused was the tiny one. Close the list. The Bybit half of the runbook is done. The Pionex half is still waiting if Pionex is on the sheet. Know the difference between the words before you need them. Pause means the bot should stop placing, and you then confirm the orders are gone. Close or stop can mean the bot ends, and it may ask about the coin. Cancel is what you do to an order that is still working after the pause. If you only pause, and you never look at the orders, you have not finished. If you cancel the orders and leave the bot running, the bot can place them again. The list is pause or stop first, then cancel what remains, then write what is left.",
+      "kind": "walkthrough",
+      "exchange": "Bybit",
+      "visual": {
+        "type": "steps",
+        "title": "Bybit Stop",
+        "steps": [
+          "Open the named bot",
+          "Pause with the label you see",
+          "Keep or sell only as written",
+          "Cancel orders still working",
+          "Write the base amount left",
+          "Finish the log before the next bot"
+        ],
+        "chips": [
+          "BYBIT"
+        ]
+      }
+    },
+    {
+      "id": "ch-pionex",
+      "role": "chapter",
+      "title": "Pionex Stop",
+      "narration": "The Pionex runbook is the same jobs in the same order, on the Pionex list. Open the bots list. Open the bounded grid named on the row. If the grid with no upper price is the one that is live, it still gets the stop. A different product is not a place to hide from the threshold. Pause or close it according to the label on the page. Write that label in the log. If close asks whether to sell the base coin, use the sentence from the sheet. Missing sentence means you keep the coin and you write that the sentence was missing. The 13 June low does not upgrade a blank into a sale. Check the open orders. Cancel any that are still working, and write the count. Read the base amount left, and write it on the Pionex row, not on the Bybit row. Mixing the two amounts is how a later review double counts a coin. Finish the log fields for this venue before you open a chart. The chart alert is not a substitute for this list. If the alert fired and you have not opened Pionex, the threshold is only half handled. An alert is a message. The runbook is the action. Do not restart this bot in the same sitting, even if price pops back through 26,000 before you finish typing. A pop is not a cancelled threshold. The row already says the low was 21,920. Close the list. If both venues are on the sheet, you now have two completed halves and one log that shows both. If one venue was never on, the venue field says so, and you do not go looking for a bot you did not start. No order is sent by the lesson. The clicks in a real stop are yours, on a threshold you wrote, on a day the print is real or the drill says drill. If the page will not load, that is the fourth threshold, and the runbook changes shape without changing the log. You write the time, you write page failure, and you write what you could not see. You do not refresh for an hour and call that a pause. You try once more, and if it still will not load, the note says so. When the page returns, you run the normal list before you decide the bot is fine. A page that comes back with orders still working is an unfinished stop, not a relief.",
+      "kind": "walkthrough",
+      "exchange": "Pionex",
+      "visual": {
+        "type": "steps",
+        "title": "Pionex Stop",
+        "steps": [
+          "Open the named bot",
+          "Pause or close as labelled",
+          "Keep or sell only as written",
+          "Cancel orders still working",
+          "Write the base on this row",
+          "Do not restart on a pop back"
+        ],
+        "chips": [
+          "PIONEX"
+        ]
+      }
+    },
+    {
+      "id": "ch-pitfalls",
+      "role": "chapter",
+      "title": "Breaker Misses",
+      "narration": "The first miss is expecting the venue bot to enforce the book. Bybit can stop a Bybit grid. Pionex can stop a Pionex grid. The 18 percent ceiling is the book, including cash and both columns. A local switch cannot see that division. If you only arm the switches inside the bots, the ceiling is a sentence with no hands. The second miss is an alert with no runbook. A message that says pause, when you have not written the clicks, is a note you will reread too late. The alert text is a copy of the runbook's first line. It is not the runbook. The third miss is two price alerts treated as a full set. Down through 26,000 and up through 36,000 cover the band. They do not cover equity of 90,200, and they do not cover a grid at 11,040. Those two thresholds live on the sheet and in the log, not on the price chart. The fourth miss is a restart in the same hour because price bounced. The threshold fired on the low. The bounce does not edit the low. Restart is a later day, after the spacing page and the risk page are filled again. The fifth miss is a log you plan to write tomorrow. Tomorrow you will remember the story and forget the order count. The row is part of the stop. A stop without the row is a click you cannot audit. The sixth miss is changing the keep or sell sentence while you are tired. That sentence was a pre launch choice. The drill exists so the first time you click pause is not the first time you see the question about the base coin. The seventh miss is skipping the drill because the thresholds feel obvious. Obvious on a quiet afternoon is not the same as done on 13 June. The drill row is the evidence. The last miss is killing the book because the average true range jumped. The spacing lesson rebuilds the step at a forty percent shift. That rebuild is a worksheet, not a stop. You only reach this runbook when one of the four thresholds has printed. A wide average with price still inside the band is a spacing day. A low through 26,000 is a stop day, even if you also owe a new average later. Do the stop first. The new step can wait until the book is allowed to be on again.",
+      "kind": "pitfalls",
+      "visual": {
+        "type": "columns",
+        "left_title": "Stop Check",
+        "right_title": "Common Miss",
+        "left": [
+          "The book rule stays on the sheet",
+          "The alert copies the first line",
+          "Price alerts are not the ceiling",
+          "Restart waits for a later day",
+          "The log is part of the stop"
+        ],
+        "right": [
+          "A local switch covers the book",
+          "A message with no clicks",
+          "Two alerts treated as a full set",
+          "A bounce cancels the low",
+          "Writing the row tomorrow"
+        ]
+      }
+    },
+    {
+      "id": "ch-mini",
+      "role": "chapter",
+      "title": "Chapter Checks",
+      "narration": "Say the four thresholds. Price through either edge. Portfolio drawdown at the written ceiling. One grid down 8 percent from its own start. A page you cannot see, or an order still working after you cancelled it. In this EXAMPLE the edges are 26,000 and 36,000, the ceiling equity is 90,200, and the bitcoin grid line is 11,040. Your turn. Cover the notes. The low is 21,920 and the lower line is 26,000. Has the range trigger fired? Yes. Do you wait for the equity line before you pause? No. The range trigger does not queue behind the ceiling. The drill row exists before you call the runbook live. The action row exists the same day as the print. Bybit and Pionex each get the list, and each keeps its own base amount. The chart alert can tap you. It cannot see the other venue, and it cannot divide the peak. Restart is not part of this sitting. Say the pause sentence you will paste into the alert. In this EXAMPLE it reads: pause the named grids, price is through the written line, then follow the log. It does not name a size. It does not name a direction to trade. Do the venue you can open first, and do not skip the other venue if it is on the sheet. When both lists are done, write the equity you can see, even if the number is incomplete, and mark it incomplete. An incomplete equity is a note. A missing row is a hole. The spacing rebuild waits until this book is allowed to be on again. A wide average is not, by itself, a reason to run this stop. Say the ceiling numbers slowly enough to audit them. The peak is 110000. The equity is 90200. The drop is 19800. In this EXAMPLE, 19800 divided by 110000 is 18 percent. Fifteen percent of that peak is 16500, so equity of 93500 is the inner edge. Twenty percent of that peak is 22000, so equity of 88000 is the outer edge of the band. You stop at 90200 because that is the 18 percent you wrote. The bitcoin grid starts at 12000. Eight percent of 12000 is 960, and the line is 11040. The ether grid starts at 8000. Eight percent of 8000 is 640, and the line is 7360. On 13 June the low is 21920 against a lower line of 26000. The distance through the line is 4080 dollars. The high that day is 26869, which is still under the upper line of 36000. One side of the band fired. The other side did not. You pause because the side that fired is enough. Now the eight figures, one at a time. Peak 110000. Ceiling 90200. Drop 19800. Low 21920. Lower line 26000. Upper line 36000. Bitcoin line 11040. Ether line 7360. After the log is filled, sit still for one minute and read the row back. If a field is blank, fill it before you close the notebook. If a field is a guess, mark it as a guess and replace it when the page loads. The same day rule is about the sitting, not about a perfect number you do not have yet. A guess that pretends to be a count of orders will not survive the next review. Write zero only when you saw zero. Write unknown when you could not see, and let the fourth threshold stay open until you can. That open row is a true record. A tidy fiction is not. Then put the notebook where the weekly page can find it. The next review should not have to hunt for the day you stopped.",
+      "kind": "mini_recap",
+      "visual": {
+        "type": "checklist",
+        "title": "Say It Back",
+        "items": [
+          "Four thresholds, written first",
+          "Range break does not wait",
+          "The ceiling is not a price",
+          "One grid has its own line",
+          "Drill row before a live claim",
+          "Same day log on both venues",
+          "Restart is a later day"
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "role": "recap_checklist",
+      "title": "Paper Checklist",
+      "narration": "Read this list out loud before you close the page. The four thresholds were written before any confirm you would trust. One of them has been drilled, and the drill row is complete. The alert text is the pause sentence, with no order size in it. You can say what the alert cannot see. The Bybit list ends in a log row, including orders left and the base amount. The Pionex list ends in its own row, and the amounts are not mixed. A bounce does not erase the print. A local bot stop is not the portfolio ceiling. No order was sent by the lesson.",
+      "items": [
+        "Four thresholds written before launch",
+        "One drill row already filled",
+        "Alert text has no order size",
+        "Bybit stop ends in a log row",
+        "Pionex stop ends in its own row",
+        "A bounce does not erase the print",
+        "A local stop is not the ceiling",
+        "No restart in the same sitting"
+      ],
+      "visual": {
+        "type": "checklist"
+      }
+    },
+    {
+      "id": "outro",
+      "role": "outro",
+      "title": "Lesson Close",
+      "narration": "You can name the print that stops you, and you can do the clicks in order on both venues. Bring the log and the ceiling. The next lesson takes this log onto a liquidation path, so a futures page is never the first time you meet a forced close. If you do not use futures, the log still stands. The spot stop is the one you just practiced. Leave every figure marked EXAMPLE. A threshold is a rule you wrote. It is not a prediction that the print will come, and it is not a claim about what happens after you pause. Educational content only, not financial advice.",
+      "visual": {
+        "type": "title",
+        "kicker": "NEXT",
+        "subtitle": "Bring the log to the next lesson."
+      }
+    }
+  ]
+}
