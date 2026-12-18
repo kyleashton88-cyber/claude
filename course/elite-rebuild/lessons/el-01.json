@@ -1,0 +1,215 @@
+{
+  "id": "el-01",
+  "title": "Welcome Stack",
+  "series": "Grid Bot Elite",
+  "voice": {
+    "engine": "piper",
+    "voice": "lessac",
+    "mood": "calm-teacher",
+    "wpm": 148
+  },
+  "disclaimer": "Educational content only, not financial advice.",
+  "sections": [
+    {
+      "id": "cold-open",
+      "role": "cold_open",
+      "title": "One Picture",
+      "narration": "A single grid can look finished. The top is written, the bottom is written. And the step between the rungs is written. Then a second band shows up on the same coin. And the inventory is still one pile. Elite starts at that moment. Blueprint already taught the range, the spacing, and the stop. This welcome does not pretend that picture is new. It asks where the next band lives, which quote it may use. And which written line finishes the idea. You will read that same page on Bybit and on Pionex. Nothing in this opening is an order. And nothing here tells you what the next month will do.",
+      "visual": {
+        "type": "title",
+        "kicker": "COLD OPEN",
+        "title": "One Picture",
+        "subtitle": "A second band is not a second pile of inventory."
+      }
+    },
+    {
+      "id": "branded-intro",
+      "role": "branded_intro",
+      "title": "Elite Intro",
+      "narration": "This is Grid Bot Elite. Lesson one is the welcome to the stack. The pictures are drawn for the lesson, in navy and teal. So you can study the shape before you study a venue page. Elite is advanced practice on paper. Advanced means more pages and a stricter order. It does not mean a rank, a grade, or a special kind of account. You already know one grid. This lesson shows how that one grid becomes a named stack without losing the Blueprint line.",
+      "visual": {
+        "type": "title",
+        "kicker": "LESSON ONE",
+        "title": "Welcome Stack",
+        "subtitle": "Advanced practice on paper. More pages, not a rank."
+      }
+    },
+    {
+      "id": "goals",
+      "role": "learning_goals",
+      "title": "Learning Goals",
+      "narration": "By the end of this lesson you can do four things without looking at a sales page. You can say what Elite adds to Blueprint, in one breath. You can name the three layers, Core, Scalp, and Opportunity, and say which job each layer has. You can walk a readiness checklist on Bybit. And the same checklist on Pionex. You can write one portfolio cap. And assign it in slices, with one slice left unassigned on purpose. Each goal is a page you can fill tonight. None of them is a score you have to beat. Say the four goals once while you look, then cover the page and say them again. The covered pass is the one that counts. If a goal will not come out in your own words, that goal is still in front of you. And the venue pages can wait.",
+      "goals": [
+        "Say what Elite adds to Blueprint",
+        "Name Core, Scalp, and Opportunity",
+        "Walk readiness on Bybit and Pionex",
+        "Assign a quote cap in slices"
+      ],
+      "visual": {
+        "type": "checklist",
+        "title": "Learning Goals"
+      }
+    },
+    {
+      "id": "ch-howto",
+      "role": "chapter",
+      "kind": "how_to",
+      "title": "Readiness Check",
+      "narration": "The readiness check is a page you finish before either venue is open. Start with the Blueprint line, because Elite sits on that line. Say the range as a top and a bottom. Say the spacing as the step between rungs. Say the stop as a sentence you can read later, when the chart is loud. The sentence used in this stack is simple. A close outside the band finishes the idea. If you cannot say that line in your own words, stop and write it. A later layer cannot repair a blank first line. Next, name the pair once. And write that name above the whole stack. Core and Scalp are not two coins. They are two drawings on one coin. If the name sits on only one row, the second row will start to look like a second asset. It is not. Then write the portfolio cap. The cap is the quote you are willing to assign to this stack on paper. It is a limit. It is not a target. And it is not a result you are owed. Split the cap into named slices before you open a grid page. Core takes the largest slice. Because it is the band you are willing to sit inside. Scalp takes a smaller slice. Because it is the same inventory drawn again, tighter, inside that band. Opportunity takes a slice that stays unassigned. Write zero in its transfer column. Add the slices. If they do not equal the cap, the page is not ready. The unassigned slice has to be visible, or it will quietly move into the first band that feels urgent. Now say the three jobs in one breath. Core holds the wide band and the inventory line. Scalp is a tighter drawing inside that band. And it does not get a second inventory tag. Opportunity is a sketch for a range that is not the active idea yet. You may draw it. You do not fund it while Core is the idea you are still willing to sit with. Methodical scaling is the order of those jobs, not the number of bots you can open. Finish Core on paper before you draft Scalp. Draft Scalp before you sketch Opportunity. Change one cell on the row at a time. If you move the top, you do not also change the quote on that same pass. You want to know which cell made the page different. A stack that changes three cells at once cannot be read later. Only then do you open a venue. And you open it to read labels, not to start a bot. On Bybit the path you are about to practice is the account menu, then Trading Bot, then Spot Grid. On Pionex the path is Trade, then Bot, then Spot Grid. The paper row is the same on both. Lower price, upper price, grid count, and the quote slice. If a label on the screen does not match the row, write the label you actually see, and leave. Do not invent a field so the screen matches this lesson. The lesson is the row. The venue is a set of labels you must read. Two more checks belong on the readiness page. First, one inventory line per coin. Where the bands share prices, both drawings can try to hold the same coins. You write one line, not two. Second, the stop sentence is copied onto every layer row, even the unassigned one. A layer without a finish line is only a decoration. Count the page before you stand up. You want the Blueprint line, the pair name, the cap, the three slices, the one inventory line. And the stop on every row. When those cells are filled, you are ready to look at Bybit and at Pionex. You are not ready to press a create button. This lesson never asks you to.",
+      "visual": {
+        "type": "steps",
+        "title": "Readiness Check",
+        "steps": [
+          "Write the Blueprint line first",
+          "Name the pair once above the stack",
+          "Split the cap, and leave one slice open",
+          "Draft Core, then Scalp, then a sketch",
+          "Read the grid page on Bybit",
+          "Read the grid page on Pionex"
+        ]
+      }
+    },
+    {
+      "id": "ch-example",
+      "role": "chapter",
+      "kind": "worked_example",
+      "title": "Layer Sketch",
+      "narration": "This chart is an EXAMPLE. The teal line is a weave inside a band. It is a drawing of closes, not a forecast, and not a history feed. Read the numbers as a paper stack you can add with a pencil. In this EXAMPLE the portfolio cap is ten thousand quote units. Quote units mean the quote coin of the pair, written so you can add them. They are not a promise and not a payout. Core is assigned six thousand. Scalp is assigned two thousand. Opportunity is assigned nothing today. And the remaining two thousand stays on the unassigned row. Six thousand plus two thousand plus two thousand is ten thousand. The page balances. If you had put all ten thousand on Core, the stack would already be full before Scalp or Opportunity had a name. The pair in this EXAMPLE is Bitcoin, named once above both bands. The Core band runs from forty thousand to forty eight thousand. The width is eight thousand. The grid count field, which counts gaps, is twenty. Eight thousand divided by twenty gaps is a step of four hundred. Twenty gaps means twenty one lines. You count the gaps when you divide, not the lines. Counting lines as gaps makes the band one step too tall. The Scalp band sits inside that Core. In this EXAMPLE it runs from forty two thousand to forty six thousand. The width is four thousand. The grid count is twenty again. So the step is two hundred. The tighter step is the whole point of Scalp. It is still one inventory line on Bitcoin, not a second pile. The two thousand quote units assigned to Scalp are a slice of the same cap. They do not double the coins you would hold if price sat in the overlap. Opportunity, in this EXAMPLE, is only a row. The lower sketch starts one step above the Core top. So the bands do not share a price. You do not need the upper number yet. Because you are not funding it. The transfer column says zero. That zero is a decision, not an empty box you forgot. Say the stop on every row. A close outside the Core band finishes the Core idea. And it finishes the Scalp drawing with it, because Scalp lives inside Core. Opportunity stays unfunded, so there is nothing to finish there yet. The chart on this page weaves between the Core top and the Core bottom. That weave is the picture of a range. It is not a claim that the next week will weave. If the line leaves the band, the stop sentence is already written, which is the only reason the EXAMPLE is useful. Before you leave the EXAMPLE, add the slices again out loud. Six thousand, two thousand, and two thousand unassigned. Then point at one inventory line, not two. Then point at the step of four hundred on Core. And the step of two hundred on Scalp. If any of those three checks fails, the stack is not ready for a venue page.",
+      "visual": {
+        "type": "chart",
+        "title": "Range Weave",
+        "badge": "EXAMPLE",
+        "points": [
+          100,
+          103,
+          98,
+          104,
+          97,
+          105,
+          99,
+          103,
+          96,
+          104,
+          98,
+          102,
+          97,
+          103,
+          100
+        ]
+      }
+    },
+    {
+      "id": "ch-bybit",
+      "role": "chapter",
+      "kind": "walkthrough",
+      "exchange": "Bybit",
+      "title": "Bybit Ready",
+      "narration": "Open Bybit only as a reader. This walkthrough is a paper pass. You will look at labels and then leave. You will not press a create control. And you will not type a key, a seed phrase, or a transfer. Start at the account menu. Look for a sub account control. A sub account, on this page, means a separate bucket with its own name. So a later result and a later drawdown can be read on one layer at a time. If you see the control, do not create anything yet. Write the words you see. So the next lesson can use the same label. If you do not see a sub account control, write that down too. The bot name field can carry the layer name when a separate bucket is not on the page. Either way, the paper row still has three names: Core, Scalp, and Opportunity. Next, open Trading Bot, then choose Spot Grid. Stay on a manual setup if the page offers a manual choice and a suggested choice. The suggested choice is someone else's band. Your band is already on the paper row. Read the lower price field and the upper price field. On Bybit those labels are the bottom. And the top of the range. Do not type the EXAMPLE numbers into a live box during this lesson. Say them, and point at the field that would hold them. For the Core row, the lower field is the bottom you wrote. And the upper field is the top you wrote. Then read the grid count field. Remember the count is the gaps, not the lines. In the EXAMPLE the Core count is twenty gaps. And the step is four hundred. Find the control that chooses arithmetic or geometric spacing. This EXAMPLE uses arithmetic, because the step stays a fixed width. And the division is easy to check with a pencil. Geometric spacing is a different lesson. Leave that control alone once you have seen it. Read the investment field next. That field is where a quote slice would go. For Core, the paper slice is six thousand quote units. For Scalp, it is two thousand. For Opportunity, it is zero, so you would not open a third preview to fund it. Look at the available balance only long enough to see that the field exists. Do not treat the balance as a size this lesson chose. The lesson does not know your account. And it will not fill a size for you. Now map the three layers without leaving the preview habit. Core would be the first manual card, read and closed. Scalp would be a second card, with the inner band, read and closed. Opportunity would not become a card today. Say that sequence once. Then use the back control or simply close the page. If a create button is in view, do not press it. The readiness pass is complete when you can point at lower price, upper price, grid count, arithmetic, and investment, and say which paper cell each one copies. Write one line in the notebook before you switch venues. Bybit labels read. Core, Scalp, and Opportunity still match the paper row. No transfer was sent. That line is the Bybit half of the checklist. The Pionex half is next, and it uses the same row.",
+      "visual": {
+        "type": "steps",
+        "title": "Bybit Ready",
+        "steps": [
+          "Open the account menu and look",
+          "Note sub account or bot name",
+          "Open Trading Bot, then Spot Grid",
+          "Read lower price and upper price",
+          "Read grid count and arithmetic",
+          "Leave before any create control"
+        ]
+      }
+    },
+    {
+      "id": "ch-pionex",
+      "role": "chapter",
+      "kind": "walkthrough",
+      "exchange": "Pionex",
+      "title": "Pionex Ready",
+      "narration": "Open Pionex as a reader, the same way you opened Bybit. The paper row does not change when the logo changes. You are here to match labels, then leave. No create press, no key, no seed phrase, and no transfer. Start at the account menu again. Look for a sub account control. If the label is there, write the words you see. And do not create a bucket in this lesson. If the label is not there, say so on the paper row. Pionex still gives each bot a name. That name can carry Core, Scalp, or Opportunity, so a later page can show a closed result. And a drawdown for one layer at a time. A name is weaker than a separate bucket. And you should know which one you actually have. Write it down. Do not guess in order to feel finished. Then open Trade, then Bot, then Spot Grid. Choose a manual setup when the page offers one. Read Lower Price and Upper Price. Those two fields are the bottom. And the top, the same two cells you read on Bybit under a slightly different label. Point at them and say the Core band from the EXAMPLE, from forty thousand to forty eight thousand, without typing it into the live boxes. Then point at the inner band, from forty two thousand to forty six thousand. And say that this would be a second pass, not a second coin. Read the Grids field. On Pionex that count is the gaps, just as the grid count on Bybit is the gaps. Twenty gaps on the Core width of eight thousand still means a step of four hundred. Find arithmetic and geometric. This EXAMPLE stays on arithmetic. So the pencil check matches the Bybit pass. If the page uses a different word for the same choice, write the word you see beside the word arithmetic. The mapping is the lesson. A perfect memory of a label that has moved is not. Read the investment amount field. It is the quote slice. Core would read six thousand quote units. Scalp would read two thousand. Opportunity would read zero, so you do not build a third card. Look only long enough to confirm the field is the slice. And not a second hidden cap. Then leave the preview. Do not press the control that would create the bot. Say the mapping out loud once. Because this is the architecture preview in venue language. Bybit lower price is Pionex Lower Price. Bybit upper price is Pionex Upper Price. Bybit grid count is Pionex Grids. Both pages can say arithmetic. Both pages have an investment field for the quote slice. The stop sentence is not always a field. If you do not see a stop field, the stop still lives on the paper row. A missing box does not delete the sentence. Close with the same notebook line you used on Bybit. Pionex labels read. The three layer names still match the row. No transfer was sent. If either venue showed a label you cannot map, the readiness page is not done. You stay on paper until the map is honest. That is the welcome. The next lesson will use this row when it sorts a range from a trend. And from a wide, fast path.",
+      "visual": {
+        "type": "steps",
+        "title": "Pionex Ready",
+        "steps": [
+          "Open the account menu and look",
+          "Note sub account or bot name",
+          "Open Trade, Bot, then Spot Grid",
+          "Read Lower Price and Upper Price",
+          "Read Grids and the investment field",
+          "Leave before any create control"
+        ]
+      }
+    },
+    {
+      "id": "ch-pitfalls",
+      "role": "chapter",
+      "kind": "pitfalls",
+      "title": "Common Misses",
+      "narration": "The first miss is a cap that never becomes slices. The whole ten thousand quote units land on the first band. And Scalp and Opportunity are only words. The check is the add. The slices, including the unassigned row, must equal the cap before a venue opens. A stack with one full band. And two empty names is still one grid. Elite did not start. The second miss is two inventory tags on one coin. Core and Scalp overlap in price. And both rows claim the coins. When the bands share prices, you still hold one pile. The check is a single inventory line written beside the overlap. Two tags pretend the pile doubled. It did not. This is also why Scalp is not a hedge. A thinner band on the same coin leaves when the coin leaves. The third miss is a stop that is a feeling. You tell yourself you will know when the idea is over. Later, a close outside the band does not finish anything, because nothing was written. The check is the sentence on every row, including the unassigned Opportunity row. A close outside the band finishes the idea. If the sentence is missing, the next click inherits the hole. The fourth miss is a new method on each venue. Bybit gets one band and Pionex gets another. And you call that diversification. It is two memories. The check is one paper row copied onto both label maps. If the venues disagree, you write the disagreement. You do not silently run two plans. The fifth miss is scaling by excitement. A second band opens because the first preview was easy to find, not because Core was finished. The check is the order. Core is complete on paper, then Scalp is drafted inside it, then Opportunity stays at zero transfer. One cell changes at a time. Three changes in one pass cannot be audited. The sixth miss is treating this welcome as a status. A grade, a rank, or a story about a special account does not finish a single cell on the row. There is no grade on this method. The pages are the method. If you wrote a rank in the margin, cross it out and write the five cells instead. Pair, cap, slices, inventory line, stop. The seventh miss is a live create during a reading pass. The button is the same colour as the rest of the form. And the hand is faster than the notebook. The check is physical. Hands off the create control. The lesson ends when the labels are in the notebook, not when a bot exists. If a bot already exists from earlier practice, this lesson does not tell you to close it or to add to it. It tells you to return to the paper row. And see whether that bot even has a stop sentence. Read the miss beside the check before you go on. The mini recap is the same list, shorter, so you can say it without the paragraphs.",
+      "visual": {
+        "type": "columns",
+        "left_title": "Check First",
+        "right_title": "Common Miss",
+        "left": [
+          "Slices add up to the cap",
+          "One inventory line per coin",
+          "A written stop on every row",
+          "One paper row, both venues"
+        ],
+        "right": [
+          "The whole cap on one band",
+          "Two tags on one pile",
+          "A stop that is only a feeling",
+          "A new plan on each venue"
+        ]
+      }
+    },
+    {
+      "id": "ch-recap",
+      "role": "chapter",
+      "kind": "mini_recap",
+      "title": "Mini Recap",
+      "narration": "Say the welcome back without the paragraphs. Blueprint still comes first. The range is a top and a bottom, the spacing is the step. And the stop is a close outside the band. Elite adds the stack around that line. It does not replace it. Three layers, three jobs. Core is the wide band and the inventory. Scalp is a tighter drawing inside that band, with the same inventory line. Opportunity is a sketch that stays unassigned until a new range is written on purpose. If you can only say the product name, the welcome is not finished. The cap is assigned in slices. In the EXAMPLE, ten thousand quote units become six thousand, two thousand, and two thousand left unassigned. You add them before you open a venue. A cap you cannot add is a story. Both venues were reading passes. On Bybit you found Trading Bot and Spot Grid. And you matched lower price, upper price, grid count, arithmetic, and investment to the paper row. On Pionex you found Trade, Bot, and Spot Grid, and you matched Lower Price, Upper Price, Grids, arithmetic, and investment amount. Where a label differed, you wrote the label you saw. You did not press create on either page. One inventory line. One stop sentence on every row. One cell changed at a time. No rank in the margin. No key and no seed phrase on the page. If any of those sentences will not come out, stay on this lesson. Cover the notebook and answer three checks. What finishes the idea. Which layer is allowed a second inventory tag. Which slice stays at zero transfer. The answers are a close outside the band, no layer, and Opportunity. Uncover the page and match the words. The regime page will assume this row already exists.",
+      "visual": {
+        "type": "checklist",
+        "title": "Mini Recap",
+        "items": [
+          "Blueprint line still stands",
+          "Three layers, three jobs",
+          "The cap is split into slices",
+          "Bybit labels were read",
+          "Pionex labels were read",
+          "No create press in this lesson"
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "role": "recap_checklist",
+      "title": "Recap Checklist",
+      "narration": "Read the checklist out loud. And point at the page as you go. The Blueprint line is still a top, a bottom, a step, and a stop. The three layers have three different jobs. And Scalp does not get a second inventory tag. The portfolio cap adds up, including the slice you left unassigned. The Bybit labels were read and mapped. And the create control was not pressed. The Pionex labels were read and mapped the same way. The EXAMPLE numbers stayed on paper. If a line fails, that line is the work, not a reason to skip ahead. Say the venue names as you point. Bybit and Pionex are both on the checklist. And neither one received an order from this lesson.",
+      "items": [
+        "The Blueprint line is still written",
+        "Core, Scalp, and Opportunity have different jobs",
+        "The cap adds up, including the open slice",
+        "Bybit was a reading pass",
+        "Pionex was a reading pass",
+        "The EXAMPLE stayed on paper"
+      ],
+      "visual": {
+        "type": "checklist",
+        "title": "Recap Checklist"
+      }
+    },
+    {
+      "id": "outro",
+      "role": "outro",
+      "title": "Lesson Close",
+      "narration": "That is the close of the welcome. You now have a stack with names, a cap with slices. And a label map for Bybit and for Pionex. Nothing was sent to a venue. The next lesson takes this same row. And asks a harder question. Is the path a range, a trend, or a wide fast move. And which layers are even allowed to stay on the page. Bring the paper row with you. Keep the EXAMPLE stamp on the number page. So a later reader cannot mistake the sketch for a live ticket. You leave with both venue pages still untouched. Educational content only, not financial advice. Before you close the notebook, point at the unassigned slice and say zero transfer. Then point at Bybit and at Pionex and say reading pass. If either point fails, stay on this page.",
+      "visual": {
+        "type": "title",
+        "kicker": "NEXT",
+        "title": "Regime Next",
+        "subtitle": "Bring the paper row. The path still has to be named."
+      }
+    }
+  ]
+}

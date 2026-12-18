@@ -1,0 +1,215 @@
+{
+  "id": "el-03",
+  "title": "Layer Design",
+  "series": "Grid Bot Elite",
+  "voice": {
+    "engine": "piper",
+    "voice": "lessac",
+    "mood": "calm-teacher",
+    "wpm": 148
+  },
+  "disclaimer": "Educational content only, not financial advice.",
+  "sections": [
+    {
+      "id": "cold-open",
+      "role": "cold_open",
+      "title": "One Number",
+      "narration": "You can name three layers. And still be unable to read them apart later. If Core, Scalp, and Opportunity share one bucket, the closed result and the drawdown arrive as one blended number. You will not know which drawing did what. This lesson builds the three layers as separate rows, then shows the click path on Bybit and on Pionex. The clicks stop before any create press. If the regime word from the last lesson already turned a layer off, you still practice the map. And you still clear the card. A smooth click path is not permission to ignore the word at the top of the page.",
+      "visual": {
+        "type": "title",
+        "kicker": "COLD OPEN",
+        "title": "One Number",
+        "subtitle": "Three layers in one bucket become one blended reading."
+      }
+    },
+    {
+      "id": "branded-intro",
+      "role": "branded_intro",
+      "title": "Elite Intro",
+      "narration": "This is Grid Bot Elite, lesson three. The welcome built the paper row. The regime lesson told you when a layer is allowed to stay. This lesson draws Core, Scalp, and Opportunity with numbers you can check. And it maps every number to a field on Bybit and on Pionex. The numbers are an EXAMPLE. They are not a ticket. And they are not a size for your account. You will leave both venues with blank tracking columns. Because a blank is more honest than a zero you have not read.",
+      "visual": {
+        "type": "title",
+        "kicker": "LESSON THREE",
+        "title": "Layer Design",
+        "subtitle": "A band, a step, and a slice for each layer. Paper first."
+      }
+    },
+    {
+      "id": "goals",
+      "role": "learning_goals",
+      "title": "Learning Goals",
+      "narration": "By the end you can do four things with a pencil. And a preview you do not submit. You can state the job, the band, the step, and the quote slice for Core, Scalp, and Opportunity. You can say how a separate sub account, or a bot name when that is all the page offers, keeps each layer readable. You can track a closed result. And a drawdown on each row without blending them. You can walk the field map on Bybit. And the field map on Pionex, including the control you refuse to press. Say the four goals once, then start the build on paper. If you cannot explain why a closed result. And a drawdown live in different columns, stop and say it before you memorize a single price. The columns are the lesson. The prices are only the drill.",
+      "goals": [
+        "State band, step, and slice for each layer",
+        "Separate buckets so readings stay apart",
+        "Track closed result and drawdown per row",
+        "Walk the field map on Bybit and Pionex"
+      ],
+      "visual": {
+        "type": "checklist",
+        "title": "Learning Goals"
+      }
+    },
+    {
+      "id": "ch-howto",
+      "role": "chapter",
+      "kind": "how_to",
+      "title": "Layer Header",
+      "narration": "Build the stack on paper before either logo appears. The regime word from the last lesson sits at the top of the page. If that word is trending, or trending and high volatility, you do not build a new live card in this lesson at all. You still practice the field map, and you still leave. If the word is ranging only, the build below is the one you would be allowed to draft. This EXAMPLE assumes a ranging call. So the arithmetic has a home. If your own chart is not ranging, you copy the method. And you do not copy the permission. Give each layer four cells. A band, with a bottom and a top. A gap count. A step, which is the width divided by the gaps. A quote slice. Add a fifth cell for the bucket name. Core, Scalp, and Opportunity are the names. The bucket is how you will read them later. The bucket rule is the tracking rule. A closed result is the number a bot page shows for the grid's closed work. A drawdown is different. You write the quote you assigned, you write the value the page shows for the open inventory, and you subtract. A smaller value is a decline. And you write it on that layer's row only. You never subtract Scalp's decline from Core's closed result to make one kinder number. Blending is how a stack becomes a story. The page should let you point at one layer and read both figures. If the venue gives you a sub account, one sub account per layer does that cleanly. If the venue only gives you a bot name, the name still has to be the layer name. And you accept that the bucket is weaker. Write which one you have. Do not pretend a name is a sub account. The design order does not change. Core is drawn first, wide enough that Scalp can sit inside it without sharing an inventory line of its own. Scalp uses a tighter step, and the quote slice is smaller. Opportunity does not share a price with Core. In this lesson it is drawn one step away. And its transfer stays at zero unless you are on a later pass with a new written range. Drawing it teaches the fields. Funding it is a different decision. And this lesson does not make that decision for you. One cell changes at a time, still. If you change a gap count, you recompute the step before you touch the quote slice. If the step gets smaller, you check it against a fee sketch before you call the row finished. The fee sketch in this lesson is simple. And it is still an EXAMPLE. A round trip of two tenths of one percent is the pencil test used in this EXAMPLE. It is not your fee tier. Your tier is on the venue page. And you read it before any real use. If the step is not wider than that pencil test, the row is not finished. You widen the step or you cut the idea. You do not hope the next fill will be kinder. The portfolio cap still binds the slices. You will see the EXAMPLE numbers in a moment. The habit is the add. Core slice plus Scalp slice plus the unassigned Opportunity slice equals the cap. If you cannot add them, you are not ready for a click path. Bybit and Pionex both come after the add, not before it. Write the tracking header now. So the clicks have somewhere to land. Three rows. Columns for bucket, band, gaps, step, slice, closed result, and drawdown. The last two start blank. Blank means you have not copied a figure yet. It does not mean zero. Zero is a number you write only when you have actually read a zero.",
+      "visual": {
+        "type": "steps",
+        "title": "Layer Header",
+        "steps": [
+          "Write the regime word at the top",
+          "Give each layer a bucket name",
+          "Compute the step from the gaps",
+          "Compare the step with the fee sketch",
+          "Add the slices back to the cap",
+          "Leave closed result and drawdown blank"
+        ]
+      }
+    },
+    {
+      "id": "ch-example",
+      "role": "chapter",
+      "kind": "worked_example",
+      "title": "Worked Rows",
+      "narration": "This chart is an EXAMPLE. The teal line weaves inside a wide channel. Use it as the picture of a ranging call. The numbers below are rounded so the division is exact. They are not a forecast and not a history of fills. The cap in this EXAMPLE is three thousand five hundred quote units. Core takes two thousand. Scalp takes one thousand. Opportunity keeps five hundred unassigned. Two thousand plus one thousand plus five hundred is three thousand five hundred. The add works. Core, in this EXAMPLE, runs from forty thousand to forty eight thousand. The width is eight thousand. The gap count is twenty. Eight thousand divided by twenty is four hundred. So the step is four hundred. Twenty gaps means twenty one lines. You divide by the gaps. In this EXAMPLE a middle price near forty four thousand makes the step a bit under one percent of price. Four hundred divided by forty four thousand is a bit under one percent in this EXAMPLE. The pencil fee test was two tenths of one percent in this EXAMPLE. The step is wider than that test. The row clears the pencil check. It does not clear your live fee until you read the live fee. The quote per gap is a reading check, not a field you trust blindly. Two thousand divided by twenty gaps is one hundred quote units per gap. When you later open a preview, you compare the page's per grid figure with one hundred. If it disagrees, you write the page's figure. You do not force the page to match the pencil. Spot grids also split buys and sells. So the page can look different and still be honest. The check is that you noticed. Scalp sits inside Core. In this EXAMPLE the band is forty two thousand to forty six thousand. The width is four thousand. The gap count is twenty. The step is two hundred. In this EXAMPLE, two hundred divided by a middle price near forty four thousand is a bit under half of one percent. That is still wider than the two tenths pencil test. So the tighter step still clears this EXAMPLE's fee sketch. The slice is one thousand quote units. One thousand divided by twenty gaps is fifty quote units per gap. Same coin as Core. One inventory line. The overlap does not get a second tag. Opportunity is drawn so it does not share a price. Core ends at forty eight thousand. One Core step is four hundred, so the Opportunity sketch starts at forty eight thousand four hundred. And runs to fifty two thousand four hundred. The width is four thousand. The gap count is ten. The step is four hundred, the same width as Core's step, on purpose. You are not making Opportunity tighter. You are parking a band nearby. The slice of five hundred stays unassigned. Transfer zero. If you later fund it, that is a new pass, after a new regime call. And this lesson does not take that pass. Say the three steps back. Core step four hundred. Scalp step two hundred. Opportunity step four hundred, unfunded. Say the three slices. Two thousand, one thousand, and five hundred sitting still. Say the two figures you will track later. And say that both are blank today. Closed result blank. Drawdown blank. Blank is not zero. When a page eventually shows a number, it lands on one row, in one of those two columns. And it stays marked as a reading, not as a promise. Practice the subtraction once, still as an EXAMPLE. So the columns are not only names. Suppose a later reading showed Core inventory valued at one thousand six hundred quote units against the two thousand slice. The difference is four hundred. You would write four hundred in the Core drawdown cell only. Scalp would not inherit it. Opportunity would not soften it. The closed result cell would stay blank unless you had also read a closed figure. One reading, one cell. That is the whole tracking habit.",
+      "visual": {
+        "type": "chart",
+        "title": "Range Channel",
+        "badge": "EXAMPLE",
+        "points": [
+          78,
+          86,
+          74,
+          90,
+          76,
+          88,
+          80,
+          92,
+          75,
+          85,
+          79,
+          87,
+          77,
+          84,
+          80
+        ]
+      }
+    },
+    {
+      "id": "ch-bybit",
+      "role": "chapter",
+      "kind": "walkthrough",
+      "exchange": "Bybit",
+      "title": "Bybit Build",
+      "narration": "Open Bybit for a click by click reading of all three layers. Your paper row is filled, the add works, and the regime word is written. You may type into a preview only if you can clear the card afterward without creating anything. If you are not sure you can clear it, point and do not type. This lesson would rather you point. No key, no seed phrase, and no transfer. Start at the account menu. And open the sub account control if it is there. Read the create flow far enough to see the name field. For Core you would name the bucket Core. For Scalp, Scalp. For Opportunity, Opportunity. Do not confirm a new sub account in this lesson. Write whether the control exists. If it does not, the bot name on the grid card will carry the layer name. And you will write that the bucket is a name, not a separate account. Open Trading Bot, then Spot Grid, then manual. You will walk Core first. Click the lower price field. And say forty thousand, from the EXAMPLE. Click the upper price field and say forty eight thousand. Click the grid count and say twenty. Click the spacing mode and choose arithmetic if you are only practicing the motion, then set it back if the page remembers a draft. Arithmetic matches the pencil, because the step stays four hundred the whole way up. Click the investment field and say two thousand quote units. Look for a per grid hint. Compare it with one hundred quote units per gap. Write what the page actually shows. Then find the create control and do not press it. Clear the card or go back. Walk Scalp as a second pass on the same manual card, or on the Scalp bucket if you were only looking at names. Lower price forty two thousand. Upper price forty six thousand. Grid count twenty. Arithmetic again. Investment one thousand. The step you are checking is two hundred. The per gap pencil figure is fifty. Read the page, write its figure, and clear the card. Still no create press. Say out loud that this is the same Bitcoin inventory line, not a second coin. Walk Opportunity last, because it is the one you must be willing to erase. Lower price forty eight thousand four hundred. Upper price fifty two thousand four hundred. Grid count ten. Arithmetic. Investment would be the five hundred slice only on a later pass. Today you say zero transfer. So leave the investment field empty or clear it if you touched it. Confirm the band does not reuse forty eight thousand as a shared line. Core already ended there. Then clear the whole card. If a draft tries to save itself, discard the draft. The notebook holds the sketch. Bybit does not. End on the tracking columns. Closed result blank. Drawdown blank. You did not open a position. So there is nothing to copy. What you keep is that the three passes stayed separate in your notes. Use the blanks, not a score. Close Bybit and keep the field map. Pionex uses different labels for the same cells.",
+      "visual": {
+        "type": "steps",
+        "title": "Bybit Build",
+        "steps": [
+          "Read the sub account name field",
+          "Open Trading Bot, then Spot Grid",
+          "Walk Core, then clear the card",
+          "Walk Scalp, then clear the card",
+          "Walk Opportunity, then discard it",
+          "Leave both tracking columns blank"
+        ]
+      }
+    },
+    {
+      "id": "ch-pionex",
+      "role": "chapter",
+      "kind": "walkthrough",
+      "exchange": "Pionex",
+      "title": "Pionex Build",
+      "narration": "Open Pionex and repeat the three passes. The EXAMPLE numbers do not change. The labels do. You are building the map, not a second plan. Point if you cannot safely clear a typed card. No create press, no key, no seed phrase, and no transfer. Check the account menu for a sub account control before you open a bot. If you see one, read the name field. And stop before you confirm. Core, Scalp, and Opportunity would be the three names, one per bucket, on a day when you are actually allowed to create them. Today you are not. If you do not see a sub account control, say so, and plan to put the layer name in the bot name field. Write that limitation on the row. A later closed result is harder to isolate when the buckets share a balance. You want to know that before you ever fund a card. Open Trade, then Bot, then Spot Grid, then manual. Pass one is Core. Click Lower Price and say forty thousand. Click Upper Price and say forty eight thousand. Click Grids and say twenty. Select arithmetic, the same mode you used on Bybit. So the step stays four hundred. Click the investment amount and say two thousand quote units. Read any per grid figure and compare it with one hundred. Write the page's number if it differs. Find the control that would create the bot and leave it alone. Clear the card. Pass two is Scalp. Lower Price forty two thousand. Upper Price forty six thousand. Grids twenty. Arithmetic. Investment amount one thousand. The step is two hundred. And the pencil per gap is fifty. This pass is still Bitcoin, still one inventory line, still inside the Core band. Clear the card. If the page offers to copy the last bot, decline the copy. A copy would blend the slices you just worked to keep apart. Pass three is Opportunity, and it ends in the trash of the preview, not in a bot list. Lower Price forty eight thousand four hundred. Upper Price fifty two thousand four hundred. Grids ten. Arithmetic. The step is four hundred. The investment amount stays empty because the transfer is zero. Say that five hundred quote units exist on the paper cap. And do not exist on this card. Clear every field. Discard a draft if one appears. Now say the label map once, from Bybit to Pionex. Lower price and Lower Price. Upper price and Upper Price. Grid count and Grids. Investment and investment amount. Arithmetic on both. The stop sentence still lives on the paper row if neither page offered a field you trust. A missing stop box does not delete the sentence you wrote in the welcome. Close Pionex and finish the tracking header. Three rows, two blank columns each. Closed result blank. Drawdown blank. When you someday copy a figure, you will name the column before you name the number. And you will keep the EXAMPLE habit of marking a sketch as a sketch. This lesson ends with empty columns on purpose. Empty means you did not blend a story. It does not mean the method has a result to show you.",
+      "visual": {
+        "type": "steps",
+        "title": "Pionex Build",
+        "steps": [
+          "Read sub account or bot name",
+          "Open Trade, Bot, then Spot Grid",
+          "Walk Core and compare per grid",
+          "Walk Scalp and decline any copy",
+          "Walk Opportunity and clear every field",
+          "Leave both tracking columns blank"
+        ]
+      }
+    },
+    {
+      "id": "ch-pitfalls",
+      "role": "chapter",
+      "kind": "pitfalls",
+      "title": "Common Misses",
+      "narration": "The first miss is one bucket for three names. You can recite Core, Scalp, and Opportunity, and the venue still shows one bot. The check is the bucket column. Three names, three buckets, or three bot names if that is all the page allows. And a written note when the weaker option is the one you have. One login balance for three jobs will blend the closed result and the drawdown. You will not audit what you cannot separate. The second miss is treating blank as zero. Blank means you have not read the page. Zero means you read a zero and wrote it. The check is the word in the cell. If you put zero in the drawdown column before any reading, you have invented a calm number. Later you will not know whether the calm was real. The third miss is a shared price between Core and Opportunity. In the EXAMPLE, Core ends at forty eight thousand. And Opportunity starts at forty eight thousand four hundred. The check is one step of air between them. If both rows own the same price, both can try to hold inventory there. And you are back to two tags on one pile. The fourth miss is a Scalp step that fails the pencil fee test. Tighter is the point of Scalp. And tighter than the fee sketch is a row that pays the fee to go nowhere. The check is the comparison you can say. The step has to be wider than the pencil test. And the pencil test is not your live tier. Read the live tier before any real card. This lesson's two tenths of one percent is only the classroom test in the EXAMPLE. The fifth miss is typing the EXAMPLE into a live investment field. And then pressing create because the card looked finished. The numbers are a teaching sketch. The check is the last click you did not take. Clear the card. If a draft remains, discard it. The notebook is the record. The sixth miss is changing the gap count. And the slice in one pass. You will not know which edit moved the per gap figure. The check is the order you already used. Recompute the step, compare the fee sketch, then look at the slice. One cell, then the next. The seventh miss is funding Opportunity inside this lesson. Because the fields were easy. Easy fields are not a regime call. The transfer stays zero. The check is the empty investment box on the third pass, on both Bybit and Pionex. If you filled it, clear it before you call the lesson done.",
+      "visual": {
+        "type": "columns",
+        "left_title": "Check First",
+        "right_title": "Common Miss",
+        "left": [
+          "Three names, three buckets",
+          "Blank is not written as zero",
+          "One step of air between bands",
+          "The last click is not create"
+        ],
+        "right": [
+          "One balance for three jobs",
+          "A calm zero you invented",
+          "Two rows on one price",
+          "A finished card that got sent"
+        ]
+      }
+    },
+    {
+      "id": "ch-recap",
+      "role": "chapter",
+      "kind": "mini_recap",
+      "title": "Mini Recap",
+      "narration": "Say the build back from the header. Three rows, seven columns, and the last two columns blank on purpose. Core is the wide band. In the EXAMPLE that is forty thousand to forty eight thousand, twenty gaps, step four hundred, slice two thousand. Scalp sits inside, forty two thousand to forty six thousand, twenty gaps, step two hundred, slice one thousand, same inventory line. Opportunity sits one step above Core, unfunded, five hundred still on the cap. And not on a card. The add is three thousand five hundred. In this EXAMPLE the pencil fee test is two tenths of one percent. And both funded steps were wider than that test in the sketch. Your live fee is still unread. So the sketch is not permission. Bybit and Pionex each got three passes. You matched lower, upper, gaps, arithmetic, and investment, and you cleared every card. Sub account if the page has it. Bot name if it does not. Closed result and drawdown stay unblended. Blank is not zero. Cover the header and rebuild the Core row from memory. Say the band, the gap count, the step, and the slice. Then say the click you refused on Bybit. And the same refusal on Pionex. Uncover and check the EXAMPLE, including the four hundred drawdown drill that belonged only on the Core row. If the refusal is fuzzy, the build is not done. A card you almost sent is the miss.",
+      "visual": {
+        "type": "checklist",
+        "title": "Mini Recap",
+        "items": [
+          "Core, Scalp, and Opportunity have rows",
+          "The slices add to the cap",
+          "The fee sketch was only a pencil test",
+          "Bybit cards were cleared",
+          "Pionex cards were cleared",
+          "Tracking columns are still blank"
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "role": "recap_checklist",
+      "title": "Recap Checklist",
+      "narration": "Point at the checklist and read it cold. The regime word allowed a draft, or you only practiced the map. Each layer has a band, a step, and a slice. The slices add to the cap. The EXAMPLE is stamped as an EXAMPLE. Bybit was three passes and no create press. Pionex was three passes and no create press. Closed result and drawdown are separate columns. And both are still blank. Say blank out loud so you do not quietly write zero. The four hundred in the tracking drill was an EXAMPLE of a later reading. And it was not a figure you copied from a venue today.",
+      "items": [
+        "The regime word is on the header",
+        "Each layer has a band, a step, and a slice",
+        "The slices add back to the cap",
+        "The numbers are marked EXAMPLE",
+        "Bybit had no create press",
+        "Pionex had no create press"
+      ],
+      "visual": {
+        "type": "checklist",
+        "title": "Recap Checklist"
+      }
+    },
+    {
+      "id": "outro",
+      "role": "outro",
+      "title": "Lesson Close",
+      "narration": "That is the close of the layer build. You can draw the stack, map it on Bybit. And map it on Pionex, without sending an order. The next work in the stack is to keep this header when the path gets wider. And to change one cell at a time. Leave the blanks blank until a real reading exists. When a reading does exist, it lands on one row, in one column, on one venue at a time. Educational content only, not financial advice. Before you close the notebook, rebuild the Core step out loud. And name the click you refused. Do that once for Bybit and once for Pionex. Blank columns stay blank. A zero you did not read does not belong in the cell.",
+      "visual": {
+        "type": "title",
+        "kicker": "NEXT",
+        "title": "Header Stays",
+        "subtitle": "One cell at a time when the path gets wider."
+      }
+    }
+  ]
+}
