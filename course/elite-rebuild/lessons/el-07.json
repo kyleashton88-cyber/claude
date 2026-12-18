@@ -107,12 +107,13 @@
         "type": "steps",
         "title": "Bybit Read",
         "steps": [
-          "Pair, direction, lower, upper",
-          "Grid count and step type",
-          "Multiple from the paper gap",
-          "Isolated, quote assigned, pauses",
-          "Write funding, maker, and taker",
-          "Stop before the confirm control"
+          "The pair at the top of the page",
+          "Direction: neutral, long, or short",
+          "Lower price of the written range",
+          "Upper price of the written range",
+          "Grid count you already chose",
+          "Arithmetic or geometric step",
+          "Leverage field from the paper gap"
         ]
       }
     },
