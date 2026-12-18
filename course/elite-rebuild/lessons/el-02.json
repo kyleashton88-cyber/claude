@@ -1,0 +1,216 @@
+{
+  "id": "el-02",
+  "title": "Regime Playbook",
+  "series": "Grid Bot Elite",
+  "voice": {
+    "engine": "piper",
+    "voice": "lessac",
+    "mood": "calm-teacher",
+    "wpm": 148
+  },
+  "disclaimer": "Educational content only, not financial advice.",
+  "sections": [
+    {
+      "id": "cold-open",
+      "role": "cold_open",
+      "title": "One Bot",
+      "narration": "Last lesson you named Core, Scalp, and Opportunity, and you left Bybit and Pionex untouched. A named stack can still be the wrong stack for the path in front of it. One bot only knows its own band. It cannot tell you the portfolio is already full. And it cannot tell you the path has stopped weaving. Elite separates itself on that page, before any new preview is opened. The welcome checklist is still in force. If the slices do not add up to the cap, or the stop sentence is missing, you do not use a regime word to skip backward. You fix the row, and only then do you classify the path. A clever label on a blank row is still a blank row.",
+      "visual": {
+        "type": "title",
+        "kicker": "COLD OPEN",
+        "title": "One Bot",
+        "subtitle": "A named stack can still be the wrong stack for the path."
+      }
+    },
+    {
+      "id": "branded-intro",
+      "role": "branded_intro",
+      "title": "Elite Intro",
+      "narration": "This is Grid Bot Elite, lesson two. The welcome gave you a paper row. This lesson gives that row a regime call. And it gives the portfolio a page of its own. The pictures are still drawings. You will learn three names for a path. And the exact layer response for each name. Nothing here is a forecast, and nothing here is an order. You will also see why two coins that fall in the same window belong on one portfolio page, even when they live in two bots. The page is the separation. The logos are not.",
+      "visual": {
+        "type": "title",
+        "kicker": "LESSON TWO",
+        "title": "Regime Playbook",
+        "subtitle": "Three names for a path. One response that turns a layer off."
+      }
+    },
+    {
+      "id": "goals",
+      "role": "learning_goals",
+      "title": "Learning Goals",
+      "narration": "By the end you can do five things with the same paper row. You can say how a portfolio differs from a set of isolated bots. You can treat risk as a page you maintain, not as a feeling during the move. You can classify a path as ranging, trending, or high volatility, using rules you can repeat. You can say what Core, Scalp, and Opportunity are allowed to do in each regime. You can walk a rounded EXAMPLE of the June 2022 decline. And mark which rules would have fired. Cover the goals and say them once before you move on. If the stricter response will not come out in your own words, stay on the rules section. The crash sketch will not make a fuzzy rule precise. It only gives the rule a path to bite on.",
+      "goals": [
+        "Separate a portfolio page from isolated bots",
+        "Treat risk as columns you maintain",
+        "Classify range, trend, and high volatility",
+        "Apply the layer rule for each regime",
+        "Read the June 2022 EXAMPLE sketch"
+      ],
+      "visual": {
+        "type": "checklist",
+        "title": "Learning Goals"
+      }
+    },
+    {
+      "id": "ch-howto",
+      "role": "chapter",
+      "kind": "how_to",
+      "title": "Regime Rules",
+      "narration": "Start with the difference that actually changes a decision. An isolated bot knows its pair, its top, its bottom, and its quote slice. That is all it knows. A portfolio is a page that lists every bot you intend to keep, plus the slice you refused to assign. If a bot is running. And it has no row, it is not in the portfolio. It is a stray. The check is blunt. Count the live bots, then count the rows. The numbers match, or the page is behind. Risk sits on that page as infrastructure. You do not invent a new risk story when the chart turns red. The page already has a column for the regime call, a column for the quote slice, a column for the sum of slices. And the stop sentence copied from the welcome. The sum cannot exceed the cap you wrote in lesson one. In the welcome EXAMPLE the cap was ten thousand quote units. That number is still a sketch. It is not a size for your account. The infrastructure is the add, not the size. If a new idea needs quote, you lower another row first. You do not raise the cap because two charts moved together. Now the regime rules. You write them before you look at a venue. And you apply them to closes you have already marked. Three names, and only three. Ranging means the last twenty closes all sit inside the written top and the written bottom. Not nineteen. Twenty. One close outside, and the path is not ranging, even if it looks calm on a glance. Trending means two closes in a row finish outside the same side of the band. And the next close does not come back inside. One poke outside is not the trend rule. Two closes, then a failure to return, is the rule. You use this so a single wick cannot finish the idea by itself. And so a real leave cannot hide inside the word range. High volatility means the high minus the low, across the last five sessions, is wider than the written band. The band is your width. If the recent path is wider than the band you drew, the path is no longer the weave you planned. You do not need a news headline to say this. The width is the test. When two names fit, you keep both names. And you follow the stricter layer response. The stricter response is the one that turns a layer off. High volatility is stricter than ranging. A trend that is also wide keeps both names. You do not average them into a softer rule. Here is the response, and it is the same on Bybit. And on Pionex because it is a paper rule, not a button. If the path is ranging, and only ranging, Core stays. Scalp may be drafted inside Core, still with one inventory line. Opportunity stays off, and its transfer stays at zero. A range is not a reason to fund a third band. If the path is trending, Core does not gain new rungs toward the leave. The stop sentence is now true. A close outside the band finishes the idea on paper. Scalp turns off, because a tight band inside a leave gets crossed. Opportunity may remain a sketch. It is not funded on the way out. If the path is high volatility, Core may stay only if you widen the step. And cut the gap count so the quote on each rung does not rise. Scalp turns off. Tight spacing in a wide path fills faster than the plan you wrote. Opportunity turns off. You do not open a new band to feel active while the path is wider than the band you already could not hold. Say the stricter pair once. Trend plus high volatility means Scalp off, Opportunity off, and Core finished by the stop, not widened. Widening is for a wide path that has not yet printed the two outside closes. Once the stop sentence is true, you do not negotiate a wider Core in the same pass. One response at a time. That is the same one cell rule from the welcome. Write the call on the row before you open either venue. The word ranging, trending, or high volatility goes in the regime column. And the layer response goes beside it in one line. Then, and only then, you may open the chart on Bybit. And the chart on Pionex to see whether your marked closes match the screen. The screen does not get to rename the rule. If your count of closes was wrong, you correct the count. You do not soften the rule to match a hope.",
+      "visual": {
+        "type": "steps",
+        "title": "Regime Rules",
+        "steps": [
+          "Match every bot to a row",
+          "Keep the quote sum under the cap",
+          "Test twenty closes for a range",
+          "Test two outside closes for a trend",
+          "Test width for high volatility",
+          "Write the stricter layer response"
+        ]
+      }
+    },
+    {
+      "id": "ch-example",
+      "role": "chapter",
+      "kind": "worked_example",
+      "title": "Crash Sketch",
+      "narration": "This chart is an EXAMPLE. The teal line falls, bounces a little, and stays low. It is a teaching sketch of the June 2022 decline, rounded so you can do the arithmetic by hand. It is not a data feed. And it is not a claim about what any account did. In this EXAMPLE, Bitcoin starts the sketch near thirty thousand dollars. And prints a low near eighteen thousand dollars. The difference is twelve thousand dollars. In this EXAMPLE, twelve thousand divided by thirty thousand is two fifths, which is forty percent of the starting sketch. Ethereum, in the same EXAMPLE, starts near one thousand eight hundred dollars. And prints a low near nine hundred dollars. The difference is nine hundred dollars. Nine hundred divided by one thousand eight hundred is one half. Both coins fell hard in the same window. Write that beside the portfolio page. Two pairs were not two unrelated risks. Now put a Core band on the Bitcoin sketch, as if it had been written before the month. In this EXAMPLE the band is twenty eight thousand dollars to thirty two thousand dollars. The width is four thousand dollars. A low near eighteen thousand dollars is ten thousand dollars below the bottom. That is not a wick inside the band. That is a leave. Apply the rules in order. Ranging requires twenty closes inside the band. This path does not have them. Trending requires two closes outside the same side, with the next close staying out. A path that travels from the band down to eighteen thousand dollars has printed that leave many times over. Mark trending. High volatility requires the five session range to be wider than the band. A move of many thousands of dollars is wider than a four thousand dollar band. Mark high volatility as well. Both names are on the page. So you take the stricter response. Scalp is off. Opportunity is off, and it is not funded on the way down. Core is finished by the stop sentence. Because the close is outside the band. You do not add rungs toward the leave. And you do not widen Core in the same pass. Widening was the high volatility response only while the stop was still false. The stop is true in this sketch. What you write in the drawdown column is a method, not a result you earned. If the Core row had a quote slice assigned at the start of the sketch, you write the value the page would show at the low next to that slice, and you subtract. The difference belongs on the Core row only. You do not blend it into Scalp. And you do not hide it inside a second coin that fell at the same time. Ethereum gets its own row and its own difference. The portfolio page shows both. That is the crash lesson. The finish line had to exist before June 2022, or it was only a sentence you wished you had written during the drop. Say the limits of the sketch before you leave it. The dollars are rounded. The month is named so you can place the story. The rules are the point. A grid drawn for a weave does not become a weave. Because you want the month to chop. When the closes leave, the row changes on paper first.",
+      "visual": {
+        "type": "chart",
+        "title": "Crash Sketch",
+        "badge": "EXAMPLE",
+        "points": [
+          100,
+          98,
+          101,
+          96,
+          90,
+          82,
+          70,
+          58,
+          51,
+          55,
+          49,
+          53,
+          50,
+          48,
+          52
+        ]
+      }
+    },
+    {
+      "id": "ch-bybit",
+      "role": "chapter",
+      "kind": "walkthrough",
+      "exchange": "Bybit",
+      "title": "Bybit Regime",
+      "narration": "Open Bybit as a reader again. The regime call is already written, or you are not ready for this pass. You will use the chart to check your close count, then you will look at Spot Grid only to see which fields you would refuse to touch. You will not create a bot. And you will not add quote. Open the chart for the pair on your paper row. If you are following the EXAMPLE, the pair name is Bitcoin. And the numbers stay on the notebook. Zoom until you can mark closes, not just a pretty shape. Count the last twenty closes against the written top and bottom. Say ranging only if all twenty sit inside. If you lose count, start again. A guessed twenty is how a trend gets mislabeled as a weave. Then check the trend rule. Find whether two closes in a row finished outside the same side. And whether the next close came back. Use the candle closes, not the wicks, unless your written rule says otherwise. This lesson's rule is the close. Write trending or not trending on the row. Then check the last five sessions. If the high minus the low is wider than your band, write high volatility as well. Bybit did not make that judgment. Your pencil did. The chart only supplied the marks. Now open Trading Bot, then Spot Grid, then the manual card, and do not type. If your call is ranging only, the fields you would care about are still lower price, upper price, and grid count, matching the welcome map. You still do not press create in this lesson. You only confirm that a ranging call would leave Core in place. And would allow a Scalp draft inside the band. If your call is trending, point at the grid count. And say you would not add rungs toward the leave. Point at the investment field. And say you would not add quote. Then leave. The stop sentence is a paper event. This lesson does not click a close for you. Because a course video cannot see your position, and it must not pretend to. If your call is high volatility without the trend stop already being true, point at the grid count. And say the response is a wider step and a smaller count, with the quote per rung held flat or cut. You would calculate that on paper, then come back. You would not drag the count upward. Because the chart looks busy. If both trending and high volatility are written, as in the June 2022 EXAMPLE, you do not open a wider card at all. You close the preview. Say the stricter line once. Scalp off. Opportunity off. Core finished on paper by the outside close. Then leave Bybit. The Pionex chart is a second reading of the same rules, not a second opinion that can overrule them.",
+      "visual": {
+        "type": "steps",
+        "title": "Bybit Regime",
+        "steps": [
+          "Open the chart and mark closes",
+          "Count twenty closes against the band",
+          "Mark trend from closes, not wicks",
+          "Compare five sessions with the width",
+          "Open Spot Grid and do not type",
+          "Leave without a create press"
+        ]
+      }
+    },
+    {
+      "id": "ch-pionex",
+      "role": "chapter",
+      "kind": "walkthrough",
+      "exchange": "Pionex",
+      "title": "Pionex Regime",
+      "narration": "Open Pionex with the same row in front of you. The regime words do not change because the logo changed. If Bybit and Pionex show a different last price, you do not average the rules. You mark closes on each chart. And if the counts disagree, you write the disagreement and you keep the stricter call. A stricter call is still the one that turns a layer off. Open the chart first. Count twenty closes against the same top. And bottom you used on Bybit. Say the three tests out loud. Are all twenty inside. Did two closes finish outside the same side and stay out. Is the five session high minus low wider than the band. Write the words beside the Pionex column on the portfolio page. The page now has two readings and one decision. The decision is the stricter of the two readings. Then open Trade, then Bot, then Spot Grid, on the manual card. Do not type the EXAMPLE prices. Use the card as a field map while you refuse the wrong edits. If the call is ranging only, point at Lower Price, Upper Price, and Grids. Core would stay. A Scalp draft would be a later card, inside the band, still one inventory line. Opportunity would not be opened. Leave without creating. If the call is trending, point at Grids and say you are not adding gaps toward the leave. Point at the investment amount. And say you are not adding quote. The stop is already a written sentence. You do not need a new toggle to make the sentence true. If the call is high volatility. And the stop is still false, the paper work happens before the card. Divide the same width by fewer gaps, so the step gets wider. And cut the quote per rung so it does not rise. Then, on a later pass, you would read those new paper numbers against the fields. This lesson stops at the reading. You can say the field names. You do not submit them. If the call matches the June 2022 EXAMPLE, both trending and high volatility, close the card. Say Scalp off, Opportunity off, and Core finished by the outside close. Do not build a bargain band under the low. A new band below eighteen thousand dollars would be a new idea. And a new idea needs a new row, a new cap check, and a calm classification of its own. It does not get born inside a crash lesson. Before you leave, read the portfolio sum. Every slice, including the zeros, still has to add to the cap. A crash sketch is not permission to raise the cap. Close Pionex. Both venues were reading passes. The rules did the work, and the buttons did not.",
+      "visual": {
+        "type": "steps",
+        "title": "Pionex Regime",
+        "steps": [
+          "Open the chart and recount closes",
+          "Keep the stricter of the two readings",
+          "Open Trade, Bot, then Spot Grid",
+          "Point at Grids and refuse a bad edit",
+          "Do not fund a band under the low",
+          "Leave without a create press"
+        ]
+      }
+    },
+    {
+      "id": "ch-pitfalls",
+      "role": "chapter",
+      "kind": "pitfalls",
+      "title": "Common Misses",
+      "narration": "The first miss is calling a leave a range. Because most of the old closes were inside. The rule is the last twenty. And it is all of them. One close outside ends the word ranging. The check is to recount. If you argue with the count, you are defending a label, not reading a path. The second miss is letting a wick finish the idea. This stack uses closes. A wick through the bottom is a mark you can note. And it is not yet the trend rule. The check is two closes outside the same side, then a next close that does not return. If you finish the idea on a wick, you will finish it on noise. If you ignore two closes, you do not have a stop. The third miss is leaving Scalp on during a trend or a wide path. Scalp is a tight drawing. It is allowed when the path is ranging only. The check is a single line on the row: Scalp off, written as soon as the stricter name appears. A tight bot that keeps running through a leave is the welcome miss again. Two drawings, one pile, and no finish line. The fourth miss is funding Opportunity because price is moving. Movement feels like a reason. It is not one of the three rules. Opportunity stays at zero transfer unless you are in a range. And you have deliberately written a new band that does not steal the inventory line. In a trend, even the sketch stays unfunded. The check is the transfer column. Zero means zero. The fifth miss is widening Core after the stop is already true. Widening is a high volatility response for a path that is still officially inside the idea. Once two outside closes have finished the idea, a wider band is a new idea wearing the old name. The check is the order. Stop first. A new row only later, after the cap still adds up. The sixth miss is calling isolated bots a portfolio. Five bots with five logins are still five strangers if the sum of slices is not on one page. The June 2022 EXAMPLE is the picture. Bitcoin and Ethereum fell together. The check is one page, one sum, and a regime word on every row. If the sum is missing, you do not have infrastructure. You have a folder of screenshots. The seventh miss is changing the rule on the venue page. A suggested band, a highlighted button, or a busy chart is not a fourth regime. The check is to close the preview. And read the pencil line. If the pencil line and the screen disagree, fix the count. Do not edit the rule so the create button feels reasonable.",
+      "visual": {
+        "type": "columns",
+        "left_title": "Check First",
+        "right_title": "Common Miss",
+        "left": [
+          "All twenty closes sit inside",
+          "Two closes, not a wick",
+          "Scalp off when the path leaves",
+          "One page holds the sum"
+        ],
+        "right": [
+          "A leave renamed as a range",
+          "A wick treated as the stop",
+          "A tight band left running",
+          "Bots with no shared sum"
+        ]
+      }
+    },
+    {
+      "id": "ch-recap",
+      "role": "chapter",
+      "kind": "mini_recap",
+      "title": "Mini Recap",
+      "narration": "Say the playbook back in six lines. A portfolio is a page. And a bot with no row is a stray. Risk is the cap, the sum, the regime column, and the stop, written before the move. Ranging means twenty closes inside. Trending means two outside closes that do not return. High volatility means the recent range is wider than your band. When names stack up, you follow the response that turns a layer off. Ranging keeps Core, allows a Scalp draft. And leaves Opportunity at zero. Trending finishes Core on paper, turns Scalp off, and does not fund Opportunity. High volatility widens the step and cuts the count only while the stop is still false. And it turns Scalp and Opportunity off. Trend plus a wide path does not get a new wider Core in the same pass. The June 2022 EXAMPLE was a leave, rounded on purpose. The sketch was trending and high volatility. Scalp off, Opportunity off, Core finished by the outside close. Both coins belonged on the portfolio page. Bybit and Pionex were reading passes. And neither one received a create press. Cover the page and answer four prompts. What does ranging require? What does trending require? What does high volatility require? Which response do you follow when two names fit? The answers are twenty closes inside, two outside closes that stay out, a five session range wider than the band. And the response that turns a layer off. Write the three responses on a card you can cover. Ranging keeps Core, may draft Scalp, and leaves Opportunity at zero. Trending finishes Core on paper, turns Scalp off, and does not fund Opportunity. High volatility widens and cuts only while the stop is false. And it turns the other two layers off. If you still need the card in front of you after two tries, stay on this lesson. The next build assumes the card is in your mouth. Uncover and match the words, not the mood you had while the chart was falling.",
+      "visual": {
+        "type": "checklist",
+        "title": "Mini Recap",
+        "items": [
+          "A bot with no row is a stray",
+          "Three regime tests, written down",
+          "The stricter response turns a layer off",
+          "The crash sketch stays an EXAMPLE",
+          "Bybit was a reading pass",
+          "Pionex was a reading pass"
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "role": "recap_checklist",
+      "title": "Recap Checklist",
+      "narration": "Read the checklist and point at the row. The portfolio page matches the bots you mean to keep. The regime word is one of the three names, or a stricter pair of them. The layer response is written beside that word. The June 2022 EXAMPLE stayed marked as an EXAMPLE. Bybit was read and left. Pionex was read and left. The cap was not raised to make room for a feeling. If you cannot point at the stricter line without reading it, read it twice and then point. The checklist is done only when the point comes first.",
+      "items": [
+        "Every intended bot has a row",
+        "The regime word is written",
+        "The layer response matches that word",
+        "The June sketch is marked EXAMPLE",
+        "Bybit was read and left",
+        "Pionex was read and left"
+      ],
+      "visual": {
+        "type": "checklist",
+        "title": "Recap Checklist"
+      }
+    },
+    {
+      "id": "outro",
+      "role": "outro",
+      "title": "Lesson Close",
+      "narration": "That is the close of the regime lesson. You can name the path. And you can say which layers are allowed to stay. The next lesson builds the three layers on paper with field maps, then walks the same build on Bybit. And on Pionex, still without a create press. Bring the regime word with the row. If the word is a pair, bring the stricter response in the same line. So the next lesson does not rebuild a layer the rule already turned off. Educational content only, not financial advice. Before you close the notebook, say the stricter response without looking. Then name Bybit and Pionex as reading passes. If the response will not come out, stay with the three tests.",
+      "visual": {
+        "type": "title",
+        "kicker": "NEXT",
+        "title": "Layers Next",
+        "subtitle": "Bring the regime word. The build stays on paper."
+      }
+    }
+  ]
+}
