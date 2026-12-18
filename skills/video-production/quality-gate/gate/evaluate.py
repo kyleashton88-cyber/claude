@@ -68,6 +68,58 @@ def _palette_problems(path: Path) -> str:
     return ""
 
 
+def _elite_palette_problems(path: Path) -> str:
+    """Elite navy #050A12, teal #14E0C8, white #FFFFFF, and muted #A0C4BE.
+
+    Blueprint cyan, where blue leads green, fails. Amber, red, and magenta fail.
+    A small antialias fringe and 4:2:0 chroma shift stay under the pixel budget.
+    """
+    import numpy as np
+    from PIL import Image
+
+    frame = np.asarray(Image.open(path).convert("RGB")).astype(np.int16)
+    red = frame[:, :, 0]
+    green = frame[:, :, 1]
+    blue = frame[:, :, 2]
+    peak = np.maximum(np.maximum(red, green), blue)
+    floor = np.minimum(np.minimum(red, green), blue)
+    sat = peak - floor
+    # Cyan / off-blue. Elite teal keeps green level with blue, or slightly ahead.
+    cyan = (sat > 70) & (blue > green + 28) & (blue > 120) & (red < 140)
+    warm = (sat > 70) & (red > green + 24) & (red > 110) & (blue + 10 < red)
+    magenta = (sat > 70) & (red > 90) & (blue > 90) & (green + 36 < np.minimum(red, blue))
+    lime = (sat > 80) & (green > blue + 48) & (green > 150) & (red < 100)
+    count = int(cyan.sum() + warm.sum() + magenta.sum() + lime.sum())
+    if count > 800:
+        return (
+            f"{count} pixels outside Elite navy #050A12, teal #14E0C8, "
+            "white #FFFFFF and muted #A0C4BE"
+        )
+    return ""
+
+
+def palette_problems(path: Path, profile_name: str) -> str:
+    """Palette check for profiles that have one. Other profiles are not scored here."""
+    if profile_name == "elite-25":
+        return _elite_palette_problems(path)
+    if profile_name == "blueprint":
+        return _palette_problems(path)
+    return ""
+
+
+def elite_teal_pixels(path: Path) -> int:
+    """Pixels near Elite teal #14E0C8. Used to confirm the accent is actually on the frame."""
+    import numpy as np
+    from PIL import Image
+
+    frame = np.asarray(Image.open(path).convert("RGB")).astype(np.int16)
+    red = frame[:, :, 0]
+    green = frame[:, :, 1]
+    blue = frame[:, :, 2]
+    near = (np.abs(red - 0x14) < 60) & (green > 140) & (blue > 110) & (np.abs(green - blue) < 55) & (red < 90)
+    return int(near.sum())
+
+
 def _length_window(profile: Profile) -> str:
     if profile.max_seconds is None:
         return f"{profile.min_seconds:.0f}s minimum, no upper limit"
@@ -303,7 +355,7 @@ def evaluate(
 
     ocr_text = ""
     margin_problems: list[str] = []
-    palette_problems: list[str] = []
+    palette_hits: list[str] = []
     gap_problems: list[str] = []
     ocr_error = None
     if tesseract_path() is None:
@@ -334,10 +386,10 @@ def evaluate(
                 hits = margin_hits(boxes, width, height, profile) if width and height else []
                 if hits:
                     margin_problems.append(f"at {second:.1f}s: " + ", ".join(hits[:6]))
-                if profile.name == "blueprint":
-                    colour = _palette_problems(png)
+                if profile.name in {"blueprint", "elite-25"}:
+                    colour = palette_problems(png, profile.name)
                     if colour:
-                        palette_problems.append(f"at {second:.1f}s: {colour}")
+                        palette_hits.append(f"at {second:.1f}s: {colour}")
 
     if ocr_error:
         checks.append({"id": "text_recognition", "result": "fail", "detail": ocr_error})
@@ -352,7 +404,7 @@ def evaluate(
             }
         )
         blob = "\n".join([caption_text, transcript_text, ocr_text])
-        brands = find_brands(blob)
+        brands = find_brands(blob, allow=profile.allowed_brands)
         if brands:
             checks.append(
                 {
@@ -362,7 +414,14 @@ def evaluate(
                 }
             )
         else:
-            checks.append({"id": "brands", "result": "pass", "detail": "no exchange or banned brand name"})
+            if profile.allowed_brands:
+                brand_detail = (
+                    "no unapproved exchange or banned brand name; this profile allows "
+                    + ", ".join(profile.allowed_brands)
+                )
+            else:
+                brand_detail = "no exchange or banned brand name"
+            checks.append({"id": "brands", "result": "pass", "detail": brand_detail})
         checks.append(
             _check(
                 "safe_margins",
@@ -374,8 +433,16 @@ def evaluate(
             checks.append(
                 _check(
                     "palette",
-                    palette_problems,
+                    palette_hits,
                     ok_detail="sampled frames stay navy, cyan and white",
+                )
+            )
+        elif profile.name == "elite-25":
+            checks.append(
+                _check(
+                    "palette",
+                    palette_hits,
+                    ok_detail="sampled frames stay Elite navy #050A12, teal #14E0C8, white #FFFFFF and muted #A0C4BE",
                 )
             )
 

@@ -50,8 +50,27 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(PROFILES["short"].height, 1920)
 
     def test_known_formats(self):
-        for name in ("blueprint", "elite", "market-check", "explainer", "interview", "short"):
+        for name in ("blueprint", "elite", "elite-25", "market-check", "explainer", "interview", "short"):
             self.assertEqual(get_profile(name).name, name)
+
+    def test_elite_25_window_and_exchange_allowance(self):
+        profile = PROFILES["elite-25"]
+        self.assertEqual(profile.min_seconds, 1440)
+        self.assertEqual(profile.max_seconds, 1560)
+        self.assertEqual(profile.palette, "#14E0C8 on #050A12")
+        self.assertEqual(profile.allowed_brands, ("bybit", "pionex"))
+        self.assertTrue(length_ok(25 * 60, profile))
+        self.assertTrue(length_ok(24 * 60, profile))
+        self.assertTrue(length_ok(26 * 60, profile))
+        self.assertFalse(length_ok(23 * 60 + 59, profile))
+        self.assertFalse(length_ok(26 * 60 + 1, profile))
+        self.assertEqual(get_profile("elite25").name, "elite-25")
+        allowed = profile.allowed_brands
+        self.assertEqual(find_brands("Open Bybit, then Pionex.", allow=allowed), [])
+        self.assertEqual(find_brands("Open Bybit and Binance.", allow=allowed), ["binance"])
+        self.assertEqual(find_brands("Pionex, then OKX.", allow=allowed), ["okx"])
+        self.assertIn("bybit", find_brands("Open Bybit."))
+        self.assertIn("pionex", find_brands("Open Pionex."))
 
 
 class LoudnessTests(unittest.TestCase):
@@ -237,6 +256,36 @@ class TextTests(unittest.TestCase):
         self.assertFalse(has_disclaimer("Watch the orders."))
         self.assertEqual(find_brands("The fill is on Binance today."), ["binance"])
         self.assertEqual(find_brands("A grid drawn as a picture."), [])
+
+    def test_elite_palette_accepts_teal_and_rejects_cyan(self):
+        from PIL import Image, ImageDraw, ImageFont
+
+        from gate.evaluate import elite_teal_pixels, palette_problems
+
+        folder = Path(tempfile.mkdtemp(prefix="qg-elite-"))
+        try:
+            elite = Image.new("RGB", (480, 270), (5, 10, 18))
+            draw = ImageDraw.Draw(elite)
+            draw.line([(40, 200), (440, 80)], fill=(0x14, 0xE0, 0xC8), width=8)
+            draw.rectangle((40, 40, 200, 90), fill=(255, 255, 255))
+            font_path = "/usr/share/fonts/truetype/macos/Inter-Bold.ttf"
+            if Path(font_path).is_file():
+                font = ImageFont.truetype(font_path, 28)
+                draw.text((220, 40), "EXAMPLE", font=font, fill=(0xA0, 0xC4, 0xBE))
+            path = folder / "elite.png"
+            elite.save(path)
+            self.assertEqual(palette_problems(path, "elite-25"), "")
+            self.assertGreater(elite_teal_pixels(path), 500)
+            self.assertTrue(palette_problems(path, "blueprint"))
+
+            cyan = Image.new("RGB", (480, 270), (5, 10, 18))
+            ImageDraw.Draw(cyan).rectangle((20, 20, 460, 250), fill=(0, 212, 255))
+            cyan_path = folder / "cyan.png"
+            cyan.save(cyan_path)
+            self.assertTrue(palette_problems(cyan_path, "elite-25"))
+            self.assertEqual(palette_problems(cyan_path, "blueprint"), "")
+        finally:
+            shutil.rmtree(folder)
 
 
 class PictureTests(unittest.TestCase):

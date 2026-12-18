@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gridbot.local/schemas/elite-lesson-25min.json",
+  "title": "Grid Bot Elite 25-minute lesson",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "series", "voice", "disclaimer", "sections"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^el-[0-9]{2,}$"},
+    "title": {"type": "string", "minLength": 3},
+    "series": {"const": "Grid Bot Elite"},
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["engine", "voice", "mood", "wpm"],
+      "properties": {
+        "engine": {"const": "piper"},
+        "voice": {"const": "lessac"},
+        "mood": {"const": "calm-teacher"},
+        "wpm": {"const": 148}
+      }
+    },
+    "disclaimer": {"const": "Educational content only, not financial advice."},
+    "sections": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 11,
+      "items": {"$ref": "#/$defs/section"}
+    }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "role", "title", "narration"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "role": {
+          "enum": [
+            "cold_open",
+            "branded_intro",
+            "learning_goals",
+            "chapter",
+            "recap_checklist",
+            "outro"
+          ]
+        },
+        "kind": {
+          "enum": ["how_to", "worked_example", "walkthrough", "pitfalls", "mini_recap"]
+        },
+        "title": {"type": "string", "minLength": 3},
+        "narration": {"type": "string", "minLength": 1},
+        "exchange": {"enum": ["Bybit", "Pionex", "bybit", "pionex"]},
+        "goals": {"type": "array", "items": {"type": "string"}, "minItems": 3, "maxItems": 5},
+        "items": {"type": "array", "items": {"type": "string"}, "minItems": 4, "maxItems": 8},
+        "visual": {"$ref": "#/$defs/visual"}
+      }
+    },
+    "visual": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {"enum": ["chart", "steps", "checklist", "columns", "title"]},
+        "title": {"type": "string"},
+        "badge": {"const": "EXAMPLE"},
+        "points": {"type": "array", "items": {"type": "number"}, "minItems": 2},
+        "steps": {"type": "array", "items": {"type": "string"}},
+        "items": {"type": "array", "items": {"type": "string"}},
+        "chips": {"type": "array", "items": {"type": "string"}},
+        "left_title": {"type": "string"},
+        "right_title": {"type": "string"},
+        "left": {"type": "array", "items": {"type": "string"}},
+        "right": {"type": "array", "items": {"type": "string"}},
+        "kicker": {"type": "string"},
+        "subtitle": {"type": "string"}
+      }
+    }
+  }
+}
