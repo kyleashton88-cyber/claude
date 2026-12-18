@@ -1,0 +1,10 @@
+# Rendered media never goes in git. Masters live in /home/claude/out/el-NN.
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.m4a
+*.aac
+__pycache__/
+.env.local

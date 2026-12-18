@@ -23,6 +23,9 @@ Blueprint lessons run from 10 to 15 minutes. The old 6-minute floor and the old 
 | `explainer` | 3–8 min | 1920×1080 | 8 s |
 | `interview` | 8–25 min | 1920×1080 | 12 s |
 | `short` | 5 s to just under 60 s | 1080×1920 | 5 s |
+| `elite-25` | 24–26 min (1440–1560 s) | 1920×1080 | 8 s |
+
+`elite-25` is the Grid Bot Elite advanced lesson. Loudness stays −14 LUFS and −1 dBTP. The palette check allows Elite teal `#14E0C8` on navy `#050A12`, plus white `#FFFFFF` and muted `#A0C4BE`. Bybit and Pionex are allowed exchange names. Every other exchange name still fails.
 
 `python3 cli.py formats` prints the table.
 
@@ -41,9 +44,9 @@ Every check is pass or fail. A missing measurement is a fail.
 | Resolution, fps, codec | Not the profile frame, not 30 fps, not H.264 yuv420p, or not AAC. |
 | Captions | No caption file, a line over 42 characters, more than 2 lines, or faster than 20 characters per second. |
 | Text recognition | `tesseract` is missing or a frame fails to read. Brand and margin checks fail with it. They are not skipped. |
-| Brands | An exchange or banned brand name is in the captions, the transcript, or the picture. |
+| Brands | An exchange or banned brand name is in the captions, the transcript, or the picture. `elite-25` allows Bybit and Pionex only. |
 | Safe margins | A recognised word sits in the outer 5% of a Blueprint frame, or the outer 4% of any other format. |
-| Palette | A Blueprint frame uses a colour other than navy, cyan or white. |
+| Palette | A Blueprint frame uses a colour other than navy, cyan or white. An `elite-25` frame uses a colour other than navy `#050A12`, teal `#14E0C8`, white `#FFFFFF`, or muted `#A0C4BE`. |
 | Disclaimer | Neither the captions, the transcript, nor the picture contains an education line that says not financial advice. |
 
 ## Run

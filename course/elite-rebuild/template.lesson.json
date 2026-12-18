@@ -1,0 +1,159 @@
+{
+  "id": "el-01",
+  "title": "Elite Range",
+  "series": "Grid Bot Elite",
+  "voice": {
+    "engine": "piper",
+    "voice": "lessac",
+    "mood": "calm-teacher",
+    "wpm": 148
+  },
+  "disclaimer": "Educational content only, not financial advice.",
+  "sections": [
+    {
+      "id": "cold-open",
+      "role": "cold_open",
+      "title": "Cold Open",
+      "narration": "A grid is a set of lines you choose before the price moves.",
+      "visual": {
+        "type": "title",
+        "kicker": "COLD OPEN",
+        "subtitle": "The range comes first."
+      }
+    },
+    {
+      "id": "branded-intro",
+      "role": "branded_intro",
+      "title": "Elite Intro",
+      "narration": "This is Grid Bot Elite. The pictures are drawn for the lesson.",
+      "visual": {
+        "type": "title",
+        "kicker": "GRID BOT",
+        "subtitle": "Advanced lesson. Education only."
+      }
+    },
+    {
+      "id": "goals",
+      "role": "learning_goals",
+      "title": "Learning Goals",
+      "narration": "By the end you can mark a range, read a worked example, and walk a grid page on Bybit and on Pionex.",
+      "goals": [
+        "Mark a range before any grid is placed",
+        "Read a worked example that is labelled EXAMPLE",
+        "Walk the grid page on Bybit and on Pionex"
+      ],
+      "visual": {"type": "checklist"}
+    },
+    {
+      "id": "ch-howto",
+      "role": "chapter",
+      "kind": "how_to",
+      "title": "Mark Range",
+      "narration": "Write the top of the range and the bottom of the range before you open an exchange.",
+      "visual": {
+        "type": "steps",
+        "steps": [
+          "Name the pair",
+          "Mark the top of the range",
+          "Mark the bottom of the range"
+        ]
+      }
+    },
+    {
+      "id": "ch-example",
+      "role": "chapter",
+      "kind": "worked_example",
+      "title": "Worked Example",
+      "narration": "This chart is an EXAMPLE. The line is a close, not a forecast.",
+      "visual": {
+        "type": "chart",
+        "title": "Example Range",
+        "badge": "EXAMPLE",
+        "points": [100, 98, 101, 97, 103, 99, 102, 96, 104, 100, 103, 98]
+      }
+    },
+    {
+      "id": "ch-bybit",
+      "role": "chapter",
+      "kind": "walkthrough",
+      "exchange": "Bybit",
+      "title": "Bybit Walkthrough",
+      "narration": "On Bybit, open the grid page and read the range before you continue.",
+      "visual": {
+        "type": "steps",
+        "steps": [
+          "Open the grid page",
+          "Read the range",
+          "Leave the preview"
+        ],
+        "chips": ["BYBIT"]
+      }
+    },
+    {
+      "id": "ch-pionex",
+      "role": "chapter",
+      "kind": "walkthrough",
+      "exchange": "Pionex",
+      "title": "Pionex Walkthrough",
+      "narration": "On Pionex, open the grid page and read the same range.",
+      "visual": {
+        "type": "steps",
+        "steps": [
+          "Open the grid page",
+          "Read the range",
+          "Leave the preview"
+        ],
+        "chips": ["PIONEX"]
+      }
+    },
+    {
+      "id": "ch-pitfalls",
+      "role": "chapter",
+      "kind": "pitfalls",
+      "title": "Common Misses",
+      "narration": "A common miss is a range with no written top and no written bottom.",
+      "visual": {
+        "type": "columns",
+        "left_title": "Check First",
+        "right_title": "Common Miss",
+        "left": ["A written top", "A written bottom"],
+        "right": ["No written top", "No written bottom"]
+      }
+    },
+    {
+      "id": "ch-recap",
+      "role": "chapter",
+      "kind": "mini_recap",
+      "title": "Mini Recap",
+      "narration": "Range first. Then the exchange page. Then a written note.",
+      "visual": {
+        "type": "checklist",
+        "items": ["Range first", "Then the page", "Then the note"]
+      }
+    },
+    {
+      "id": "recap",
+      "role": "recap_checklist",
+      "title": "Recap Checklist",
+      "narration": "Read the checklist out loud before you leave the lesson.",
+      "items": [
+        "The range has a top and a bottom",
+        "The worked chart is marked EXAMPLE",
+        "The Bybit page was read",
+        "The Pionex page was read"
+      ],
+      "visual": {"type": "checklist"}
+    },
+    {
+      "id": "outro",
+      "role": "outro",
+      "title": "Lesson Outro",
+      "narration": "That is the close of this lesson. Educational content only, not financial advice.",
+      "visual": {
+        "type": "title",
+        "kicker": "OUTRO",
+        "subtitle": "Educational content only, not financial advice."
+      }
+    }
+  ]
+}

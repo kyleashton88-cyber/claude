@@ -28,7 +28,15 @@ def refuse_course(path: Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Pass/fail gate for a finished master")
+    parser = argparse.ArgumentParser(
+        description="Pass/fail gate for a finished master",
+        epilog=(
+            "elite-25 is a 24–26 minute Elite lesson (1440–1560 seconds). "
+            "It allows the exchange names Bybit and Pionex and still blocks every other exchange. "
+            "Its palette check is Elite teal #14E0C8 on navy #050A12, with white #FFFFFF and muted #A0C4BE. "
+            "Loudness stays −14 LUFS and −1 dBTP."
+        ),
+    )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     check = sub.add_parser("check", help="write report.json and report.md")
@@ -45,11 +53,17 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.cmd == "formats":
         for profile in PROFILES.values():
+            extra = ""
+            if profile.allowed_brands:
+                extra += "  allows " + ", ".join(profile.allowed_brands)
+            if profile.palette:
+                extra += "  palette " + profile.palette
             print(
                 f"{profile.name:14} {profile.label:18} "
                 f"{profile.min_seconds:7.0f}s–"
                 f"{'none' if profile.max_seconds is None else f'{profile.max_seconds:7.0f}s'}  "
                 f"{profile.width}x{profile.height}  hold {profile.max_hold_seconds:.0f}s"
+                f"{extra}"
             )
         return 0
 

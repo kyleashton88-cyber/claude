@@ -27,7 +27,10 @@ class Profile:
     margin_frac: float = 0.04
     video_codec: str = "h264"
     audio_codec: str = "aac"
-
+    # Empty means every exchange name in the brand list fails.
+    allowed_brands: tuple[str, ...] = ()
+    # Empty means this profile does not add a palette line to `formats`.
+    palette: str = ""
 
 PROFILES: dict[str, Profile] = {
     "blueprint": Profile(
@@ -81,11 +84,25 @@ PROFILES: dict[str, Profile] = {
         height=1920,
         max_hold_seconds=5.0,
     ),
+    # Grid Bot Elite advanced lessons. 24–26 minutes. Bybit and Pionex are
+    # required walkthroughs; every other exchange name still fails.
+    "elite-25": Profile(
+        "elite-25",
+        "Elite 25-minute",
+        min_seconds=24 * 60,
+        max_seconds=26 * 60,
+        width=1920,
+        height=1080,
+        allowed_brands=("bybit", "pionex"),
+        palette="#14E0C8 on #050A12",
+    ),
 }
 
 ALIASES = {
     "blueprint-lesson": "blueprint",
     "elite-lesson": "elite",
+    "elite25": "elite-25",
+    "elite_25": "elite-25",
     "market_check": "market-check",
     "marketcheck": "market-check",
     "shorts": "short",

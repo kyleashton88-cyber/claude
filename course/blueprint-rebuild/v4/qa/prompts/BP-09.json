@@ -1,0 +1,495 @@
+{
+ "3": {
+  "pass": true,
+  "ink": 0.29,
+  "type": "analogy_fence",
+  "headline": "HIGH RISK",
+  "labels": [
+   "RISK",
+   "MONEY"
+  ]
+ },
+ "5": {
+  "pass": true,
+  "ink": 0.275,
+  "type": "checklist",
+  "headline": "NO ORDER",
+  "labels": [
+   "HERE",
+   "NONE",
+   "SENT"
+  ]
+ },
+ "7": {
+  "pass": true,
+  "ink": 0.279,
+  "type": "analogy_ladder",
+  "headline": "THE GAP",
+  "labels": [
+   "GAP",
+   "WAIT"
+  ]
+ },
+ "8": {
+  "pass": true,
+  "ink": 0.276,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "DATE",
+   "WROTE",
+   "STOP"
+  ]
+ },
+ "10": {
+  "pass": true,
+  "ink": 0.274,
+  "type": "analogy_ladder",
+  "headline": "THE GAP",
+  "labels": [
+   "GAP",
+   "WAIT"
+  ]
+ },
+ "11": {
+  "pass": true,
+  "ink": 0.307,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "STOP",
+   "UPPER",
+   "LOWER"
+  ]
+ },
+ "13": {
+  "pass": true,
+  "ink": 0.292,
+  "type": "analogy_fence",
+  "headline": "STAY INSIDE",
+  "labels": [
+   "PATH",
+   "INSIDE"
+  ]
+ },
+ "18": {
+  "pass": true,
+  "ink": 0.275,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "WROTE",
+   "STOP",
+   "DATE"
+  ]
+ },
+ "21": {
+  "pass": true,
+  "ink": 0.304,
+  "type": "price_range",
+  "headline": "DAILY CLOSE",
+  "labels": [
+   "DAY",
+   "CLOSE",
+   "LAST"
+  ]
+ },
+ "22": {
+  "pass": true,
+  "ink": 0.302,
+  "type": "price_range",
+  "headline": "LEAVES BAND",
+  "labels": [
+   "LOWER",
+   "OUT",
+   "UPPER"
+  ]
+ },
+ "26": {
+  "pass": true,
+  "ink": 0.279,
+  "type": "analogy_ladder",
+  "headline": "THE GAP",
+  "labels": [
+   "WAIT",
+   "RUNG"
+  ]
+ },
+ "27": {
+  "pass": true,
+  "ink": 0.273,
+  "type": "checklist",
+  "headline": "CHECK IT",
+  "labels": [
+   "COUNT",
+   "GAP",
+   "STOP"
+  ]
+ },
+ "28": {
+  "pass": true,
+  "ink": 0.279,
+  "type": "analogy_ladder",
+  "headline": "THE GAP",
+  "labels": [
+   "GAP",
+   "WAIT"
+  ]
+ },
+ "29": {
+  "pass": true,
+  "ink": 0.279,
+  "type": "analogy_ladder",
+  "headline": "THE GAP",
+  "labels": [
+   "WAIT",
+   "RUNG"
+  ]
+ },
+ "30": {
+  "pass": true,
+  "ink": 0.274,
+  "type": "analogy_ladder",
+  "headline": "THE GAP",
+  "labels": [
+   "RUNG",
+   "GAP"
+  ]
+ },
+ "31": {
+  "pass": true,
+  "ink": 0.276,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "STOP",
+   "DATE",
+   "WROTE"
+  ]
+ },
+ "33": {
+  "pass": true,
+  "ink": 0.275,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "WROTE",
+   "STOP",
+   "DATE"
+  ]
+ },
+ "34": {
+  "pass": true,
+  "ink": 0.302,
+  "type": "price_range",
+  "headline": "DAILY CLOSE",
+  "labels": [
+   "CLOSE",
+   "LAST",
+   "DAY"
+  ]
+ },
+ "39": {
+  "pass": true,
+  "ink": 0.273,
+  "type": "checklist",
+  "headline": "CHECK IT",
+  "labels": [
+   "COUNT",
+   "GAP",
+   "STOP"
+  ]
+ },
+ "42": {
+  "pass": true,
+  "ink": 0.28,
+  "type": "analogy_ladder",
+  "headline": "THE GAP",
+  "labels": [
+   "RUNG",
+   "GAP"
+  ]
+ },
+ "43": {
+  "pass": true,
+  "ink": 0.276,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "STOP",
+   "DATE",
+   "WROTE"
+  ]
+ },
+ "48": {
+  "pass": true,
+  "ink": 0.275,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "WROTE",
+   "STOP",
+   "DATE"
+  ]
+ },
+ "49": {
+  "pass": true,
+  "ink": 0.276,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "STOP",
+   "DATE",
+   "WROTE"
+  ]
+ },
+ "53": {
+  "pass": true,
+  "ink": 0.307,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "STOP",
+   "UPPER",
+   "LOWER"
+  ]
+ },
+ "56": {
+  "pass": true,
+  "ink": 0.279,
+  "type": "analogy_ladder",
+  "headline": "THE GAP",
+  "labels": [
+   "WAIT",
+   "RUNG"
+  ]
+ },
+ "57": {
+  "pass": true,
+  "ink": 0.28,
+  "type": "analogy_ladder",
+  "headline": "THE GAP",
+  "labels": [
+   "RUNG",
+   "GAP"
+  ]
+ },
+ "58": {
+  "pass": true,
+  "ink": 0.276,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "STOP",
+   "DATE",
+   "WROTE"
+  ]
+ },
+ "59": {
+  "pass": true,
+  "ink": 0.307,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "STOP",
+   "UPPER",
+   "LOWER"
+  ]
+ },
+ "60": {
+  "pass": true,
+  "ink": 0.182,
+  "type": "flowchart",
+  "headline": "ONE PATH",
+  "labels": [
+   "LOOK",
+   "NAME",
+   "NEXT"
+  ]
+ },
+ "61": {
+  "pass": true,
+  "ink": 0.276,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "STOP",
+   "DATE",
+   "WROTE"
+  ]
+ },
+ "62": {
+  "pass": true,
+  "ink": 0.182,
+  "type": "flowchart",
+  "headline": "ONE PATH",
+  "labels": [
+   "NEXT",
+   "LOOK",
+   "NAME"
+  ]
+ },
+ "63": {
+  "pass": true,
+  "ink": 0.306,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "UPPER",
+   "LOWER",
+   "STOP"
+  ]
+ },
+ "64": {
+  "pass": true,
+  "ink": 0.273,
+  "type": "checklist",
+  "headline": "CHECK IT",
+  "labels": [
+   "GAP",
+   "STOP",
+   "COUNT"
+  ]
+ },
+ "65": {
+  "pass": true,
+  "ink": 0.303,
+  "type": "price_range",
+  "headline": "DAILY CLOSE",
+  "labels": [
+   "LAST",
+   "DAY",
+   "CLOSE"
+  ]
+ },
+ "67": {
+  "pass": true,
+  "ink": 0.276,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "STOP",
+   "DATE",
+   "WROTE"
+  ]
+ },
+ "68": {
+  "pass": true,
+  "ink": 0.307,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "STOP",
+   "UPPER",
+   "LOWER"
+  ]
+ },
+ "69": {
+  "pass": true,
+  "ink": 0.306,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "UPPER",
+   "LOWER",
+   "STOP"
+  ]
+ },
+ "71": {
+  "pass": true,
+  "ink": 0.276,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "DATE",
+   "WROTE",
+   "STOP"
+  ]
+ },
+ "76": {
+  "pass": true,
+  "ink": 0.302,
+  "type": "price_range",
+  "headline": "LEAVES BAND",
+  "labels": [
+   "LOWER",
+   "OUT",
+   "UPPER"
+  ]
+ },
+ "77": {
+  "pass": true,
+  "ink": 0.307,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "STOP",
+   "UPPER",
+   "LOWER"
+  ]
+ },
+ "78": {
+  "pass": true,
+  "ink": 0.275,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "WROTE",
+   "STOP",
+   "DATE"
+  ]
+ },
+ "80": {
+  "pass": true,
+  "ink": 0.275,
+  "type": "checklist",
+  "headline": "NO ORDER",
+  "labels": [
+   "HERE",
+   "NONE",
+   "SENT"
+  ]
+ },
+ "85": {
+  "pass": true,
+  "ink": 0.274,
+  "type": "analogy_ladder",
+  "headline": "THE GAP",
+  "labels": [
+   "GAP",
+   "WAIT"
+  ]
+ },
+ "87": {
+  "pass": true,
+  "ink": 0.28,
+  "type": "analogy_ladder",
+  "headline": "THE GAP",
+  "labels": [
+   "RUNG",
+   "GAP"
+  ]
+ },
+ "90": {
+  "pass": true,
+  "ink": 0.275,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "WROTE",
+   "STOP",
+   "DATE"
+  ]
+ },
+ "94": {
+  "pass": true,
+  "ink": 0.276,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "STOP",
+   "DATE",
+   "WROTE"
+  ]
+ }
+}

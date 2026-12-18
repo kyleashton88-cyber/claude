@@ -1,0 +1,4345 @@
+{
+ "standard": "OCR at 2x (psm 6), ink above 8%, no extra numbers, no profit claim, no spoken sentence. Visual review of plate types on 13 Dec 2026.",
+ "count": 316,
+ "passed": 316,
+ "results": [
+  {
+   "lesson": "BP-05",
+   "beat": 3,
+   "type": "analogy_fence",
+   "headline": "HIGH RISK",
+   "labels": [
+    "RISK",
+    "MONEY"
+   ],
+   "ink": 0.29,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 5,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "HERE",
+    "NONE",
+    "SENT"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 6,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "RUNG",
+    "GAP"
+   ],
+   "ink": 0.28,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 8,
+   "type": "price_range",
+   "headline": "THE WIDTH",
+   "labels": [
+    "WIDTH",
+    "HIGH",
+    "LOW"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 9,
+   "type": "analogy_fence",
+   "headline": "STAY INSIDE",
+   "labels": [
+    "RAIL",
+    "PATH"
+   ],
+   "ink": 0.293,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 10,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.274,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 13,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "CLOSE",
+    "LAST",
+    "DAY"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 18,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "RUNG",
+    "GAP"
+   ],
+   "ink": 0.28,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 20,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "WAIT",
+    "RUNG"
+   ],
+   "ink": 0.274,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 21,
+   "type": "comparison",
+   "headline": "THE FEE",
+   "labels": [
+    "GROSS",
+    "FEE"
+   ],
+   "ink": 0.164,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 22,
+   "type": "comparison",
+   "headline": "THE FEE",
+   "labels": [
+    "FEE",
+    "LEFT"
+   ],
+   "ink": 0.164,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 35,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "WAIT",
+    "RUNG"
+   ],
+   "ink": 0.274,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 36,
+   "type": "price_range",
+   "headline": "THE RANGE",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "INSIDE"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 38,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "WAIT",
+    "RUNG"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 39,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "RUNG",
+    "GAP"
+   ],
+   "ink": 0.28,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 49,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 50,
+   "type": "flowchart",
+   "headline": "ONE PATH",
+   "labels": [
+    "NEXT",
+    "LOOK",
+    "NAME"
+   ],
+   "ink": 0.182,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 54,
+   "type": "comparison",
+   "headline": "THE FEE",
+   "labels": [
+    "GROSS",
+    "FEE"
+   ],
+   "ink": 0.164,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 64,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 69,
+   "type": "comparison",
+   "headline": "THE FEE",
+   "labels": [
+    "GROSS",
+    "FEE"
+   ],
+   "ink": 0.164,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 73,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 75,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "RUNG",
+    "GAP"
+   ],
+   "ink": 0.274,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 82,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 85,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "SENT",
+    "HERE",
+    "NONE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 86,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "WAIT",
+    "RUNG"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 88,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-05",
+   "beat": 90,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "STOP"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 3,
+   "type": "analogy_fence",
+   "headline": "HIGH RISK",
+   "labels": [
+    "RISK",
+    "MONEY"
+   ],
+   "ink": 0.29,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 5,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "HERE",
+    "NONE",
+    "SENT"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 6,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "STOP"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 7,
+   "type": "checklist",
+   "headline": "KEEP PRIVATE",
+   "labels": [
+    "YOURS",
+    "KEEP",
+    "SECRET"
+   ],
+   "ink": 0.278,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 8,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "STOP",
+    "COUNT",
+    "GAP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 9,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "STOP"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 10,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 11,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "LAST",
+    "DAY",
+    "CLOSE"
+   ],
+   "ink": 0.303,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 13,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "LOWER",
+    "STOP",
+    "UPPER"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 15,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 17,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "STOP",
+    "COUNT",
+    "GAP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 18,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 21,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "RUNG",
+    "GAP"
+   ],
+   "ink": 0.28,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 26,
+   "type": "price_range",
+   "headline": "LEAVES BAND",
+   "labels": [
+    "OUT",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.304,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 27,
+   "type": "comparison",
+   "headline": "THE FEE",
+   "labels": [
+    "GROSS",
+    "FEE"
+   ],
+   "ink": 0.164,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 31,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "CLOSE",
+    "LAST",
+    "DAY"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 32,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "STOP",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.307,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 37,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "LOWER",
+    "STOP",
+    "UPPER"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 38,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "STOP",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.307,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 42,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 43,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "GAP",
+    "STOP",
+    "COUNT"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 45,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "COUNT",
+    "GAP",
+    "STOP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 46,
+   "type": "analogy_fence",
+   "headline": "STAY INSIDE",
+   "labels": [
+    "PATH",
+    "INSIDE"
+   ],
+   "ink": 0.292,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 47,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 48,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 53,
+   "type": "price_range",
+   "headline": "LEAVES BAND",
+   "labels": [
+    "OUT",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.304,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 54,
+   "type": "flowchart",
+   "headline": "ONE PATH",
+   "labels": [
+    "LOOK",
+    "NAME",
+    "NEXT"
+   ],
+   "ink": 0.182,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 55,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 56,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "STOP",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.307,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 57,
+   "type": "comparison",
+   "headline": "THE FEE",
+   "labels": [
+    "GROSS",
+    "FEE"
+   ],
+   "ink": 0.164,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 58,
+   "type": "price_range",
+   "headline": "LEAVES BAND",
+   "labels": [
+    "LOWER",
+    "OUT",
+    "UPPER"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 62,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "STOP",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.307,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 63,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 64,
+   "type": "price_range",
+   "headline": "LEAVES BAND",
+   "labels": [
+    "LOWER",
+    "OUT",
+    "UPPER"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 65,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "STOP",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.307,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 67,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "LOWER",
+    "STOP",
+    "UPPER"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 69,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 70,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 71,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 72,
+   "type": "comparison",
+   "headline": "THE FEE",
+   "labels": [
+    "GROSS",
+    "FEE"
+   ],
+   "ink": 0.164,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 76,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "LOWER",
+    "STOP",
+    "UPPER"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 80,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "STOP",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.307,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 81,
+   "type": "price_range",
+   "headline": "LEAVES BAND",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "OUT"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 84,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "STOP"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 86,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 89,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 90,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 91,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 95,
+   "type": "analogy_fence",
+   "headline": "STAY INSIDE",
+   "labels": [
+    "INSIDE",
+    "RAIL"
+   ],
+   "ink": 0.293,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 97,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-06",
+   "beat": 98,
+   "type": "analogy_fence",
+   "headline": "STAY INSIDE",
+   "labels": [
+    "INSIDE",
+    "RAIL"
+   ],
+   "ink": 0.293,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 3,
+   "type": "analogy_fence",
+   "headline": "HIGH RISK",
+   "labels": [
+    "RISK",
+    "MONEY"
+   ],
+   "ink": 0.29,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 5,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "HERE",
+    "NONE",
+    "SENT"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 6,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "COUNT",
+    "GAP",
+    "STOP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 7,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "LOWER",
+    "STOP",
+    "UPPER"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 8,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 11,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "WAIT",
+    "RUNG"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 12,
+   "type": "comparison",
+   "headline": "BUY AND SELL",
+   "labels": [
+    "BUY",
+    "SELL"
+   ],
+   "ink": 0.169,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 13,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "SENT",
+    "HERE",
+    "NONE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 14,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 15,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "DAY",
+    "CLOSE",
+    "LAST"
+   ],
+   "ink": 0.304,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 17,
+   "type": "price_range",
+   "headline": "LEAVES BAND",
+   "labels": [
+    "OUT",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.304,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 18,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "DAY",
+    "CLOSE",
+    "LAST"
+   ],
+   "ink": 0.304,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 21,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "STOP"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 24,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "COUNT",
+    "GAP",
+    "STOP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 25,
+   "type": "analogy_fence",
+   "headline": "NOT THIS PART",
+   "labels": [
+    "SPOT",
+    "PAGE"
+   ],
+   "ink": 0.294,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 26,
+   "type": "analogy_fence",
+   "headline": "NOT THIS PART",
+   "labels": [
+    "PAGE",
+    "SKIP"
+   ],
+   "ink": 0.295,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 29,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 31,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "SENT",
+    "HERE",
+    "NONE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 32,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "WAIT",
+    "RUNG"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 33,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "COUNT",
+    "GAP",
+    "STOP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 34,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 35,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "HERE",
+    "NONE",
+    "SENT"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 36,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "COUNT",
+    "GAP",
+    "STOP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 38,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 40,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.274,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 41,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "WAIT",
+    "RUNG"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 44,
+   "type": "price_range",
+   "headline": "LEAVES BAND",
+   "labels": [
+    "OUT",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.304,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 45,
+   "type": "analogy_fence",
+   "headline": "STAY INSIDE",
+   "labels": [
+    "RAIL",
+    "PATH"
+   ],
+   "ink": 0.293,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 46,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "GAP",
+    "STOP",
+    "COUNT"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 47,
+   "type": "comparison",
+   "headline": "THE FEE",
+   "labels": [
+    "LEFT",
+    "GROSS"
+   ],
+   "ink": 0.165,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 48,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 49,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "LOWER",
+    "STOP",
+    "UPPER"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 50,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "STOP",
+    "COUNT",
+    "GAP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 51,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "COUNT",
+    "GAP",
+    "STOP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 52,
+   "type": "analogy_fence",
+   "headline": "STAY INSIDE",
+   "labels": [
+    "PATH",
+    "INSIDE"
+   ],
+   "ink": 0.292,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 53,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 54,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 58,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 59,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "WAIT",
+    "RUNG"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 60,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 63,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "NONE",
+    "SENT",
+    "HERE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 64,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 65,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "WAIT",
+    "RUNG"
+   ],
+   "ink": 0.274,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 66,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "RUNG",
+    "GAP"
+   ],
+   "ink": 0.28,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 67,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 69,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 70,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.274,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 71,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "STOP",
+    "COUNT",
+    "GAP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 72,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 73,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 74,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "HERE",
+    "NONE",
+    "SENT"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 75,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "NONE",
+    "SENT",
+    "HERE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 76,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "GAP",
+    "STOP",
+    "COUNT"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 81,
+   "type": "price_range",
+   "headline": "THE RANGE",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "INSIDE"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 82,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 83,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "STOP",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.307,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 84,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 86,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "HERE",
+    "NONE",
+    "SENT"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 93,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "STOP"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-07",
+   "beat": 94,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 3,
+   "type": "analogy_fence",
+   "headline": "HIGH RISK",
+   "labels": [
+    "RISK",
+    "MONEY"
+   ],
+   "ink": 0.29,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 5,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "HERE",
+    "NONE",
+    "SENT"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 6,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "STOP"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 7,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "CLOSE",
+    "LAST",
+    "DAY"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 8,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "LAST",
+    "DAY",
+    "CLOSE"
+   ],
+   "ink": 0.303,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 9,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "STOP"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 12,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "DAY",
+    "CLOSE",
+    "LAST"
+   ],
+   "ink": 0.304,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 14,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 15,
+   "type": "flowchart",
+   "headline": "ONE PATH",
+   "labels": [
+    "LOOK",
+    "NAME",
+    "NEXT"
+   ],
+   "ink": 0.182,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 17,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 18,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "DAY",
+    "CLOSE",
+    "LAST"
+   ],
+   "ink": 0.304,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 24,
+   "type": "flowchart",
+   "headline": "ONE PATH",
+   "labels": [
+    "LOOK",
+    "NAME",
+    "NEXT"
+   ],
+   "ink": 0.182,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 26,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "STOP",
+    "COUNT",
+    "GAP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 27,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "DAY",
+    "CLOSE",
+    "LAST"
+   ],
+   "ink": 0.304,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 31,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "LOWER",
+    "STOP",
+    "UPPER"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 34,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 35,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 36,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "STOP"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 37,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "GAP",
+    "STOP",
+    "COUNT"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 38,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "STOP",
+    "COUNT",
+    "GAP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 39,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "COUNT",
+    "GAP",
+    "STOP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 40,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "GAP",
+    "STOP",
+    "COUNT"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 41,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 42,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "DAY",
+    "CLOSE",
+    "LAST"
+   ],
+   "ink": 0.304,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 43,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 48,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 49,
+   "type": "flowchart",
+   "headline": "ONE PATH",
+   "labels": [
+    "NAME",
+    "NEXT",
+    "LOOK"
+   ],
+   "ink": 0.182,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 51,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 53,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "STOP",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.307,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 54,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 55,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "GAP",
+    "STOP",
+    "COUNT"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 60,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "DAY",
+    "CLOSE",
+    "LAST"
+   ],
+   "ink": 0.304,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 61,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "GAP",
+    "STOP",
+    "COUNT"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 65,
+   "type": "price_range",
+   "headline": "LEAVES BAND",
+   "labels": [
+    "OUT",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.304,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 67,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "GAP",
+    "STOP",
+    "COUNT"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 68,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "LAST",
+    "DAY",
+    "CLOSE"
+   ],
+   "ink": 0.303,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 69,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "STOP"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 70,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 71,
+   "type": "comparison",
+   "headline": "THE FEE",
+   "labels": [
+    "LEFT",
+    "GROSS"
+   ],
+   "ink": 0.165,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 72,
+   "type": "flowchart",
+   "headline": "ONE PATH",
+   "labels": [
+    "LOOK",
+    "NAME",
+    "NEXT"
+   ],
+   "ink": 0.182,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 73,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "GAP",
+    "STOP",
+    "COUNT"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 74,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "STOP",
+    "COUNT",
+    "GAP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 83,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "STOP",
+    "COUNT",
+    "GAP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 84,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 85,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "GAP",
+    "STOP",
+    "COUNT"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 86,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 87,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "NONE",
+    "SENT",
+    "HERE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 91,
+   "type": "price_range",
+   "headline": "LEAVES BAND",
+   "labels": [
+    "LOWER",
+    "OUT",
+    "UPPER"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 93,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "COUNT",
+    "GAP",
+    "STOP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 96,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "STOP"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 97,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 100,
+   "type": "price_range",
+   "headline": "LEAVES BAND",
+   "labels": [
+    "LOWER",
+    "OUT",
+    "UPPER"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 101,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "STOP",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.307,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-08",
+   "beat": 103,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 3,
+   "type": "analogy_fence",
+   "headline": "HIGH RISK",
+   "labels": [
+    "RISK",
+    "MONEY"
+   ],
+   "ink": 0.29,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 5,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "HERE",
+    "NONE",
+    "SENT"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 7,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 8,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 10,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.274,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 11,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "STOP",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.307,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 13,
+   "type": "analogy_fence",
+   "headline": "STAY INSIDE",
+   "labels": [
+    "PATH",
+    "INSIDE"
+   ],
+   "ink": 0.292,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 18,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 21,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "DAY",
+    "CLOSE",
+    "LAST"
+   ],
+   "ink": 0.304,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 22,
+   "type": "price_range",
+   "headline": "LEAVES BAND",
+   "labels": [
+    "LOWER",
+    "OUT",
+    "UPPER"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 26,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "WAIT",
+    "RUNG"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 27,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "COUNT",
+    "GAP",
+    "STOP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 28,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 29,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "WAIT",
+    "RUNG"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 30,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "RUNG",
+    "GAP"
+   ],
+   "ink": 0.274,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 31,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 33,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 34,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "CLOSE",
+    "LAST",
+    "DAY"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 39,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "COUNT",
+    "GAP",
+    "STOP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 42,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "RUNG",
+    "GAP"
+   ],
+   "ink": 0.28,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 43,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 48,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 49,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 53,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "STOP",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.307,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 56,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "WAIT",
+    "RUNG"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 57,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "RUNG",
+    "GAP"
+   ],
+   "ink": 0.28,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 58,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 59,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "STOP",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.307,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 60,
+   "type": "flowchart",
+   "headline": "ONE PATH",
+   "labels": [
+    "LOOK",
+    "NAME",
+    "NEXT"
+   ],
+   "ink": 0.182,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 61,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 62,
+   "type": "flowchart",
+   "headline": "ONE PATH",
+   "labels": [
+    "NEXT",
+    "LOOK",
+    "NAME"
+   ],
+   "ink": 0.182,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 63,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "STOP"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 64,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "GAP",
+    "STOP",
+    "COUNT"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 65,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "LAST",
+    "DAY",
+    "CLOSE"
+   ],
+   "ink": 0.303,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 67,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 68,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "STOP",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.307,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 69,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "STOP"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 71,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 76,
+   "type": "price_range",
+   "headline": "LEAVES BAND",
+   "labels": [
+    "LOWER",
+    "OUT",
+    "UPPER"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 77,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "STOP",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.307,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 78,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 80,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "HERE",
+    "NONE",
+    "SENT"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 85,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.274,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 87,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "RUNG",
+    "GAP"
+   ],
+   "ink": 0.28,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 90,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-09",
+   "beat": 94,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 3,
+   "type": "analogy_fence",
+   "headline": "HIGH RISK",
+   "labels": [
+    "RISK",
+    "MONEY"
+   ],
+   "ink": 0.29,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 5,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "HERE",
+    "NONE",
+    "SENT"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 6,
+   "type": "comparison",
+   "headline": "THE FEE",
+   "labels": [
+    "GROSS",
+    "FEE"
+   ],
+   "ink": 0.164,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 9,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 12,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "DAY",
+    "CLOSE",
+    "LAST"
+   ],
+   "ink": 0.304,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 15,
+   "type": "price_range",
+   "headline": "LEAVES BAND",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "OUT"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 16,
+   "type": "analogy_fence",
+   "headline": "NOT THIS PART",
+   "labels": [
+    "SPOT",
+    "PAGE"
+   ],
+   "ink": 0.294,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 17,
+   "type": "analogy_fence",
+   "headline": "NOT THIS PART",
+   "labels": [
+    "PAGE",
+    "SKIP"
+   ],
+   "ink": 0.295,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 19,
+   "type": "price_range",
+   "headline": "THE WIDTH",
+   "labels": [
+    "LOW",
+    "WIDTH",
+    "HIGH"
+   ],
+   "ink": 0.303,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 22,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "LOWER",
+    "STOP",
+    "UPPER"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 24,
+   "type": "price_range",
+   "headline": "THE WIDTH",
+   "labels": [
+    "HIGH",
+    "LOW",
+    "WIDTH"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 28,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "GAP",
+    "STOP",
+    "COUNT"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 29,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "WAIT",
+    "RUNG"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 33,
+   "type": "analogy_fence",
+   "headline": "STAY INSIDE",
+   "labels": [
+    "RAIL",
+    "PATH"
+   ],
+   "ink": 0.293,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 35,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "STOP",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.307,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 37,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 40,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "LOWER",
+    "STOP",
+    "UPPER"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 44,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 46,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 47,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "STOP",
+    "COUNT",
+    "GAP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 48,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "STOP"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 52,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "LOWER",
+    "STOP",
+    "UPPER"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 53,
+   "type": "flowchart",
+   "headline": "ONE PATH",
+   "labels": [
+    "NEXT",
+    "LOOK",
+    "NAME"
+   ],
+   "ink": 0.182,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 55,
+   "type": "price_range",
+   "headline": "THE WIDTH",
+   "labels": [
+    "LOW",
+    "WIDTH",
+    "HIGH"
+   ],
+   "ink": 0.303,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 56,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "LAST",
+    "DAY",
+    "CLOSE"
+   ],
+   "ink": 0.303,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 57,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 61,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 64,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 68,
+   "type": "analogy_fence",
+   "headline": "STAY INSIDE",
+   "labels": [
+    "INSIDE",
+    "RAIL"
+   ],
+   "ink": 0.293,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 69,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "STOP"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 72,
+   "type": "price_range",
+   "headline": "THE WIDTH",
+   "labels": [
+    "HIGH",
+    "LOW",
+    "WIDTH"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 77,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 78,
+   "type": "comparison",
+   "headline": "THE FEE",
+   "labels": [
+    "GROSS",
+    "FEE"
+   ],
+   "ink": 0.164,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 79,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 82,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "SENT",
+    "HERE",
+    "NONE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 86,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "STOP",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.307,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 89,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 90,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-10",
+   "beat": 92,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 3,
+   "type": "analogy_fence",
+   "headline": "HIGH RISK",
+   "labels": [
+    "RISK",
+    "MONEY"
+   ],
+   "ink": 0.29,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 5,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "HERE",
+    "NONE",
+    "SENT"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 6,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "NONE",
+    "SENT",
+    "HERE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 7,
+   "type": "flowchart",
+   "headline": "ONE PATH",
+   "labels": [
+    "NAME",
+    "NEXT",
+    "LOOK"
+   ],
+   "ink": 0.182,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 9,
+   "type": "analogy_fence",
+   "headline": "NOT THIS PART",
+   "labels": [
+    "SKIP",
+    "SPOT"
+   ],
+   "ink": 0.295,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 10,
+   "type": "analogy_fence",
+   "headline": "NOT THIS PART",
+   "labels": [
+    "SPOT",
+    "PAGE"
+   ],
+   "ink": 0.294,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 11,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "STOP",
+    "COUNT",
+    "GAP"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 16,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 17,
+   "type": "comparison",
+   "headline": "THE FEE",
+   "labels": [
+    "LEFT",
+    "GROSS"
+   ],
+   "ink": 0.165,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 19,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "CLOSE",
+    "LAST",
+    "DAY"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 25,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "LOWER",
+    "STOP",
+    "UPPER"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 26,
+   "type": "comparison",
+   "headline": "NOT A FORECAST",
+   "labels": [
+    "OPEN",
+    "PAST"
+   ],
+   "ink": 0.172,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 27,
+   "type": "price_range",
+   "headline": "THE WIDTH",
+   "labels": [
+    "HIGH",
+    "LOW",
+    "WIDTH"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 28,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "GAP",
+    "WAIT"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 29,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "WAIT",
+    "RUNG"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 49,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "STOP",
+    "DATE",
+    "WROTE"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 50,
+   "type": "comparison",
+   "headline": "NOT A FORECAST",
+   "labels": [
+    "OPEN",
+    "PAST"
+   ],
+   "ink": 0.172,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 53,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "STOP",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.307,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 54,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "DAY",
+    "CLOSE",
+    "LAST"
+   ],
+   "ink": 0.304,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 55,
+   "type": "flowchart",
+   "headline": "ONE PATH",
+   "labels": [
+    "NAME",
+    "NEXT",
+    "LOOK"
+   ],
+   "ink": 0.182,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 61,
+   "type": "price_range",
+   "headline": "THE RANGE",
+   "labels": [
+    "LOWER",
+    "INSIDE",
+    "UPPER"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 62,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "STOP",
+    "UPPER",
+    "LOWER"
+   ],
+   "ink": 0.307,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 66,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "UPPER",
+    "LOWER",
+    "STOP"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 67,
+   "type": "price_range",
+   "headline": "DAILY CLOSE",
+   "labels": [
+    "CLOSE",
+    "LAST",
+    "DAY"
+   ],
+   "ink": 0.302,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 73,
+   "type": "checklist",
+   "headline": "CHECK IT",
+   "labels": [
+    "GAP",
+    "STOP",
+    "COUNT"
+   ],
+   "ink": 0.273,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 74,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 77,
+   "type": "comparison",
+   "headline": "NOT A FORECAST",
+   "labels": [
+    "OPEN",
+    "PAST"
+   ],
+   "ink": 0.172,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 78,
+   "type": "analogy_fence",
+   "headline": "NOT THIS PART",
+   "labels": [
+    "SKIP",
+    "SPOT"
+   ],
+   "ink": 0.295,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 79,
+   "type": "analogy_fence",
+   "headline": "NOT THIS PART",
+   "labels": [
+    "SPOT",
+    "PAGE"
+   ],
+   "ink": 0.294,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 80,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "DATE",
+    "WROTE",
+    "STOP"
+   ],
+   "ink": 0.276,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 81,
+   "type": "checklist",
+   "headline": "NO ORDER",
+   "labels": [
+    "NONE",
+    "SENT",
+    "HERE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 82,
+   "type": "checklist",
+   "headline": "KEEP PRIVATE",
+   "labels": [
+    "YOURS",
+    "KEEP",
+    "SECRET"
+   ],
+   "ink": 0.278,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 83,
+   "type": "checklist",
+   "headline": "KEEP PRIVATE",
+   "labels": [
+    "KEEP",
+    "SECRET",
+    "YOURS"
+   ],
+   "ink": 0.278,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 84,
+   "type": "checklist",
+   "headline": "KEEP PRIVATE",
+   "labels": [
+    "SECRET",
+    "YOURS",
+    "KEEP"
+   ],
+   "ink": 0.278,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 86,
+   "type": "analogy_ladder",
+   "headline": "THE GAP",
+   "labels": [
+    "WAIT",
+    "RUNG"
+   ],
+   "ink": 0.279,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 90,
+   "type": "checklist",
+   "headline": "YOUR PAGE",
+   "labels": [
+    "WROTE",
+    "STOP",
+    "DATE"
+   ],
+   "ink": 0.275,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 101,
+   "type": "analogy_fence",
+   "headline": "NOT THIS PART",
+   "labels": [
+    "PAGE",
+    "SKIP"
+   ],
+   "ink": 0.295,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 107,
+   "type": "analogy_fence",
+   "headline": "NOT THIS PART",
+   "labels": [
+    "PAGE",
+    "SKIP"
+   ],
+   "ink": 0.295,
+   "auto_pass": true,
+   "problems": []
+  },
+  {
+   "lesson": "BP-11",
+   "beat": 109,
+   "type": "price_range",
+   "headline": "THE STOP",
+   "labels": [
+    "LOWER",
+    "STOP",
+    "UPPER"
+   ],
+   "ink": 0.306,
+   "auto_pass": true,
+   "problems": []
+  }
+ ]
+}

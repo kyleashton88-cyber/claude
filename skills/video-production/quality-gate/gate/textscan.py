@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 import shutil
 import subprocess
+from collections.abc import Iterable
 from dataclasses import dataclass
 
 from .profiles import Profile
@@ -30,8 +31,21 @@ def has_disclaimer(text: str) -> bool:
     return "educat" in low and "not financial advice" in low
 
 
-def find_brands(text: str) -> list[str]:
-    return sorted({match.group(0).lower() for match in BRANDS.finditer(text)})
+def find_brands(text: str, allow: Iterable[str] | None = None) -> list[str]:
+    """Exchange and banned brand names.
+
+    `allow` is a profile exception. elite-25 passes Bybit and Pionex because
+    those two exchanges are required in Elite training. Every other name in
+    BRANDS still fails, including when it sits beside an allowed name.
+    """
+    allowed = {item.strip().lower() for item in (allow or ())}
+    found: set[str] = set()
+    for match in BRANDS.finditer(text):
+        token = re.sub(r"\s+", " ", match.group(0).lower())
+        if token in allowed:
+            continue
+        found.add(token)
+    return sorted(found)
 
 
 def tesseract_path() -> str | None:

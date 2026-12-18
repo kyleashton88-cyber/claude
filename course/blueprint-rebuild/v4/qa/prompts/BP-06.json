@@ -1,0 +1,555 @@
+{
+ "3": {
+  "pass": true,
+  "ink": 0.29,
+  "type": "analogy_fence",
+  "headline": "HIGH RISK",
+  "labels": [
+   "RISK",
+   "MONEY"
+  ]
+ },
+ "5": {
+  "pass": true,
+  "ink": 0.275,
+  "type": "checklist",
+  "headline": "NO ORDER",
+  "labels": [
+   "HERE",
+   "NONE",
+   "SENT"
+  ]
+ },
+ "6": {
+  "pass": true,
+  "ink": 0.306,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "UPPER",
+   "LOWER",
+   "STOP"
+  ]
+ },
+ "7": {
+  "pass": true,
+  "ink": 0.278,
+  "type": "checklist",
+  "headline": "KEEP PRIVATE",
+  "labels": [
+   "YOURS",
+   "KEEP",
+   "SECRET"
+  ]
+ },
+ "8": {
+  "pass": true,
+  "ink": 0.273,
+  "type": "checklist",
+  "headline": "CHECK IT",
+  "labels": [
+   "STOP",
+   "COUNT",
+   "GAP"
+  ]
+ },
+ "9": {
+  "pass": true,
+  "ink": 0.306,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "UPPER",
+   "LOWER",
+   "STOP"
+  ]
+ },
+ "10": {
+  "pass": true,
+  "ink": 0.276,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "STOP",
+   "DATE",
+   "WROTE"
+  ]
+ },
+ "11": {
+  "pass": true,
+  "ink": 0.303,
+  "type": "price_range",
+  "headline": "DAILY CLOSE",
+  "labels": [
+   "LAST",
+   "DAY",
+   "CLOSE"
+  ]
+ },
+ "13": {
+  "pass": true,
+  "ink": 0.306,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "LOWER",
+   "STOP",
+   "UPPER"
+  ]
+ },
+ "15": {
+  "pass": true,
+  "ink": 0.275,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "WROTE",
+   "STOP",
+   "DATE"
+  ]
+ },
+ "17": {
+  "pass": true,
+  "ink": 0.273,
+  "type": "checklist",
+  "headline": "CHECK IT",
+  "labels": [
+   "STOP",
+   "COUNT",
+   "GAP"
+  ]
+ },
+ "18": {
+  "pass": true,
+  "ink": 0.275,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "WROTE",
+   "STOP",
+   "DATE"
+  ]
+ },
+ "21": {
+  "pass": true,
+  "ink": 0.28,
+  "type": "analogy_ladder",
+  "headline": "THE GAP",
+  "labels": [
+   "RUNG",
+   "GAP"
+  ]
+ },
+ "26": {
+  "pass": true,
+  "ink": 0.304,
+  "type": "price_range",
+  "headline": "LEAVES BAND",
+  "labels": [
+   "OUT",
+   "UPPER",
+   "LOWER"
+  ]
+ },
+ "27": {
+  "pass": true,
+  "ink": 0.164,
+  "type": "comparison",
+  "headline": "THE FEE",
+  "labels": [
+   "GROSS",
+   "FEE"
+  ]
+ },
+ "31": {
+  "pass": true,
+  "ink": 0.302,
+  "type": "price_range",
+  "headline": "DAILY CLOSE",
+  "labels": [
+   "CLOSE",
+   "LAST",
+   "DAY"
+  ]
+ },
+ "32": {
+  "pass": true,
+  "ink": 0.307,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "STOP",
+   "UPPER",
+   "LOWER"
+  ]
+ },
+ "37": {
+  "pass": true,
+  "ink": 0.306,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "LOWER",
+   "STOP",
+   "UPPER"
+  ]
+ },
+ "38": {
+  "pass": true,
+  "ink": 0.307,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "STOP",
+   "UPPER",
+   "LOWER"
+  ]
+ },
+ "42": {
+  "pass": true,
+  "ink": 0.275,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "WROTE",
+   "STOP",
+   "DATE"
+  ]
+ },
+ "43": {
+  "pass": true,
+  "ink": 0.273,
+  "type": "checklist",
+  "headline": "CHECK IT",
+  "labels": [
+   "GAP",
+   "STOP",
+   "COUNT"
+  ]
+ },
+ "45": {
+  "pass": true,
+  "ink": 0.273,
+  "type": "checklist",
+  "headline": "CHECK IT",
+  "labels": [
+   "COUNT",
+   "GAP",
+   "STOP"
+  ]
+ },
+ "46": {
+  "pass": true,
+  "ink": 0.292,
+  "type": "analogy_fence",
+  "headline": "STAY INSIDE",
+  "labels": [
+   "PATH",
+   "INSIDE"
+  ]
+ },
+ "47": {
+  "pass": true,
+  "ink": 0.276,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "DATE",
+   "WROTE",
+   "STOP"
+  ]
+ },
+ "48": {
+  "pass": true,
+  "ink": 0.275,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "WROTE",
+   "STOP",
+   "DATE"
+  ]
+ },
+ "53": {
+  "pass": true,
+  "ink": 0.304,
+  "type": "price_range",
+  "headline": "LEAVES BAND",
+  "labels": [
+   "OUT",
+   "UPPER",
+   "LOWER"
+  ]
+ },
+ "54": {
+  "pass": true,
+  "ink": 0.182,
+  "type": "flowchart",
+  "headline": "ONE PATH",
+  "labels": [
+   "LOOK",
+   "NAME",
+   "NEXT"
+  ]
+ },
+ "55": {
+  "pass": true,
+  "ink": 0.276,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "STOP",
+   "DATE",
+   "WROTE"
+  ]
+ },
+ "56": {
+  "pass": true,
+  "ink": 0.307,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "STOP",
+   "UPPER",
+   "LOWER"
+  ]
+ },
+ "57": {
+  "pass": true,
+  "ink": 0.164,
+  "type": "comparison",
+  "headline": "THE FEE",
+  "labels": [
+   "GROSS",
+   "FEE"
+  ]
+ },
+ "58": {
+  "pass": true,
+  "ink": 0.302,
+  "type": "price_range",
+  "headline": "LEAVES BAND",
+  "labels": [
+   "LOWER",
+   "OUT",
+   "UPPER"
+  ]
+ },
+ "62": {
+  "pass": true,
+  "ink": 0.307,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "STOP",
+   "UPPER",
+   "LOWER"
+  ]
+ },
+ "63": {
+  "pass": true,
+  "ink": 0.275,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "WROTE",
+   "STOP",
+   "DATE"
+  ]
+ },
+ "64": {
+  "pass": true,
+  "ink": 0.302,
+  "type": "price_range",
+  "headline": "LEAVES BAND",
+  "labels": [
+   "LOWER",
+   "OUT",
+   "UPPER"
+  ]
+ },
+ "65": {
+  "pass": true,
+  "ink": 0.307,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "STOP",
+   "UPPER",
+   "LOWER"
+  ]
+ },
+ "67": {
+  "pass": true,
+  "ink": 0.306,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "LOWER",
+   "STOP",
+   "UPPER"
+  ]
+ },
+ "69": {
+  "pass": true,
+  "ink": 0.275,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "WROTE",
+   "STOP",
+   "DATE"
+  ]
+ },
+ "70": {
+  "pass": true,
+  "ink": 0.276,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "STOP",
+   "DATE",
+   "WROTE"
+  ]
+ },
+ "71": {
+  "pass": true,
+  "ink": 0.276,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "DATE",
+   "WROTE",
+   "STOP"
+  ]
+ },
+ "72": {
+  "pass": true,
+  "ink": 0.164,
+  "type": "comparison",
+  "headline": "THE FEE",
+  "labels": [
+   "GROSS",
+   "FEE"
+  ]
+ },
+ "76": {
+  "pass": true,
+  "ink": 0.306,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "LOWER",
+   "STOP",
+   "UPPER"
+  ]
+ },
+ "80": {
+  "pass": true,
+  "ink": 0.307,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "STOP",
+   "UPPER",
+   "LOWER"
+  ]
+ },
+ "81": {
+  "pass": true,
+  "ink": 0.302,
+  "type": "price_range",
+  "headline": "LEAVES BAND",
+  "labels": [
+   "UPPER",
+   "LOWER",
+   "OUT"
+  ]
+ },
+ "84": {
+  "pass": true,
+  "ink": 0.306,
+  "type": "price_range",
+  "headline": "THE STOP",
+  "labels": [
+   "UPPER",
+   "LOWER",
+   "STOP"
+  ]
+ },
+ "86": {
+  "pass": true,
+  "ink": 0.276,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "DATE",
+   "WROTE",
+   "STOP"
+  ]
+ },
+ "89": {
+  "pass": true,
+  "ink": 0.276,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "DATE",
+   "WROTE",
+   "STOP"
+  ]
+ },
+ "90": {
+  "pass": true,
+  "ink": 0.275,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "WROTE",
+   "STOP",
+   "DATE"
+  ]
+ },
+ "91": {
+  "pass": true,
+  "ink": 0.276,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "STOP",
+   "DATE",
+   "WROTE"
+  ]
+ },
+ "95": {
+  "pass": true,
+  "ink": 0.293,
+  "type": "analogy_fence",
+  "headline": "STAY INSIDE",
+  "labels": [
+   "INSIDE",
+   "RAIL"
+  ]
+ },
+ "97": {
+  "pass": true,
+  "ink": 0.276,
+  "type": "checklist",
+  "headline": "YOUR PAGE",
+  "labels": [
+   "STOP",
+   "DATE",
+   "WROTE"
+  ]
+ },
+ "98": {
+  "pass": true,
+  "ink": 0.293,
+  "type": "analogy_fence",
+  "headline": "STAY INSIDE",
+  "labels": [
+   "INSIDE",
+   "RAIL"
+  ]
+ }
+}
