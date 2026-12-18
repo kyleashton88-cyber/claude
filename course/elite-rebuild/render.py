@@ -149,18 +149,22 @@ def encode(lesson: dict, cues: list[dict], audio: Path, dest: Path, seconds: flo
     cue_index = 0
     shown = -1
     base = None
+    # Motion only touches the right gutter. Restore that strip from the plate
+    # each frame instead of copying the whole 1920x1080 picture.
+    gutter = slice(1588, 1768)
     for index in range(frames):
         t = index / FPS
         while cue_index + 1 < len(cues) and t >= cues[cue_index + 1]["s"]:
             cue_index += 1
         if cue_index != shown:
             section = by_id.get(cues[cue_index].get("section")) or next(iter(by_id.values()))
-            base = np.asarray(plate(lesson, section, cues[cue_index]["text"]).convert("RGB"))
+            base = np.array(plate(lesson, section, cues[cue_index]["text"]).convert("RGB"))
             shown = cue_index
         assert base is not None
-        image = base.copy()
-        paint_motion(image, t)
-        proc.stdin.write(image.tobytes())
+        strip = base[:, gutter].copy()
+        paint_motion(base, t)
+        proc.stdin.write(base.tobytes())
+        base[:, gutter] = strip
     proc.stdin.close()
     if proc.wait() != 0:
         raise SystemExit("ffmpeg failed")

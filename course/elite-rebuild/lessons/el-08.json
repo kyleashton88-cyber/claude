@@ -1,0 +1,209 @@
+{
+  "id": "el-08",
+  "title": "Size Schedule",
+  "series": "Grid Bot Elite",
+  "voice": {
+    "engine": "piper",
+    "voice": "lessac",
+    "mood": "calm-teacher",
+    "wpm": 148
+  },
+  "disclaimer": "Educational content only, not financial advice.",
+  "sections": [
+    {
+      "id": "cold-open",
+      "role": "cold_open",
+      "title": "Month Mark",
+      "narration": "A new month is a date on a card, and a date is not a reason to add size. Last lesson you wrote the distance, the multiple, and the pause, and you left Bybit and Pionex unconfirmed. This lesson asks a different question. When a closed change is written on the card, how much of that change may move back into the grid, and how much stays in reserve. The bands are fifty to seventy percent back into the grid, and thirty to fifty percent held as cash. A quiet pile of quote is allowed to stay idle. Spot and futures are different homes for that quote, and you will read both homes on Bybit and on Pionex. Every month in the worked picture is an example input, not a path you should expect.",
+      "visual": {
+        "type": "title",
+        "kicker": "COLD OPEN",
+        "subtitle": "A calendar date does not add size. A written change might."
+      }
+    },
+    {
+      "id": "branded-intro",
+      "role": "branded_intro",
+      "title": "Size Schedule",
+      "narration": "This is Grid Bot Elite. The lesson is Size Schedule. The pictures are drawn for the lesson, in teal on navy. You will set a monthly rule for a closed change, keep the multiple where the last card left it, and decide when quote belongs on spot and when it belongs on futures. Bybit and Pionex both get a read. Nothing is transferred, and nothing is sent. Educational content only, not financial advice.",
+      "visual": {
+        "type": "title",
+        "kicker": "GRID BOT",
+        "subtitle": "Month, reserve, and the choice between spot and futures."
+      }
+    },
+    {
+      "id": "goals",
+      "role": "learning_goals",
+      "title": "Lesson Goals",
+      "narration": "By the end you can run a monthly read that does not inflate risk. You can take a positive closed change and split it, fifty to seventy percent back to the grid margin, thirty to fifty percent into the reserve. You can leave the multiple untouched when the margin grows. You can name when Elite quote belongs on a spot grid and when it belongs on a futures grid. You can size a stablecoin reserve and leave true idle cash alone until the monthly card opens. You can walk three example months, including a down month, and you can compute the idle remainder once the grid and the reserve are named. You can point to the spot page and the futures page on Bybit, and again on Pionex, and you can say which wallet the reserve is not allowed to sit in.",
+      "goals": [
+        "Split a closed change inside the bands",
+        "Add margin without raising the multiple",
+        "Choose spot or futures on a written rule",
+        "Keep a reserve and allow idle cash",
+        "Read the choice on Bybit and Pionex"
+      ],
+      "visual": {
+        "type": "checklist"
+      }
+    },
+    {
+      "id": "monthly-rule",
+      "role": "chapter",
+      "kind": "how_to",
+      "title": "Monthly Rule",
+      "narration": "Open the card once in the month, on the date you wrote, with both exchange pages closed. The date is a reminder to read. It is not a deposit, and it is not an instruction to add. First, copy last month's four lines. Band, spacing, inventory, and stop. If one of those words is now false, write a new line and cross out the old one. A new month with the same four lines is a finished read. Second, write the closed change in quote, or write that you do not have the number. A closed change is the quote difference you already journaled on closed grid activity. If the journal is blank, the change is blank, and a blank change moves nothing. Third, apply the bands only to that change, never to the whole account. When the change is positive, you may move fifty to seventy percent of it back into grid margin. You hold the rest, thirty to fifty percent, in the reserve. Fifty and fifty is inside the band. Seventy and thirty is inside the band. Anything past seventy back into the grid is outside the band. When the change is zero, you move zero. When the change is negative, you move zero. You do not refill the grid from the reserve to make the down month look flat. You do not raise the multiple because the change was negative. Fourth, if you do add, you add margin at the same multiple, or you copy the same grid with a larger quote assignment. The leverage field stays on the number the distance card already allowed. More margin at the same multiple raises notional and leaves the close line, as a percent of price, where it was. A higher multiple pulls that close line toward the entry. That is a different decision, and it belongs to the distance card, not to the calendar. Fifth, the reserve has a floor written in quote. If the split you are about to make would leave the reserve under that floor, the move is zero, even when the change was positive. The floor outranks the band. Sixth, idle cash is a third pile. It is quote that is not in a grid and not inside the reserve. Idle is allowed. It does not have to be deployed because it is sitting still. The only door it may walk through is this same monthly read, and only inside the bands and the floor. Seventh, spot and futures do not share a wallet in this method. You will read that split on Bybit and on Pionex in a moment. The rule is already fixed. Quote you intend to hold as the coin, with no multiple, belongs on spot. Quote you intend to express as margin, with the distance card filled and the mode isolated, may sit on futures. The reserve sits in neither grid. No transfer is sent from this chapter.",
+      "visual": {
+        "type": "steps",
+        "title": "Monthly Read",
+        "steps": [
+          "Reread band, spacing, inventory, stop",
+          "Write the closed change or leave it blank",
+          "Split a positive change inside the bands",
+          "Keep the multiple on the old number",
+          "Honor the reserve floor first",
+          "Leave idle cash until this read"
+        ]
+      }
+    },
+    {
+      "id": "three-months",
+      "role": "chapter",
+      "kind": "worked_example",
+      "title": "Three Months",
+      "narration": "This whole chapter is an example. The chart is three steps of quote assigned to one grid, and the steps are the arithmetic of the inputs below. They are not a forecast, and they are not a path you should expect to see. Stamp example on the page before you copy a figure. The sleeve starts with ten thousand dollars of grid margin and two thousand dollars of reserve. The reserve floor in the example is two thousand dollars. The multiple stays at the number the distance card already allowed. You do not need that number to do the monthly arithmetic, and you do not change it. Month one begins with an input, not a result. Suppose the journal shows a positive closed change of one thousand dollars. You choose sixty percent back to the grid and forty percent to the reserve, which sits inside both bands. Sixty percent of one thousand dollars is six hundred dollars. Forty percent is four hundred dollars. Grid margin becomes ten thousand six hundred dollars. Reserve becomes two thousand four hundred dollars. The floor at two thousand is still under the reserve, so the move is allowed. The leverage field is not touched. Month two begins with a different input. Suppose the journal shows a negative closed change of five hundred dollars. The rule for a negative change is to move zero. Grid margin stays ten thousand six hundred dollars. Reserve stays two thousand four hundred dollars. You write the negative change on the card so the month is visible. You do not pull the four hundred dollars back out of the reserve to soften the line. You do not click the multiple up to change the look of the page. Month three begins with another input. Suppose the journal shows a positive closed change of eight hundred dollars. You again choose sixty percent and forty percent. Sixty percent of eight hundred dollars is four hundred eighty dollars, and that returns to the grid. Forty percent is three hundred twenty dollars, and that joins the reserve. Grid margin becomes eleven thousand eighty dollars. Reserve becomes two thousand seven hundred twenty dollars. Check the sums on paper. Ten thousand six hundred plus four hundred eighty is eleven thousand eighty. Two thousand four hundred plus three hundred twenty is two thousand seven hundred twenty. The floor at two thousand still holds. If the floor had been three thousand dollars, month three would have been blocked, because two thousand seven hundred twenty is under three thousand. You would have moved zero, left the grid at ten thousand six hundred, and left the reserve at two thousand four hundred, even though the input was positive. That is the floor outranking the band. Now place the sleeve inside a larger example account so idle cash has a number. Suppose the account around this sleeve is twenty thousand dollars. After month three the grid holds eleven thousand eighty dollars and the reserve holds two thousand seven hundred twenty. Idle is the remainder. Twenty thousand, minus eleven thousand eighty, minus two thousand seven hundred twenty, is six thousand two hundred dollars. That six thousand two hundred is idle. It is not late, and it is not a task for this afternoon. It waits for the next monthly date, and even then it moves only if a new written line says so. Tie the reserve to the previous lesson's percent, still as an example. On a one hundred thousand dollar account, a thirty percent reserve is thirty thousand dollars. The monthly split does not spend that thirty thousand. It can only add the cash share of a positive closed change, and only when the floor still holds. The percent does not grow because the account is larger. Read the three months back in one breath. Up one thousand, split sixty and forty. Down five hundred, move zero. Up eight hundred, split sixty and forty, unless the floor says zero. The grid grew only on the two positive inputs, and only by the band, and the multiple never moved. Copy the method. Leave these dollars on the example page. Your own journal will print different inputs, including months with a blank, and a blank still moves zero.",
+      "visual": {
+        "type": "chart",
+        "title": "Example Schedule",
+        "badge": "EXAMPLE",
+        "points": [
+          100,
+          100,
+          106,
+          106,
+          106,
+          111,
+          111
+        ]
+      }
+    },
+    {
+      "id": "bybit-homes",
+      "role": "chapter",
+      "kind": "walkthrough",
+      "exchange": "Bybit",
+      "title": "Bybit Homes",
+      "narration": "On Bybit, open the spot grid page and the futures grid page as two separate homes, and do not confirm either one. The spot page is where a grid holds the coin. There is no multiple on that page, and there is no venue close driven by margin. Quote belongs in that home when you want the inventory, when the distance card is not in use, or when you will not accept funding as a cost. The futures page is the home from the last lesson. Quote belongs there only when the distance card is filled, the mode is isolated, and the pause sits before the close line. Read the wallet name on each page before you read the range. A spot grid draws from the spot wallet. A futures grid draws from the derivatives wallet, or whatever label Bybit is using for that margin account today. Labels move, so you write the words you see, and you write the meaning. Spot means the coin and the quote, with no multiple. Futures means margin, with a multiple you already sized. Now find the reserve. It is not the free balance inside the futures wallet. Free balance in that wallet can be pulled if the mode is cross, and it can tempt a transfer on a quiet day even when the mode is isolated. Put the reserve where the bot key cannot see it. On Bybit that is a funding account, or a sub-account that does not hold the grid key. Read the balance, write the quote, and compare it with the floor on your card. Do not move it during this lesson. Idle cash is what remains after you subtract the reserve and the quote already assigned to a grid. On the spot wallet, idle is quote sitting there with no grid using it and no reserve label on it. Write the number. Leave it. The monthly card is the only door, and that door is not this afternoon. Say the Bybit map once. Spot grid for inventory without a multiple. Futures grid for a filled distance card, isolated. Reserve outside both, in funding or a separate sub-account. Idle written down and left alone. Pionex will use the same four meanings, even if the wallet labels differ. If a Bybit label is missing, you stop on that line and you do not guess a twin. United States persons remain outside the futures product. The spot page does not erase that boundary on the futures page. One more read before you leave Bybit. Find the control that would transfer quote from funding into the futures wallet. You are looking so you can recognize it. You do not press it. A transfer on a day that is not the monthly date skips the band, the floor, and the idle rule in one movement. Write the label of that control on the card, then step back from both confirm controls.",
+      "visual": {
+        "type": "steps",
+        "title": "Bybit Homes",
+        "steps": [
+          "Open spot grid and futures grid",
+          "Spot holds the coin, no multiple",
+          "Futures needs the distance card",
+          "Reserve sits outside both wallets",
+          "Write idle cash and leave it",
+          "Stop before either confirm control"
+        ]
+      }
+    },
+    {
+      "id": "pionex-homes",
+      "role": "chapter",
+      "kind": "walkthrough",
+      "exchange": "Pionex",
+      "title": "Pionex Homes",
+      "narration": "On Pionex, open the spot grid and the futures grid the same way, as two homes, and keep your hands off the confirm controls. Match the Bybit meanings, not the hope that the buttons sit in the same corner. Spot grid first. This is the inventory home. The coin is what the grid holds, and there is no leverage field to size. If you see a leverage field, you are on the futures page, and you should go back. Write the pair, the lower price, and the upper price, and check them against the spot card, which is a different card from the futures distance card. A spot range can be wider, because nothing is trying to close you for a multiple. You still write a pause for yourself. The venue is not supplying that pause. Futures grid next. This page should look like the field map from the last lesson. Pair, direction, lower, upper, grids, step type, multiple, isolated, quote assigned, pauses, funding, and the fee card. The multiple must still match the distance card. The monthly rule did not give you permission to edit it. If the quote field is larger than last month, the only legal reason is a band split you already computed on paper. Read the number. If it does not match the paper, the page is ahead of the card, and you leave. Reserve next. Find a balance that is not inside the futures wallet and not assigned to the spot grid. Pionex may show it as a main account balance beside the bot account. Write the label you actually see. Compare the quote with the floor. In the example the floor was two thousand dollars on a small sleeve, and the same idea at a larger account is a floor you write in quote, not a percent you recompute every afternoon. Idle next. Subtract the reserve and the assigned grid quote from the quote you can see. What remains is idle. A positive idle number is not a task. It is a line on the monthly card, and the card opens on the date you wrote. Moving idle into the futures wallet because the book looks quiet is the miss this page is here to prevent. Say the Pionex map beside the Bybit map. Same four homes. Spot inventory. Futures margin with a finished distance card. Reserve out of reach. Idle waiting for the month. If one label on Pionex has no twin on Bybit, write the Pionex word and the meaning, and do not invent the missing button. Find the Pionex control that would move main-account quote into the futures wallet. Write its label next to the Bybit transfer label. The two buttons may not share a name. They share a meaning, which is a door the monthly card has not opened. Leave that door closed, and leave both confirm controls untouched.",
+      "visual": {
+        "type": "steps",
+        "title": "Pionex Homes",
+        "steps": [
+          "Spot grid is the inventory home",
+          "Futures grid keeps the old multiple",
+          "Quote field must match the paper",
+          "Reserve is outside the bot wallet",
+          "Idle is a line, not a task",
+          "Leave both confirm controls"
+        ]
+      }
+    },
+    {
+      "id": "size-misses",
+      "role": "chapter",
+      "kind": "pitfalls",
+      "title": "Size Misses",
+      "narration": "The monthly card fails in a few ordinary ways, and each one has a check. The first miss is sending one hundred percent of a positive change back into the grid. The band stops at seventy. The rest is reserve. The check is two numbers that add to the change, with the reserve share at least thirty percent. The second miss is raising the multiple in the same sitting as the added margin. The calendar did not reopen the distance card. The check is to read the leverage field after the quote change and see the old number. The third miss is deploying idle cash on the day you notice it. Idle is not late, and it is not wasted. The check is the date on the card. If today is not that date, the idle line stays a line. The fourth miss is keeping the reserve inside the futures wallet and calling it untouched because you promise not to use it. A promise is not a wallet boundary. Cross margin can pull it, and a future version of you can transfer it. The check is the account name on the reserve balance. It has to be a name the grid key does not use. The fifth miss is filling a down month from the reserve. Month two in the example was a negative five hundred, and the move was zero. The check is a written zero next to any change that is not positive. The sixth miss is treating the three example months as a schedule you are owed. The inputs were supposed. Your journal can print a blank, a down month, or three down months. The check is the word example on that page, and your own journal as the only input. The seventh miss is one card for spot and futures. They are different homes. A wide spot range copied onto a futures multiple recreates the distance problem from the last lesson. The check is two cards, and a futures card that still shows the gap, the multiple, and the pause. The eighth miss is moving the reserve floor every month so the band can always fire. The floor is boring on purpose. You change it with a new written line, the same way you change a range, and you do not change it to rescue a split. Fix the floor and the multiple before you admire a tidy percent.",
+      "visual": {
+        "type": "columns",
+        "left_title": "Check First",
+        "right_title": "Common Miss",
+        "left": [
+          "Reserve keeps at least thirty",
+          "Multiple stays on the old number",
+          "Idle waits for the card date",
+          "Reserve account has no bot key",
+          "A down month moves zero"
+        ],
+        "right": [
+          "The whole change goes back in",
+          "Multiple raised with the margin",
+          "Idle deployed the same day",
+          "Reserve left in the futures wallet",
+          "Reserve used to flatten a down month"
+        ]
+      }
+    },
+    {
+      "id": "month-card",
+      "role": "chapter",
+      "kind": "mini_recap",
+      "title": "Month Card",
+      "narration": "Build the monthly card under the distance card, and read it back. Line one is the date you will open it, and a note that the date itself adds nothing. Line two is band, spacing, inventory, and stop, copied forward, with any false line crossed out. Line three is the closed change in quote, or the word blank. Line four is the split, only if the change is positive and the reserve floor survives. Write the percent back to the grid, between fifty and seventy, and the percent to the reserve, between thirty and fifty. Line five is the multiple, copied, not edited. Line six is the reserve floor in quote, and the account name where that reserve sits. Line seven is idle cash, written, with the instruction to leave it. Line eight is the home. Spot, futures, or both as separate cards. Say the example once, with the word example in the sentence. Start at ten thousand of grid margin and two thousand of reserve, on a twenty thousand dollar account, so the rest can be named. Ten thousand of margin and two thousand of reserve, floor at two thousand. An input of plus one thousand, split to six hundred and four hundred. An input of minus five hundred, move zero. An input of plus eight hundred, split to four hundred eighty and three hundred twenty, unless a higher floor blocks it. Say the actor line from the last lesson, because it still governs futures. You pause. The venue closes. Spot does not use that line, because spot has no multiple. If the home is futures and the distance card is incomplete, this monthly card does not get to add margin there. That is the whole schedule. Read once. Split only a positive change, inside the band, above the floor. Keep the multiple. Leave idle alone. Spot and futures stay in their own homes, on Bybit and on Pionex. If you remember one number from the example, remember the idle remainder. Six thousand two hundred dollars sat still on a twenty thousand dollar example account, and standing still was the correct line. The next time a balance looks unused, you write it as idle or as reserve before you look for a transfer control.",
+      "visual": {
+        "type": "checklist",
+        "title": "Month Card",
+        "items": [
+          "Date opens the read only",
+          "Four lines copied or crossed out",
+          "Change written or marked blank",
+          "Split stays inside the bands",
+          "Floor beats the split",
+          "Multiple copied, not edited",
+          "Idle written and left",
+          "Spot and futures on two cards"
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "role": "recap_checklist",
+      "title": "Recap Checklist",
+      "narration": "Read the checklist out loud, and tick a line only when you can point to it. A positive closed change splits fifty to seventy percent back to the grid and thirty to fifty percent to the reserve. A blank, a zero, or a negative change moves nothing. The multiple stays on the distance card's number. The reserve floor can block a split, and the reserve sits where the grid key cannot see it. Idle cash waits for the monthly date. Spot is the inventory home, futures is the margin home, and you read both on Bybit and on Pionex without confirming. The three months remain an example. A line without a tick stays blank until the next read. The idle remainder in the example was six thousand two hundred dollars, and it did not move. The reserve floor was two thousand dollars, and a three thousand dollar floor would have blocked the third month.",
+      "items": [
+        "Positive change split inside the bands",
+        "Blank or down month moves zero",
+        "Multiple left on the old number",
+        "Reserve floor can block the split",
+        "Idle waits for the card date",
+        "Spot and futures are separate homes",
+        "Bybit and Pionex read, not confirmed",
+        "Three months still marked example"
+      ],
+      "visual": {
+        "type": "checklist"
+      }
+    },
+    {
+      "id": "outro",
+      "role": "outro",
+      "title": "Lesson Close",
+      "narration": "That is the close of Size Schedule. You have a month, a band, a floor, and two homes. The next lesson splits the quote that is actually in grids across Bybit and Pionex, and it writes the security and the outage drill that keep a second venue from becoming a second accident. Bring both cards, the distance card and the monthly card. The example months, the idle remainder, and the stand-in floors stay on the example page. You will not transfer quote because a wallet looks quiet. Educational content only, not financial advice.",
+      "visual": {
+        "type": "title",
+        "kicker": "NEXT",
+        "subtitle": "Next, two venues, a written split, and the outage drill."
+      }
+    }
+  ]
+}

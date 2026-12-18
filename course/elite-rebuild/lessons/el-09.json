@@ -1,0 +1,212 @@
+{
+  "id": "el-09",
+  "title": "Venue Security",
+  "series": "Grid Bot Elite",
+  "voice": {
+    "engine": "piper",
+    "voice": "lessac",
+    "mood": "calm-teacher",
+    "wpm": 148
+  },
+  "disclaimer": "Educational content only, not financial advice.",
+  "sections": [
+    {
+      "id": "cold-open",
+      "role": "cold_open",
+      "title": "Second Halt",
+      "narration": "A second venue is a second way the plan can stop, and it is also the reason a halt on one page does not have to freeze every dollar of quote. Last lesson you split a closed change, kept a reserve out of reach, and left idle cash alone. This lesson takes only the quote that is already assigned to grids and divides that pile between Bybit and Pionex. The split is sixty to seventy percent on the primary venue and thirty to forty percent on the secondary. Either name can be primary. The lesson does not rank them. You will also write the keys, the whitelist, and an outage drill before you need them. A second logo is not a discount, and it is not a spare multiple.",
+      "visual": {
+        "type": "title",
+        "kicker": "COLD OPEN",
+        "subtitle": "Two venues are two failure points, and two separate plans."
+      }
+    },
+    {
+      "id": "branded-intro",
+      "role": "branded_intro",
+      "title": "Venue Security",
+      "narration": "This is Grid Bot Elite. The lesson is Venue Security. The pictures are drawn for the lesson, in teal on navy. You will split deployed quote across Bybit and Pionex, set a circuit breaker on each, and lock the keys down to trade only. The outage drill is a written sequence, practiced on paper. No account is opened from this lesson, and no order is sent. Educational content only, not financial advice.",
+      "visual": {
+        "type": "title",
+        "kicker": "GRID BOT",
+        "subtitle": "Split the deployed quote. Lock the keys. Drill the halt."
+      }
+    },
+    {
+      "id": "goals",
+      "role": "learning_goals",
+      "title": "Lesson Goals",
+      "narration": "By the end you can give three reasons for a second venue, and none of them is a cheaper fee chased on the same day. The reasons are counterparty, liquidity, and the fee card you already know how to write. You can assign sixty to seventy percent of deployed quote to the primary venue and thirty to forty percent to the secondary. You can leave the reserve outside that split. You can write a circuit breaker for each venue that does not dump the halted quote onto the venue that is still up. You can set a trade-only key, an address whitelist, an app or a hardware second factor, and a sub-account that holds only grid margin. You can walk that lock on Bybit and again on Pionex. You can run the outage drill from the card without opening a new grid.",
+      "goals": [
+        "Name counterparty, liquidity, and fees",
+        "Split deployed quote inside the bands",
+        "Write a breaker that does not transfer risk",
+        "Lock keys to trade only, on both venues",
+        "Run the outage drill from the card"
+      ],
+      "visual": {
+        "type": "checklist"
+      }
+    },
+    {
+      "id": "why-split",
+      "role": "chapter",
+      "kind": "how_to",
+      "title": "Why Split",
+      "narration": "Start from the monthly card. The reserve stays where the last lesson put it, outside both grids. Idle cash stays idle until that card opens. What remains is deployed quote, the quote actually assigned to grids. That is the only pile this split is allowed to touch. Three pressures push that pile onto more than one venue. Counterparty comes first. A venue can halt trading, halt withdrawals, or lock an account. Those are failures of the place that holds the balance, not failures of your range. A second venue is a different balance sheet. It does not cancel the first failure. It keeps a written slice of deployed quote on a page you can still read. Liquidity comes second. A grid fill needs someone on the other side of the book. A thin book can leave your limits sitting, or can jump the spread so a leg pays the taker fee you already learned to price. A second book is a second set of possible fills. It is not a promise that the fills will be better. Fees come third, and they come last on purpose. You already wrote maker and taker for Bybit and for Pionex. The cards can differ. A lower card is a note on the page. It is not an order to move size today. A thin book with a cheap card can cost more, once the spread is inside the round trip, than a deeper book with a higher card. You write both cards, and you let the split stand for a month before you edit it. Now the bands. Primary gets sixty to seventy percent of deployed quote. Secondary gets thirty to forty percent. Primary means the venue where you have already run the plan at a smaller size and read the pages without surprise. Secondary means the other one, Bybit or Pionex. The lesson will not tell you which name is primary. You write the name you have already practiced. Seventy and thirty is inside the band. Sixty and forty is inside the band. Half and half is outside it. A ninety and ten split is outside it too, because the secondary slice is then too small to matter in a halt and too small to teach you the second page. Each venue gets its own circuit breaker. A daily quote mark, a maximum count of open grids, and a funding line you will not add size above. When one breaker trips, that venue pauses. The other venue does not inherit the quote. Moving it the same day doubles the risk you just cut, on a book you did not re-read. Write the primary name on the card with the reason, and the reason has to be practice. You have read that venue's futures page, run the distance card against it, and reconciled a small journal there. A lower fee is not a reason, and a friend's preference is not a reason. If you cannot write the practice sentence, you do not have a primary yet, and the split waits at zero on the secondary. The outage drill, later on the card, starts with the same sentence. Stop. Do not open a replacement grid. United States persons remain outside the futures product on both venues. A second venue is not a route around that boundary. No order is sent from this chapter.",
+      "visual": {
+        "type": "steps",
+        "title": "Split Rules",
+        "steps": [
+          "Split only quote already in grids",
+          "Primary takes sixty to seventy percent",
+          "Secondary takes thirty to forty",
+          "Fees do not move size today",
+          "A tripped breaker does not transfer",
+          "Reserve and idle stay outside"
+        ]
+      }
+    },
+    {
+      "id": "split-example",
+      "role": "chapter",
+      "kind": "worked_example",
+      "title": "Split Example",
+      "narration": "This whole chapter is an example. The chart is a sketch of one venue's visible book dropping out and later returning. It is not a price path, and it is not a forecast. Stamp example before you copy a figure. The account in the example is one hundred thousand dollars, the large ruler from the distance lesson. The reserve is thirty percent, thirty thousand dollars, and it is not part of the split. Deployed quote is seventy thousand dollars. In this example the primary label is Bybit, because a label has to sit on one side of the arithmetic. That label is not a ranking. You can swap the names on your own card. Seventy percent of seventy thousand dollars is forty nine thousand dollars, and that is the primary slice. Thirty percent is twenty one thousand dollars, and that is the secondary slice, labeled Pionex in this example. Check the sum. Forty nine thousand plus twenty one thousand is seventy thousand. The reserve of thirty thousand sits beside them, untouched. Forty nine and twenty one is a seventy and thirty split, inside the band. If you would rather sit at sixty five and thirty five, still inside the band, the primary slice is forty five thousand five hundred dollars and the secondary slice is twenty four thousand five hundred. The example will keep seventy and thirty so the breaker arithmetic stays in round dollars. Now the breakers, still inside the example. The daily pause on a venue is two percent of that venue's assigned quote, marked on the day's change. Two percent of forty nine thousand dollars is nine hundred eighty dollars. Two percent of twenty one thousand dollars is four hundred twenty dollars. If the primary book is down nine hundred eighty dollars on the day, you pause new grids there. You do not send the forty nine thousand to Pionex. If the secondary book is down four hundred twenty dollars, you pause new grids there, and Bybit does not grow. The marks are tripwires for new size. They are not predictions, and they are not a score. Open-grid caps in the example are three on the primary and two on the secondary. A fourth primary grid waits, even if the daily mark is quiet. Funding has a line too. You already know how to read the print. If the print on a long grid is beyond the line you wrote on the distance card, you do not add another long on that venue. The other venue does not receive the grid you declined. Walk one outage hour inside the example, so the numbers have a job. At the top of the hour the primary page stops loading. You write the time and the name Bybit, because that is the primary label in this example. You do not move the forty nine thousand dollars. The secondary slice stays twenty one thousand dollars. The reserve stays thirty thousand dollars. The idle cash, whatever you wrote on the monthly card, stays idle. You open the venue that still loads, and you only read. When the primary page returns, you match its fills to the journal before you even look at the grid count. If the halt runs past the time you wrote, Pionex still caps at two open grids in this example. It does not become a home for the forty nine thousand. Say the picture back. One hundred thousand in the account. Thirty thousand in reserve, outside the split. Forty nine thousand on the primary label. Twenty one thousand on the secondary label. Nine hundred eighty and four hundred twenty as the daily tripwires. Three grids and two grids as the count caps. Copy the method. Replace every stand-in with your own card, and keep the word example on this page.",
+      "visual": {
+        "type": "chart",
+        "title": "Example Outage",
+        "badge": "EXAMPLE",
+        "points": [
+          80,
+          80,
+          80,
+          78,
+          40,
+          40,
+          40,
+          70,
+          80,
+          80
+        ]
+      }
+    },
+    {
+      "id": "bybit-lock",
+      "role": "chapter",
+      "kind": "walkthrough",
+      "exchange": "Bybit",
+      "title": "Bybit Lock",
+      "narration": "On Bybit, you are going to read the lock, not to create a live key from this lesson. If you already have a key, you read it against this list. If you do not, you write the list and you stop before the create control. First, the sub-account. The grid margin for Bybit lives on a sub-account that does not hold the reserve and does not hold the idle cash. The main account keeps the reserve. The bot never receives a key to the main account. Second, the key itself. Open the A.P.I. page on that sub-account. Permissions: trade on, including the contract trade switch if it is separate. Withdrawal off. Transfer off, if the page offers a transfer switch. A key that can withdraw is the wrong key, even if you trust the machine it sits on. Third, the address whitelist for the key. Bind the key to the addresses you wrote down for the machine that will read the account. An unbound key works from anywhere, which means it works from a place you have never seen. Fourth, the secret. The page shows it once. You store it in the place you already decided, and you never paste it into a chat, an email, a ticket, or a note that syncs to a phone you do not control. This lesson will not ask you to reveal it, and no support reply needs it. Fifth, the second factor on the login, which is separate from the key. Use an app or a hardware key. A text message to a phone number is the factor you retire. Sixth, the withdrawal address whitelist on the account, which is also separate from the key. Turn it on. If the page offers a waiting period for a new address, turn that on too. A new address that works instantly is a door. Read the saved key once more before you trust the form. Trade is on. Withdrawal is off. The address list is not empty. If any one of those three is wrong, you delete the key and you stop. Editing a live key in a hurry is how withdrawal gets turned back on. Seventh, read the primary slice against the example only if Bybit is the primary name on your card. The example used forty nine thousand dollars for that label. Your card uses your number. The breaker for this venue is written in this venue's quote, not in the other venue's quote. Eighth, say the first two drill lines while you can still see the page. If this page will not load, you stop. You do not open Pionex to replace the size. Step back. No key is created by the act of finishing this chapter, and no order is sent. United States persons remain outside the futures product here, and the key settings are not a way around that.",
+      "visual": {
+        "type": "steps",
+        "title": "Bybit Lock",
+        "steps": [
+          "Sub-account holds grid margin only",
+          "Key can trade and cannot withdraw",
+          "Bind the key to your addresses",
+          "Secret stays out of chat and email",
+          "App or hardware second factor",
+          "Withdrawal addresses wait"
+        ]
+      }
+    },
+    {
+      "id": "pionex-lock",
+      "role": "chapter",
+      "kind": "walkthrough",
+      "exchange": "Pionex",
+      "title": "Pionex Lock",
+      "narration": "On Pionex, walk the same lock, and do not copy the Bybit secret across. A key is a per-venue object. One secret for both venues is one leak with two doors. Sub-account or bot account first. Pionex may call it a bot account rather than a sub-account. Write the word on the page. The meaning is the same. Grid margin for Pionex lives there. The reserve does not. The Bybit reserve does not move here to keep it company. Key next. Trade on. Withdrawal off. Transfer off when the switch exists. If you cannot find a withdrawal switch, look until you can say, out loud, that withdrawal is absent or off. A key you have not checked is not a trade-only key. Address bind next. The Pionex key works only from the addresses on your list. Those addresses can match the Bybit list if the same machine reads both, and the keys themselves still differ. Secret next. Shown once. Stored where you decided. Never pasted beside the Bybit secret in a shared document. Two secrets in one note are still two secrets, and the note is now a single point of failure. Prefer two stores, or one store that you already treat as the vault. Second factor next. App or hardware key, same standard as Bybit. Retire the text-message factor here too. A strong factor on one venue does not cover the login on the other. Withdrawal address whitelist next. On, with a wait for new addresses if the page has that control. Read it. Write on or off. Off is a miss you fix before any size sits here. Slice next. If Pionex is the secondary label in your copy of the example, the assigned quote is twenty one thousand dollars, and the daily tripwire is four hundred twenty dollars. Those are example figures. Your card may swap the names. The tripwire is always two percent of the quote assigned to this venue, computed again, not borrowed from the other venue. Drill lines, said here too. If Pionex will not load, you stop. You do not open Bybit to replace the size. The live venue keeps its own cap. It does not inherit the halted notional. Put the two permission rows side by side on paper. Bybit trade on, withdrawal off, addresses bound. Pionex trade on, withdrawal off, addresses bound. If one row is shorter because you could not find the switch, that row is unfinished. You do not fill the blank with the other venue's answer. Both locks are done when each venue has its own sub-account or bot account, its own trade-only key, its own address bind, its own secret store, its own second factor, and its own withdrawal whitelist. You can point at each line on each page. Until you can, the split on paper is ahead of the lock, and the paper waits.",
+      "visual": {
+        "type": "steps",
+        "title": "Pionex Lock",
+        "steps": [
+          "Separate bot account from the reserve",
+          "A different key from the Bybit key",
+          "Trade on, withdrawal off",
+          "Addresses bound, secret unshared",
+          "Second factor is not a text",
+          "This venue keeps its own cap"
+        ]
+      }
+    },
+    {
+      "id": "lock-misses",
+      "role": "chapter",
+      "kind": "pitfalls",
+      "title": "Lock Misses",
+      "narration": "The lock fails in ways that feel efficient, and each one has a check. The first miss is a key with withdrawal left on, because the create form bundled it. The check is the permission row, read after you save, not the memory of what you meant to click. The second miss is one key string pasted into both venues. Venues do not share keys. If the same secret works in two places, something is wrong with the note, not clever about the setup. The check is two creation dates and two different secrets. The third miss is a text message as the second factor, because it is already on the phone. The phone number is a softer door than an app or a hardware key. The check is the factor type written on the card, for Bybit and for Pionex. The fourth miss is moving the halted slice onto the live venue during an outage. The live page is the one you can see, so it feels like the responsible place to act. The drill says the opposite. The check is the sentence on the card, read before any transfer control. The fifth miss is leaving the withdrawal address whitelist off because you rarely withdraw. Rare is not the same as locked. The check is the on or off word, written, with the wait noted if it exists. The sixth miss is putting the reserve on the same sub-account as the bot, so the balances are easy to see. Easy to see is easy to pull. The check is two account names, and a key that cannot open the reserve account. The seventh miss is treating the second venue as a fee discount. You already priced round trips. A lower card does not move this month's split. The check is the date of the last split edit. If it is today, and the reason is a fee, undo the edit. The eighth miss is a shared address bind of nowhere, an empty whitelist that you meant to fill later. Later is how an unbound key ships. The check is at least one address on the key, the address of the machine you actually use. Fix withdrawal rights and the empty bind before you debate the seventy thirty numbers. A precise split on a key that can withdraw is a precise miss. One more miss belongs on the card because it shows up in a hurry. People mint a fresh key with every permission on, just for the afternoon of an outage, and they tell themselves they will delete it. The drill already forbids that. The check is the key list, before and after the halt, with the same trade-only row and no new key in between.",
+      "visual": {
+        "type": "columns",
+        "left_title": "Check First",
+        "right_title": "Common Miss",
+        "left": [
+          "Withdrawal permission is off",
+          "Each venue has its own secret",
+          "Second factor is an app or key",
+          "A halt does not move size",
+          "Reserve account has no bot key"
+        ],
+        "right": [
+          "Withdrawal left on by the form",
+          "One secret pasted into both",
+          "A text message is the factor",
+          "Halted slice sent to the live venue",
+          "Reserve parked on the bot account"
+        ]
+      }
+    },
+    {
+      "id": "outage-card",
+      "role": "chapter",
+      "kind": "mini_recap",
+      "title": "Outage Card",
+      "narration": "Write the outage card now, while both pages load, and read it back as the drill. Line one. Stop. Write the time and the venue name that failed. Line two. Do not open a new grid on the other venue. Line three. On the venue that still loads, read positions only. Do not add quote. Do not raise the multiple. Line four. Leave the reserve where it is. Leave idle cash where it is. Line five. When the halted venue returns, match fills to the journal before any new order. A page that loads is not a page that has been reconciled. Line six. If the halt outlasts the time you wrote on this card, the live venue keeps its own plan and its own cap. It does not inherit the halted notional. In the example, a halted primary does not push forty nine thousand dollars onto the secondary, and a halted secondary does not push twenty one thousand onto the primary. Line seven. The keys stay trade-only through the whole drill. An outage is not a reason to mint a withdrawal permission so you can move fast. Rehearse the hour with the example dollars still in the sentence. Primary page down, forty nine thousand stays, twenty one thousand stays, thirty thousand reserve stays. Live page is read only. Returned page is reconciled before any new grid. Say the split once, with the word example in the sentence. One hundred thousand dollar account. Thirty thousand reserve, outside. Forty nine thousand primary. Twenty one thousand secondary. Tripwires nine hundred eighty and four hundred twenty. Caps of three grids and two grids. Say the lock once. Two accounts, two keys, trade only, addresses bound, secrets unshared, app or hardware factor, withdrawal whitelist on. If a line has no pointer on a real page, that line is unfinished, and the split waits. The drill is the point of the second venue. You practiced the halt before the halt. Fold the earlier cards in under this one. The distance card still governs the multiple. The monthly card still governs any added quote. This outage card governs what you refuse to do when a page goes dark. Three cards, three jobs, and none of them sends an order by being complete.",
+      "visual": {
+        "type": "checklist",
+        "title": "Outage Card",
+        "items": [
+          "Stop, and write the time",
+          "No replacement grid on the other venue",
+          "Read the live venue, add nothing",
+          "Reserve and idle stay put",
+          "Reconcile fills before new orders",
+          "Live venue keeps its own cap",
+          "Keys stay trade only",
+          "Example split stays labeled"
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "role": "recap_checklist",
+      "title": "Recap Checklist",
+      "narration": "Read the checklist out loud, and tick a line only when you can point to it. The split covers deployed quote only, sixty to seventy percent primary and thirty to forty percent secondary. The reserve and the idle cash stay outside it. Counterparty and liquidity outrank a fee difference, and a fee difference does not move size today. Each venue has a breaker that cannot send quote to the other venue. Bybit and Pionex each have a trade-only key, an address bind, a second factor that is not a text message, and a withdrawal whitelist. The secrets are different, and neither secret has been pasted into a chat. The outage card has seven lines, and the first line is stop. The worked dollars remain an example. A line without a tick stays blank. In the example, a halt does not move forty nine thousand dollars or twenty one thousand dollars, and it does not touch the thirty thousand dollar reserve.",
+      "items": [
+        "Deployed quote split inside the bands",
+        "Reserve and idle left outside",
+        "Fees do not move size today",
+        "Breakers cannot transfer risk",
+        "Trade-only keys on both venues",
+        "Secrets unshared, whitelist on",
+        "Outage card starts with stop",
+        "Worked dollars marked example"
+      ],
+      "visual": {
+        "type": "checklist"
+      }
+    },
+    {
+      "id": "outro",
+      "role": "outro",
+      "title": "Lesson Close",
+      "narration": "That is the close of Venue Security. You split only the quote that is already in grids, you locked each venue to a trade-only key, and you wrote the halt before the halt arrives. The next lesson is about how to ask a process question, with a worksheet line and without an account review. Bring the outage card, and keep the distance card and the monthly card with it. The example dollars, including forty nine thousand, twenty one thousand, and the thirty thousand reserve, stay on the example page. A halt is a time to read, reconcile, and wait. Educational content only, not financial advice.",
+      "visual": {
+        "type": "title",
+        "kicker": "NEXT",
+        "subtitle": "Next, a process question that quotes a worksheet line."
+      }
+    }
+  ]
+}

@@ -273,14 +273,18 @@ def steps(draw, log: Log, box: tuple, lines: list[str], title: str) -> None:
     glass(draw, box)
     if title:
         headline(draw, log, title, (x0 + 32, y0 + 28), 48, x1 - x0 - 80)
-    words = ("ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX")
-    y = y0 + 120
-    for index, line in enumerate(lines[:6]):
-        if y > y1 - 80:
+    words = ("ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN")
+    count = min(len(lines), len(words))
+    # Six rows keep the original pitch. Seven rows tighten so SEVEN stays inside the card.
+    pitch = 72 if count > 6 else 88
+    y = y0 + (96 if count > 6 else 120)
+    text_h = 64 if count > 6 else 72
+    for index, line in enumerate(lines[:count]):
+        if y + text_h > y1 - 16:
             break
         one_line(draw, log, words[index], (x0 + 36, y), 36, "bold", TEAL)
-        text_block(draw, log, line, (x0 + 180, y, x1 - 36, y + 72), 36, min_size=28, weight="medium", color=WHITE, hot=TEAL)
-        y += 88
+        text_block(draw, log, line, (x0 + 200, y, x1 - 36, y + text_h), 36, min_size=28, weight="medium", color=WHITE, hot=TEAL, max_lines=1)
+        y += pitch
 
 
 def checklist(draw, log: Log, box: tuple, lines: list[str], title: str) -> None:

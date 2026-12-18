@@ -1,0 +1,218 @@
+{
+  "id": "el-07",
+  "title": "Liquidation Maths",
+  "series": "Grid Bot Elite",
+  "voice": {
+    "engine": "piper",
+    "voice": "lessac",
+    "mood": "calm-teacher",
+    "wpm": 148
+  },
+  "disclaimer": "Educational content only, not financial advice.",
+  "sections": [
+    {
+      "id": "cold-open",
+      "role": "cold_open",
+      "title": "Venue Close",
+      "narration": "A long grid can end while you are still looking at the chart. You did not press close. Price walked down, the quote on that grid was thin for the multiple, and the venue closed the position. That close is the opening picture. The blueprint lesson drew this losing path on paper, with no live page. This lesson keeps that path, sizes the multiple from a distance you write, then reads the futures grid on Bybit and on Pionex. Later, two example accounts sit side by side, ten thousand dollars and one hundred thousand dollars. The percent gap stays put when the account grows. The quote that can be closed grows with it. Every worked figure is an example.",
+      "visual": {
+        "type": "title",
+        "kicker": "COLD OPEN",
+        "subtitle": "The venue can close the grid when the distance is too small for the multiple."
+      }
+    },
+    {
+      "id": "branded-intro",
+      "role": "branded_intro",
+      "title": "Liquidation Maths",
+      "narration": "This is Grid Bot Elite. The lesson is Liquidation Maths. The pictures are drawn for the lesson, in teal on navy. You will size a multiple backward from a written distance, then map every futures grid field on Bybit and on Pionex. Funding, the maker fee, and the taker fee are part of that read. You will compare one example at ten thousand dollars with the same percents at one hundred thousand dollars. Nothing on either page is sent. Educational content only, not financial advice.",
+      "visual": {
+        "type": "title",
+        "kicker": "GRID BOT",
+        "subtitle": "Size the multiple from the distance. Read Bybit and Pionex. Send nothing."
+      }
+    },
+    {
+      "id": "goals",
+      "role": "learning_goals",
+      "title": "Lesson Goals",
+      "narration": "By the end you can do five things on paper. You can write a gap first and derive the multiple from it. You can place a grid in the core band, the scalp band, or the opportunity cap. Core in this lesson is two times to three times. Scalp is three times to five times, and only inside a range that fits that smaller gap. The opportunity sleeve is capped at ten to fifteen percent of account quote, and that cap is not a higher multiple. You can read isolated margin and cross margin, the funding line, and the maker and taker fees, on Bybit and on Pionex. You can walk one example at ten thousand dollars and the same percents at one hundred thousand dollars. You can place a pause a slice of price before the venue close line. You act at the pause. The venue acts at the close.",
+      "goals": [
+        "Derive the multiple from a written gap",
+        "Keep core, scalp, and the cap in band",
+        "Read margin mode, funding, and fees",
+        "Compare the two example account sizes",
+        "Place the pause before the close"
+      ],
+      "visual": {
+        "type": "checklist"
+      }
+    },
+    {
+      "id": "size-backward",
+      "role": "chapter",
+      "kind": "how_to",
+      "title": "Size Backward",
+      "narration": "Start on paper, with both exchange pages closed. Write an example entry, then write the price where you want the venue close line to sit. The gap is that distance divided by the entry. You choose the gap before you choose a multiple. For a long, the close line sits under the entry. For a short, the close line sits over the entry. A neutral grid has both sides, so you test the side your written range actually stresses. Here is the sketch, before fees. The gap is about one divided by the multiple, minus the maintenance rate. A multiple of two leaves about half the price. A multiple of three leaves about one third. A multiple of five leaves about one fifth. The stand-in rate in this lesson is one half of one percent. The live card can print a different rate. When it does, you cross out the stand-in, write the card, and recompute the gap. That is why core lives at two times to three times, the band for a wide swing inside the range you already wrote. Scalp lives at three times to five times. A scalp grid may use that band only when the range you wrote sits inside the smaller gap, and the pause still sits before the close. Five times is the top of the scalp band, and a gap of about one third of price stays in the core band instead. The opportunity sleeve is capped at ten to fifteen percent of account quote, and it is not a license to go past five times. The multiple on the sleeve still has to pass the same distance test, or the sleeve stays at zero. Write the gap. Derive the highest multiple that still leaves that gap after maintenance. Then step down into the band that matches the job, core or scalp. When the multiple you like is too high for the gap, you lower the multiple and you keep the gap. After the math, add a buffer. Your pause sits a further slice of price before the close line. In the example that slice is five percent of price, and you act there while the venue acts at the close line. Fees and funding come off the gap as well. Until you have priced them, the gap on the card is still a sketch. United States persons are outside the futures product on Bybit and on Pionex. This lesson does not describe a way around that boundary. No order is sent from this chapter.",
+      "visual": {
+        "type": "steps",
+        "title": "Backward Sizing",
+        "steps": [
+          "Write the gap before any multiple",
+          "Core band is two to three times",
+          "Scalp band is three to five times",
+          "Cap the sleeve at fifteen percent",
+          "Pause five percent before the close",
+          "Keep the page closed until the read"
+        ]
+      }
+    },
+    {
+      "id": "scale-example",
+      "role": "chapter",
+      "kind": "worked_example",
+      "title": "Scale Example",
+      "narration": "This whole chapter is an example, and the chart is a sketch of price walking down and stopping above a floor, not a forecast. Stamp the page example before you copy a figure. The small account is ten thousand dollars. The large account is one hundred thousand dollars. The percents match, and only the quote amounts change. Split the small account into four piles. The reserve is thirty percent, three thousand dollars, held in stablecoin, and it is not assigned to a grid. The core margin is forty percent, four thousand dollars. The scalp margin is fifteen percent, one thousand five hundred dollars. The opportunity ceiling is fifteen percent, one thousand five hundred dollars, left unused so the cap stays visible. Three thousand, plus four thousand, plus one thousand five hundred, plus one thousand five hundred, is ten thousand. The core multiple is three times. Three times four thousand dollars of margin is twelve thousand dollars of notional. Before fees, the gap is about one third of price minus the stand-in maintenance of one half of one percent, so a bit under one third. On an example entry of one hundred, the close line sits a bit under sixty seven, and the pause sits five price units earlier, near seventy two. The scalp multiple is four times, inside the three to five band. Four times one thousand five hundred dollars is six thousand dollars of notional. One divided by four is one fourth, twenty five percent of price. Minus one half of one percent, the gap is about twenty four and a half percent. On the entry of one hundred, the scalp close line sits near seventy five and a half. The pause sits near eighty and a half, and the scalp range on your paper has to live inside that smaller gap. Now multiply every pile by ten. The large account is one hundred thousand dollars. Reserve is thirty thousand. Core margin is forty thousand, still at three times, so notional is one hundred twenty thousand. Scalp margin is fifteen thousand, still at four times, so notional is sixty thousand. The opportunity ceiling is fifteen thousand, and it is still unused. The close lines, as percents of price, match the small account, and the quote that can be closed is ten times larger. Fee drag stays inside the example. A basis point is one hundredth of one percent. Suppose the maker fee on the card is two basis points a fill. A round trip that rests on the book is two fills, so four basis points. On a slice of one thousand dollars, four basis points is forty cents. One hundred such round trips on that slice are forty dollars of fee drag. On a slice of ten thousand dollars, the same four basis points are four dollars a round trip, and four hundred dollars over one hundred round trips. When one leg crosses the spread, that leg pays the taker fee from the card. If you do not know which leg you will be, price the round trip with the worse fee, because that is the drag that shrinks the gap. Funding stays inside the example too. A perpetual can exchange a funding print between longs and shorts, often three times a day. You read the rate and the countdown on the contract page. A positive rate means the long side pays. A negative rate means the short side pays. The print is charged on notional, so a multiple makes the same print look larger against your margin. Use a stand-in of one basis point, three times in a day, which is three basis points of notional. On twelve thousand dollars of core notional, three basis points is three dollars and sixty cents. On one hundred twenty thousand dollars, three basis points is thirty six dollars. Write the day's funding in quote next to the day's fees, including a print you receive, because this plan does not count on that sign. Same percents, ten times the quote, same multiples. Copy the method. Leave the example dollars on the example page.",
+      "visual": {
+        "type": "chart",
+        "title": "Example Distance",
+        "badge": "EXAMPLE",
+        "points": [
+          100,
+          97,
+          94,
+          90,
+          86,
+          82,
+          79,
+          76,
+          74,
+          72,
+          71,
+          70,
+          70,
+          71,
+          72
+        ]
+      }
+    },
+    {
+      "id": "bybit-fields",
+      "role": "chapter",
+      "kind": "walkthrough",
+      "exchange": "Bybit",
+      "title": "Bybit Fields",
+      "narration": "Open the futures grid on Bybit. Open the futures grid, not the spot grid. You are reading. You are not confirming. Each field below has a twin on Pionex. Write both words when the labels differ, and write one meaning. First, the pair. Write the pair at the top of the Bybit page. On Pionex the twin is the pair at the top of the futures grid. Second, direction. Bybit shows neutral, long, and short. Pionex shows the same three words. Write the word that matches the paper, and ignore a direction the page highlights on its own. Third, the lower price. Fourth, the upper price. Both pages mean the bottom and the top of the range. The numbers you see must match the paper range. A suggested band on the page is not your range. Fifth, the grid count, which Bybit may call number of grids and Pionex may call grids. Sixth, arithmetic or geometric. The same two words appear on both pages. Arithmetic keeps an equal price step. Geometric keeps an equal percent step. Write the one you chose before you opened the page. Seventh, the leverage field. This is the multiple. It has to be the multiple you derived from the gap. If Bybit opens the field on a higher multiple, change it to the paper value or leave the page. Eighth, margin mode. Read whether isolated or cross is selected. Isolated means the venue looks at the quote assigned to this grid. Cross means the venue can pull other balances in that same margin account, including quote you meant to keep as reserve. The written default in this lesson is isolated. If cross is selected, switch to isolated, or leave the page. Ninth, the quote assigned. Bybit may label it investment, or it may label it margin. Pionex often labels it investment. The meaning is the quote this grid may use. On the example card that is the core pile or the scalp pile, never the whole account, and never the reserve. Tenth, the pause fields. A trigger waits to start. A stop is your pause beyond the band. An upper pause, if you use one, is the pause on the other side. Those pauses have to sit before the venue close line you computed. If the page will not accept a stop inside that buffer, the multiple is still too high, and you go back to paper. Eleventh, the funding line on the contract header. Write the rate, the sign, and the countdown. Twelfth, the fee card. Write the maker fee and the taker fee, and keep both numbers for the Pionex card you will read next. Thirteenth, step back from the confirm control. This walkthrough ends on the read. United States persons remain outside this futures product, on Bybit and on Pionex.",
+      "visual": {
+        "type": "steps",
+        "title": "Bybit Read",
+        "steps": [
+          "The pair at the top of the page",
+          "Direction: neutral, long, or short",
+          "Lower price of the written range",
+          "Upper price of the written range",
+          "Grid count you already chose",
+          "Arithmetic or geometric step",
+          "Leverage field from the paper gap"
+        ]
+      }
+    },
+    {
+      "id": "pionex-fields",
+      "role": "chapter",
+      "kind": "walkthrough",
+      "exchange": "Pionex",
+      "title": "Pionex Fields",
+      "narration": "Now open the futures grid on Pionex, not the spot grid, and read it as the twin of the Bybit page you just left. You are still only reading. Walk the fields in the same order, and say the Bybit label beside each one. Pair first. It has to be the same pair you wrote on the Bybit card, or you are looking at a different plan. Direction next. Neutral, long, or short. Match the paper, which already matched Bybit. Lower price and upper price next. Read them out loud against the Bybit numbers. A mismatch means one page drifted, and you fix the paper before you touch either multiple. Grid count next. If Pionex says grids and Bybit said number of grids, write both labels and one count. Arithmetic or geometric next. Confirm it is the same word you wrote on Bybit. Leverage next. This field is the multiple, and it has to show the paper multiple, the same digits you required on Bybit. If Pionex offers a default above that, you change the field or you leave. You do not let the two pages carry different multiples for the same plan. Margin mode next. Look for isolated and for cross. When the Pionex futures grid shows only isolated, write isolated, and do not hunt for a cross control the page does not show. When both modes are on the page, the lesson default is still isolated, for the same reason as on Bybit. Cross can reach other balances in that account. The reserve does not belong in reach. Investment next. Compare it with the Bybit quote field, whether that one was labeled investment or margin. Write the Pionex number only if it is the pile you named, core or scalp, and not the reserve. Trigger, stop, and the upper pause next. Line them up with the Bybit pause fields. The stop on both pages is your action. The venue close line is the venue's action. Keep the stop on the near side of that line, using the five percent slice from the example as the minimum buffer until your own card says otherwise. Funding next. Read the Pionex rate, sign, and countdown beside the Bybit print, and keep both rates even when they differ. Fee card next. Write Pionex maker and Pionex taker under the Bybit pair, price one maker round trip and one worse-fee round trip, and remember a thin book can erase a cheaper card once the spread is included. Step back from the confirm control on Pionex the same way you did on Bybit. The map is done when both cards hold the same pair, the same range, the same count, the same step type, the same multiple, isolated mode, the named pile of quote, pauses before the close, and both funding and fee lines.",
+      "visual": {
+        "type": "steps",
+        "title": "Pionex Read",
+        "steps": [
+          "Match pair, range, and direction",
+          "Match count, step, and multiple",
+          "Write isolated and the quote pile",
+          "Line the pauses up with Bybit",
+          "Record this funding and fee card",
+          "Leave before the confirm control"
+        ]
+      }
+    },
+    {
+      "id": "common-misses",
+      "role": "chapter",
+      "kind": "pitfalls",
+      "title": "Common Misses",
+      "narration": "Each miss in this chapter has a check you can do on the same page. The first miss is choosing the multiple before the gap, because the form looks incomplete. The check is the order on the paper card. Gap first. Multiple second. If the multiple is already filled in and the gap is blank, erase the multiple. The second miss is cross margin with the reserve in the same account. Isolated keeps the close inside the quote you assigned. Cross can pull other balances that sit in that margin account. A reserve that lives there is not a reserve. The check is the mode you read, and the account where the stablecoin actually sits. The third miss is letting the opportunity sleeve grow because the account feels large. The cap is ten to fifteen percent of account quote on both example sizes. Forty thousand dollars of core on the large account does not raise the sleeve cap above fifteen thousand in that example. The check is a percent, computed again, not a feeling about the account. The fourth miss is parking a core range on a five times multiple. Five times leaves about a fifth of price, before maintenance. A core range that needs about a third of price does not fit. When the range is wider than the gap, you lower the multiple, and you narrow the range only because the market picture changed. The fifth miss is skipping funding because one print looks small. Three dollars and sixty cents is the example print on the small core. Thirty six dollars is the same rate on the large core. Small times days times notional is the drag. The check is a line on the card for today's print, in quote, beside today's fees. The sixth miss is pricing every fill as maker. One leg can cross the spread and pay the taker fee. The check is a second round trip number, priced with the worse fee, kept next to the maker round trip. The seventh miss is copying dollars from the small example onto the large account, or the other way around. The percents travel, and the dollars do not, so you recompute each pile from the account you have and you keep the example stamp. The eighth miss is raising the multiple when you add margin. Adding margin at the same multiple changes notional and leaves the close line, in percent, where it was. Raising the multiple moves the close line closer to the entry. The check is to read the leverage field after any change and confirm it still matches the paper. The ninth miss is treating the entry of one hundred, the stand-in fees, and the stand-in funding as a live instruction. They are rulers, and the word example stays on the page until a live card replaces every one of them. If two misses are on the card, you fix the gap and the mode before you polish a fee.",
+      "visual": {
+        "type": "columns",
+        "left_title": "Check First",
+        "right_title": "Common Miss",
+        "left": [
+          "Gap written, then the multiple",
+          "Isolated, reserve out of reach",
+          "Sleeve inside fifteen percent",
+          "Pause before the close line",
+          "Fees and funding on the card"
+        ],
+        "right": [
+          "Multiple typed into a blank gap",
+          "Cross holding the reserve",
+          "Sleeve grown with the account",
+          "Stop sitting on the close",
+          "Drag left off the card"
+        ]
+      }
+    },
+    {
+      "id": "paper-card",
+      "role": "chapter",
+      "kind": "mini_recap",
+      "title": "Paper Card",
+      "narration": "Build the card once, in this order, and read it back before you close the lesson. Line one is the pair, and the direction, neutral, long, or short. Line two is the lower price and the upper price, copied from your range, not from a suggestion. Line three is the grid count, and the word arithmetic or the word geometric. Line four is the gap you require, as a fraction of price, and the maintenance rate you will use until the live card replaces it. Line five is the multiple, already checked against that gap, and the band it sits in. Say the band out loud. Core, two to three. Scalp, three to five. Or the opportunity sleeve, quote capped at ten to fifteen percent, multiple still inside a band that fits the gap. Line six is the mode. Write isolated, or write the reason cross is on a different account from the reserve. Line seven is the quote assigned, named as core or scalp, and the reserve sitting outside it. Line eight is the pause, and the venue close line, with the pause on the near side by at least the five percent slice until your card says a different buffer. Line nine is the funding print, sign and countdown, with a blank for Bybit and a blank for Pionex. Line ten is maker and taker for each venue, plus one round trip at the maker fee and one round trip at the worse fee. Line eleven is the account size you are actually using, and a note that the example sizes were ten thousand and one hundred thousand. Those two numbers stay labeled example. Now say the scale sentence without looking. The percent gap does not change when the account is ten times larger. The quote that can be closed does. Say the actor sentence. You pause. The venue closes. Say the boundary sentence. United States persons are outside the futures product on both venues, and this card is not a route around that. If any line is blank, the card is not finished, and the pages stay unread. If every line is filled with example stand-ins, the card is a practice card, and it still does not go near a confirm control. That is the whole method. Distance first. Band second. Both venues read the same plan. Drag written in quote. Example stamped until the live card replaces it.",
+      "visual": {
+        "type": "checklist",
+        "title": "Paper Card",
+        "items": [
+          "Pair, direction, and the range",
+          "Count, step type, and the gap",
+          "Multiple inside its band",
+          "Isolated, with reserve outside",
+          "Pause before the close line",
+          "Funding on both venues",
+          "Maker and taker on both cards",
+          "Example stamp still visible"
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "role": "recap_checklist",
+      "title": "Recap Checklist",
+      "narration": "Read the checklist out loud once, slowly, and tick a line only if you can point to it on your paper. The gap was written before the multiple. Core is two times to three times, scalp is three times to five times, and the opportunity sleeve is capped at ten to fifteen percent of quote. The ten thousand dollar example and the one hundred thousand dollar example use the same percents. Isolated is the written default, and the reserve is outside the grid account. The pause sits before the venue close. Bybit and Pionex were both read, including funding, maker, and taker, and neither page was confirmed. The worked figures are still marked example. If a line has no tick, that line is the next reread. You fill it from the page in front of you, or you leave it blank. A blank line is an honest card. A remembered line is how the multiple sneaks back in front of the gap.",
+      "items": [
+        "Gap written before the multiple",
+        "Core, scalp, and sleeve cap named",
+        "Same percents on both account sizes",
+        "Isolated, reserve kept outside",
+        "Pause sits before the close",
+        "Bybit and Pionex read, not confirmed",
+        "Funding, maker, and taker written",
+        "Worked figures marked example"
+      ],
+      "visual": {
+        "type": "checklist"
+      }
+    },
+    {
+      "id": "outro",
+      "role": "outro",
+      "title": "Lesson Close",
+      "narration": "That is the close of Liquidation Maths. You sized the multiple from the distance, you kept each sleeve in its band, and you read the same plan on Bybit and on Pionex. The confirm control stayed untouched on both pages. The next lesson puts a month on this card. It asks how much of a closed change may move back into the grid, how much stays in reserve, and when the quote belongs on a spot grid instead of a futures grid. Bring the paper card with you. Leave the stand-in dollars on the example page. Educational content only, not financial advice.",
+      "visual": {
+        "type": "title",
+        "kicker": "NEXT",
+        "subtitle": "Next, a monthly card for size, reserve, and spot versus futures."
+      }
+    }
+  ]
+}
